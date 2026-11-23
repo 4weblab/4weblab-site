@@ -317,32 +317,10 @@
 .laboratory-screen img { display:block; width:100%; height:auto; border-radius:6px; }
 .laboratory-main { width:90%; top:10px; left:0; transform:rotateY(-9deg) rotate(-3deg); }
 .laboratory-front { width:69%; right:0; bottom:18px; transform:rotateY(-7deg) rotate(3deg); border-color:#e0e0d5; }
-.laboratory-float-toggle { display: none; }
-
 @media (prefers-reduced-motion: no-preference) {
-  .laboratory-devices[data-float] .laboratory-screen {
+  .laboratory-screen {
     animation: laboratory-float 4.8s cubic-bezier(0.77, 0, 0.175, 1) infinite;
   }
-
-  .laboratory-float-toggle:not([hidden]) {
-    position: absolute;
-    inset: auto 0 0 auto;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid rgb(255 255 255 / .55);
-    border-radius: 50%;
-    background: var(--ink);
-    color: white;
-    cursor: pointer;
-  }
-
-  .laboratory-devices[data-float="paused"] .laboratory-screen { animation-play-state: paused; }
-  .laboratory-devices[data-float="paused"] .laboratory-pause-icon,
-  .laboratory-devices[data-float="running"] .laboratory-play-icon { display: none; }
 
   .laboratory-main { --float-offset: clamp(-12px, -1.3vw, -6px); }
   .laboratory-front { --float-offset: clamp(5px, .9vw, 8px); }

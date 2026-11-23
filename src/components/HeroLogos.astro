@@ -39,7 +39,6 @@ const logos = [
   const copy = strip?.querySelector<HTMLElement>('[data-logo-copy]');
 
   function setUpLogoStrip(strip: HTMLElement, set: HTMLElement, copy: HTMLElement) {
-    const devices = strip.closest('.laboratory-hero')?.querySelector<HTMLElement>('.laboratory-devices');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const speed = 36;
     let frame = 0;
@@ -48,6 +47,8 @@ const logos = [
     let previousTime: number | undefined;
     let inView = false;
     let manual = false;
+    let resumeTimer = 0;
+    let activePointer: number | undefined;
 
     function animate(time: number) {
       if (previousTime !== undefined) {
@@ -59,7 +60,8 @@ const logos = [
     }
 
     function syncPlayback() {
-      const looping = !manual && !reducedMotion.matches && cycle > strip.clientWidth;
+      const interacting = manual || strip.matches(':focus-visible');
+      const looping = !interacting && !reducedMotion.matches && cycle > strip.clientWidth;
       const hideCopy = !looping;
       if (copy.hidden !== hideCopy) {
         const scroll = strip.scrollLeft;
@@ -68,7 +70,7 @@ const logos = [
       }
       strip.toggleAttribute('data-logo-loop', looping);
 
-      if (!looping || !inView || document.hidden || devices?.dataset.float !== 'running') {
+      if (!looping || !inView || document.hidden) {
         cancelAnimationFrame(frame);
         frame = 0;
         previousTime = undefined;
@@ -78,10 +80,18 @@ const logos = [
       }
     }
 
-    function useManualScroll() {
-      if (manual) return;
+    function pauseForInput() {
+      window.clearTimeout(resumeTimer);
       manual = true;
       syncPlayback();
+    }
+
+    function resumeAfterInput() {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        manual = false;
+        syncPlayback();
+      }, 1000);
     }
 
     const sizing = new ResizeObserver(() => {
@@ -97,19 +107,26 @@ const logos = [
     });
     intersection.observe(strip);
 
-    strip.addEventListener('focus', useManualScroll);
-    strip.addEventListener('pointerdown', useManualScroll, { passive: true });
+    strip.addEventListener('focus', syncPlayback);
+    strip.addEventListener('blur', syncPlayback);
+    strip.addEventListener('pointerdown', event => {
+      activePointer = event.pointerId;
+      pauseForInput();
+    }, { passive: true });
+    function finishPointerInput(event: PointerEvent) {
+      if (activePointer !== event.pointerId) return;
+      activePointer = undefined;
+      resumeAfterInput();
+    }
+    window.addEventListener('pointerup', finishPointerInput, { passive: true });
+    window.addEventListener('pointercancel', finishPointerInput, { passive: true });
     strip.addEventListener('wheel', (event) => {
-      if (event.deltaX || event.shiftKey) useManualScroll();
+      if (!event.deltaX && !event.shiftKey) return;
+      pauseForInput();
+      resumeAfterInput();
     }, { passive: true });
     document.addEventListener('visibilitychange', syncPlayback);
     reducedMotion.addEventListener('change', syncPlayback);
-    if (devices) {
-      new MutationObserver(() => {
-        if (devices.dataset.float === 'running') manual = false;
-        syncPlayback();
-      }).observe(devices, { attributeFilter: ['data-float'] });
-    }
   }
 
   if (strip && set && copy) setUpLogoStrip(strip, set, copy);
