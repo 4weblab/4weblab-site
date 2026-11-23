@@ -1,9 +1,12 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getForcedRedirectPaths } from './forced-redirect-paths.mjs';
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 const distRoot = join(projectRoot, 'dist');
+const redirects = await readFile(join(projectRoot, 'public', '_redirects'), 'utf8');
+const forcedRedirectPaths = getForcedRedirectPaths(redirects);
 const siteOrigin = 'https://4weblab.it';
 const errors = [];
 let checkedInternalLinks = 0;
@@ -86,7 +89,9 @@ for (const file of htmlFiles) {
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
   if (canonical) {
     checkSiteUrl(canonical, `${relativeFile} canonical`);
-    if (!/content="noindex/i.test(html)) canonicalUrls.add(canonical);
+    if (!/content="noindex/i.test(html) && !forcedRedirectPaths.has(new URL(canonical).pathname)) {
+      canonicalUrls.add(canonical);
+    }
   }
   for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
     await checkInternalLink(match[1], `${relativeFile} href`);
@@ -114,7 +119,6 @@ for (const sitemapName of ['sitemap.xml', 'sitemap-0.xml']) {
   }
 }
 
-const redirects = await readFile(join(projectRoot, 'public', '_redirects'), 'utf8');
 const redirectSources = new Set();
 for (const [index, line] of redirects.split(/\r?\n/).entries()) {
   const trimmed = line.trim();

@@ -1,34 +1,39 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readFileSync } from 'node:fs';
+import { blogArticles } from './src/config/blog.ts';
+import { getForcedRedirectPaths } from './scripts/forced-redirect-paths.mjs';
 
-const updatedPages = new Set([
+const novemberUpdatedPages = new Set([
   '/',
   '/blog/',
-  '/blog/come-controllare-un-sito-web-gratis/',
+  '/contatti/',
+  '/faq-realizzazione-siti-web/',
   '/perizia-sito-web/',
+  '/privacy/',
+  '/pubblicita-su-chatgpt/',
   '/pubblicita-su-google/',
-  '/sito-web-aziendale/',
-  '/sito-web-per-negozio/',
-]);
-const excludedPages = new Set(['/promo-elitrainer/', '/black-friday-2026-completa/']);
-const latestPages = new Set([
+  '/realizzazione-landing-page/',
+  '/realizzazione-siti-web-abano-terme/',
+  '/realizzazione-siti-web-albignasego/',
+  '/realizzazione-siti-web-cittadella/',
+  '/realizzazione-siti-web-legnaro/',
+  '/realizzazione-siti-web-padova/',
+  '/realizzazione-siti-web-piove-di-sacco/',
+  '/realizzazione-siti-web-ponte-san-nicolo/',
+  '/realizzazione-siti-web-vigonza/',
   '/realizzazioni/',
+  '/realizzazioni/realizzazione-sito-web-edilizia-rb-snc-veneto/',
   '/realizzazioni/realizzazione-sito-web-personal-trainer-elisa-piovan/',
-]);
-const copyUpdatedPages = new Set([
-  '/',
-  '/perizia-sito-web/',
+  '/sito-web-aziendale/',
   '/sito-web-per-negozio/',
   '/sito-web-per-professionisti/',
-  '/sito-web-aziendale/',
-  '/pubblicita-su-google/',
-  '/realizzazione-siti-web-padova/',
-  '/blog/come-controllare-un-sito-web-gratis/',
-  '/blog/aruba-supersite-conviene-davvero-limiti-e-cosa-sapere/',
-  '/blog/siti-web-creati-con-intelligenza-artificiale/',
-  '/blog/perche-il-tuo-sito-non-si-trova-su-google/',
+  '/zone-servite/',
 ]);
+const excludedPages = new Set(['/promo-elitrainer/', '/black-friday-2026-completa/']);
+const forcedRedirectPaths = getForcedRedirectPaths(readFileSync(new URL('./public/_redirects', import.meta.url), 'utf8'));
+const articleDates = new Map(blogArticles.map(({ slug, modified }) => [`/blog/${slug}/`, modified]));
 
 // https://astro.build/config
 export default defineConfig({
@@ -36,22 +41,14 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [sitemap({
     filter(page) {
-      return !excludedPages.has(new URL(page).pathname);
+      const pathname = new URL(page).pathname;
+      return !excludedPages.has(pathname) && !forcedRedirectPaths.has(pathname);
     },
     lastmod: new Date('2026-10-12T00:00:00.000Z'),
     serialize(item) {
       const pathname = new URL(item.url).pathname;
-      if (pathname === '/' || pathname === '/blog/' || pathname === '/blog/google-penalizza-testi-ia/') {
-        item.lastmod = '2026-11-23T00:00:00.000Z';
-      } else if (pathname === '/realizzazione-siti-web-padova/') {
-        item.lastmod = '2026-11-12T00:00:00.000Z';
-      } else if (copyUpdatedPages.has(pathname)) {
-        item.lastmod = '2026-11-06T00:00:00.000Z';
-      } else if (latestPages.has(pathname)) {
-        item.lastmod = '2026-10-27T00:00:00.000Z';
-      } else if (updatedPages.has(pathname)) {
-        item.lastmod = '2026-10-17T00:00:00.000Z';
-      }
+      const date = articleDates.get(pathname) ?? (novemberUpdatedPages.has(pathname) ? '2026-11-23' : undefined);
+      if (date) item.lastmod = `${date}T00:00:00.000Z`;
       return item;
     },
   })],
