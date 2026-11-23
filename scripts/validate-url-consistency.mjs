@@ -83,7 +83,7 @@ const htmlFiles = await listHtmlFiles(distRoot);
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   const relativeFile = relative(projectRoot, file);
-  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
   if (canonical) {
     checkSiteUrl(canonical, `${relativeFile} canonical`);
     if (!/content="noindex/i.test(html)) canonicalUrls.add(canonical);

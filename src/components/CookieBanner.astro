@@ -4,7 +4,7 @@
     <h2>Rispettiamo la tua privacy</h2>
     <p>Usiamo cookie tecnici necessari al funzionamento del sito e, previo consenso, cookie statistici per misurare in forma aggregata come viene utilizzato il sito. Puoi accettare, rifiutare o scegliere quali attivare.</p>
     <p class="cookie-banner__links"><a href="/cookie/">Leggi la Cookie policy</a></p>
-    <button class="cookie-banner__close" type="button" data-cookie-action="deny" aria-label="Rifiuta i cookie statistici e chiudi">×</button>
+    <button class="cookie-banner__close" type="button" data-cookie-action="deny" aria-label="Rifiuta i cookie statistici e chiudi"><span aria-hidden="true">×</span></button>
     <div class="cookie-banner__actions" data-cookie-main-actions>
       <button class="cookie-button cookie-button--secondary" type="button" data-cookie-action="deny">Rifiuta</button>
       <button class="cookie-button cookie-button--secondary" type="button" data-cookie-action="customize">Personalizza</button>
@@ -32,7 +32,9 @@
     const mainActions = banner.querySelector('[data-cookie-main-actions]');
     const analytics = preferences?.querySelector('input[name="analytics"]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const defaultTrigger = document.querySelector('.cookie-settings-trigger');
     let panelAnimation;
+    let returnFocusTo;
 
     const maxAge = 183 * 24 * 60 * 60 * 1000;
     const hasSavedPreference = () => {
@@ -60,6 +62,9 @@
         detail: { analytics: analyticsAllowed },
       }));
       banner.hidden = true;
+      const target = returnFocusTo?.isConnected ? returnFocusTo : defaultTrigger;
+      target?.focus({ preventScroll: true });
+      returnFocusTo = undefined;
     };
 
     const animatePanel = (element, entering) => {
@@ -135,6 +140,7 @@
       const trigger = event.target.closest('[data-open-cookie-preferences]');
       if (!trigger) return;
       event.preventDefault();
+      returnFocusTo = trigger;
       openPreferences();
     });
   })();

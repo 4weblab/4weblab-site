@@ -41,7 +41,9 @@ export default defineConfig({
     lastmod: new Date('2026-10-12T00:00:00.000Z'),
     serialize(item) {
       const pathname = new URL(item.url).pathname;
-      if (pathname === '/realizzazione-siti-web-padova/') {
+      if (pathname === '/' || pathname === '/blog/' || pathname === '/blog/google-penalizza-testi-ia/') {
+        item.lastmod = '2026-11-23T00:00:00.000Z';
+      } else if (pathname === '/realizzazione-siti-web-padova/') {
         item.lastmod = '2026-11-12T00:00:00.000Z';
       } else if (copyUpdatedPages.has(pathname)) {
         item.lastmod = '2026-11-06T00:00:00.000Z';

@@ -1,0 +1,147 @@
+.home-test .home-services-section {
+  padding-block: clamp(3rem, 6vw, 6.5rem);
+  background: var(--paper);
+}
+
+.home-services-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  align-items: end;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.home-test .home-services-heading h2 {
+  max-width: 21ch;
+  margin: 0;
+  font-size: clamp(2.35rem, 4.25vw, 4.1rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.home-test .home-services-heading p {
+  max-width: 34ch;
+  margin: 0 0 .18rem;
+  color: #3b4a60;
+}
+
+.home-services-bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.55vw, 1.375rem);
+}
+
+.home-service-tile {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-column: span 2;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #d6d9d1;
+  border-radius: 14px;
+  background: #fcfbf8;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-service-tile.feature, .home-service-tile.channel {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  grid-column: span 3;
+}
+
+.home-service-tile.feature { background: #e9eddc; }
+.home-service-tile.landing { background: var(--ink); color: #fff; border-color: var(--ink); }
+.home-service-tile.channel { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+
+.home-service-media {
+  position: relative;
+  min-width: 0;
+  min-height: 9rem;
+  background: #e5e9df;
+}
+
+.home-service-tile.website .home-service-media { min-height: 0; aspect-ratio: 2.35 / 1; }
+.home-service-tile.landing .home-service-media { background: #0d1830; }
+
+.home-service-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.home-service-tile.landing .home-service-media img { object-fit: contain; }
+.home-service-tile.channel .home-service-media img { object-position: 43% center; }
+
+.home-service-tile:is(.feature, .channel) .home-service-media {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.home-service-tile-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .6rem;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.6rem);
+}
+
+.home-service-tile:is(.feature, .channel) .home-service-tile-copy { grid-column: 1; grid-row: 1; }
+.home-service-tile.feature .home-service-tile-copy { min-height: 15rem; }
+
+.home-test .home-service-tile h3 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.27rem, 2vw, 1.65rem);
+  line-height: 1.13;
+  letter-spacing: -.027em;
+  text-wrap: pretty;
+}
+
+.home-test .home-service-tile.feature h3 { font-size: clamp(1.48rem, 2.4vw, 2rem); }
+.home-test .home-service-tile p { margin: 0; color: #3b4a60; font-size: 1rem; line-height: 1.5; }
+.home-test .home-service-tile.landing p { color: #dce6f6; }
+
+.home-service-action {
+  margin-top: auto;
+  padding-top: .7rem;
+  color: #173a75;
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.home-service-tile.landing .home-service-action { color: var(--lime); }
+.home-service-tile:focus-visible { outline: 3px solid #155dc0; outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .home-service-tile:hover { border-color: #155dc0; }
+  .home-service-tile.landing:hover { border-color: var(--lime); }
+  .home-service-tile:hover .home-service-action { text-decoration-thickness: 2px; }
+}
+
+@media (max-width: 900px) {
+  .home-service-tile.feature {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .home-service-tile.feature .home-service-media { grid-column: 1; grid-row: 1; min-height: 0; aspect-ratio: 2.3 / 1; }
+  .home-service-tile.feature .home-service-tile-copy { grid-column: 1; grid-row: 2; min-height: 0; }
+  .home-service-tile.landing .home-service-media img { object-fit: cover; }
+}
+
+@media (max-width: 680px) {
+  .home-services-heading, .home-services-bento { grid-template-columns: minmax(0, 1fr); }
+  .home-service-tile, .home-service-tile.feature, .home-service-tile.channel { grid-column: auto; }
+  .home-service-tile.website .home-service-media { aspect-ratio: 2.25 / 1; }
+  .home-service-tile.channel { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}

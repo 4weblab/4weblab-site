@@ -68,7 +68,10 @@ const managementBlocks = blocks(management.html);
         </div>
         <figcaption>Esempio illustrativo di landing · Immagine generata</figcaption>
       </figure>
-      <div class="google-prose google-landing-copy" set:html={landing.html} />
+      <div class="google-prose google-landing-copy">
+        <Fragment set:html={landing.html} />
+        <p><a href="/realizzazione-landing-page/">Scopri il servizio di realizzazione landing page</a>.</p>
+      </div>
     </div>
   </div>
 </section>

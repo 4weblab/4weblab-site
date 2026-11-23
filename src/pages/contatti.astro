@@ -9,8 +9,8 @@ import { SITE } from '../config/site';
 
 const pageUrl = `${SITE.url}/contatti/`;
 const reassurances = [
-  ['01', 'Un primo confronto sul progetto', 'Raccogliamo le informazioni necessarie e ti restituiamo un primo confronto senza impegno.'],
-  ['02', 'Parli con chi segue il progetto', 'Niente centralini, passaggi inutili o attese indefinite: il confronto resta diretto e personale.'],
+  ['01', 'Un primo confronto sul progetto', 'Ci racconti cosa ti serve e ti diciamo come possiamo aiutarti. Questo primo confronto è senza impegno.'],
+  ['02', 'Parli con chi segue il progetto', 'La persona che ti risponde è anche quella con cui discuterai il lavoro.'],
   ['03', 'Risposta entro un giorno lavorativo', 'Le richieste da form, email e WhatsApp vengono gestite nello stesso giorno quando possibile, al più tardi nel giorno lavorativo successivo.'],
 ];
 const structuredData = [{ '@context': 'https://schema.org', '@graph': [
@@ -32,16 +32,16 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
         eyebrow="Home / Contatti"
         title="Contatti e preventivo"
         emphasis="per il tuo progetto."
-        description="Raccontaci attività, obiettivo o dubbio. Ti rispondiamo per capire insieme da dove partire."
+        description="Dicci di cosa ti occupi e cosa vorresti fare. Puoi scriverci anche se hai soltanto una domanda."
         symbol="↗"
         action={{ href: '#scrivici', label: 'Scrivici' }}
       />
 
-      <section class="contact-reassurance"><div class="wrap"><div><p class="eyebrow">Un primo confronto semplice</p><h2>Una risposta<br />chiara, prima<br /><em>di tutto.</em></h2></div><div class="contact-reassurance-list">{reassurances.map(([number, title, text]) => <article><small>{number}</small><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
+      <section class="contact-reassurance"><div class="wrap"><div><p class="eyebrow">Un primo confronto semplice</p><h2>Cosa succede<br />quando <em>ci scrivi</em></h2></div><div class="contact-reassurance-list">{reassurances.map(([number, title, text]) => <article><small>{number}</small><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 
       <section class="section wrap contact-direct"><div><p class="eyebrow">Contatto diretto</p><h2>Scegli il canale<br />che preferisci.</h2></div><div class="contact-direct-links"><a href="tel:+393514656042"><span>Chiamate</span><strong>+39 351 465 6042</strong><small>Parla direttamente con noi</small></a><a href="mailto:info@4weblab.it"><span>Email</span><strong>info@4weblab.it</strong><small>Per richieste, materiali o informazioni</small></a><a class="contact-whatsapp" href="https://wa.me/393514656042"><span>WhatsApp</span><strong>Scrivici un messaggio ↗</strong><small>Il canale più rapido per iniziare</small></a></div></section>
 
-      <section id="scrivici" class="contact contact-page-form"><div class="wrap perizia-contact"><div><p class="eyebrow light">Scrivici</p><h2>Non sai ancora<br />da dove <em>partire?</em></h2><p>Va bene anche una domanda semplice. Ti aiutiamo a capire quale può essere il prossimo passo, senza pacchetti preconfezionati.</p><a class="plain lime" href="https://wa.me/393514656042">WhatsApp ↗</a></div><form id="contact-form" method="post" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="2afa7184-7e7d-4881-9472-d10ca4e3c6c3" /><input type="hidden" name="subject" value="Nuova richiesta dal sito – Contatti" /><input type="hidden" name="from_name" value="4 Web Lab – Contatti" /><input type="hidden" name="source_page" value="contatti" /><label>Nome e cognome *<input name="name" required autocomplete="name" /></label><label>Email *<input name="email" type="email" required autocomplete="email" /></label><label>Telefono<input name="phone" type="tel" autocomplete="tel" /></label><label>Azienda o attività<input name="business" autocomplete="organization" /></label><label>Di cosa hai bisogno? *<textarea name="message" required rows="4" placeholder="Raccontaci il punto da cui vuoi partire"></textarea></label><label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label><button class="button" type="submit">Invia la richiesta →</button><p class="privacy">I dati sono usati solo per rispondere alla richiesta. <a href="/privacy/">Privacy policy</a>.</p><p id="contact-form-status" class="form-status" aria-live="polite"></p></form></div></section>
+      <section id="scrivici" class="contact contact-page-form"><div class="wrap perizia-contact"><div><p class="eyebrow light">Scrivici</p><h2>Non sai ancora<br />da dove <em>partire?</em></h2><p>Se hai già un sito, puoi mandarcene l’indirizzo. Se parti da zero, bastano poche righe su ciò che ti serve.</p><a class="plain lime" href="https://wa.me/393514656042">WhatsApp ↗</a></div><form id="contact-form" method="post" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="2afa7184-7e7d-4881-9472-d10ca4e3c6c3" /><input type="hidden" name="subject" value="Nuova richiesta dal sito – Contatti" /><input type="hidden" name="from_name" value="4 Web Lab – Contatti" /><input type="hidden" name="source_page" value="contatti" /><label>Nome e cognome *<input name="name" required autocomplete="name" /></label><label>Email *<input name="email" type="email" required autocomplete="email" /></label><label>Telefono<input name="phone" type="tel" autocomplete="tel" /></label><label>Azienda o attività<input name="business" autocomplete="organization" /></label><label>Di cosa hai bisogno? *<textarea name="message" required rows="4" placeholder="Descrivi il progetto o il problema"></textarea></label><label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label><button class="button" type="submit">Invia la richiesta →</button><p class="privacy">I dati sono usati solo per rispondere alla richiesta. <a href="/privacy/">Privacy policy</a>.</p><p id="contact-form-status" class="form-status" aria-live="polite"></p></form></div></section>
     </main>
     <SiteFooter />
     <script is:inline>

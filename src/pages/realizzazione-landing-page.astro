@@ -1,0 +1,122 @@
+---
+import '../styles/global.css';
+import '../styles/landing-page-service.css';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SeoHead from '../components/SeoHead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { SITE, sitePath } from '../config/site';
+
+const title = 'Realizzazione landing page per campagne e offerte | 4 Web Lab';
+const description = 'Progettiamo landing page per promuovere offerte, lanciare prodotti e raccogliere richieste. Struttura, testi, design e sviluppo da Padova, in tutta Italia.';
+const pageUrl = sitePath('/realizzazione-landing-page/');
+const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Landing page' }];
+const imageRoot = '/images/landing-page';
+
+const campaignStages = [
+  { file: 'luce-forma-annuncio.webp', width: 390, label: 'Annuncio', alt: 'La lampada Luce Forma su fondo blu, con l’invito Scopri la lampada.' },
+  { file: 'luce-forma-landing.webp', width: 633, label: 'Landing', alt: 'La stessa lampada sulla pagina di destinazione, con modulo e pulsante Preordina la lampada.' },
+  { file: 'luce-forma-conferma.webp', width: 395, label: 'Conferma', alt: 'La schermata conferma di aver ricevuto il preordine e anticipa un’email.' },
+];
+
+const steps = [
+  { title: 'Partiamo dalla proposta', text: 'Ci racconti cosa vuoi promuovere, a chi ti rivolgi e da dove arriveranno le persone. Se hai già un annuncio, una pagina o dei materiali, li guardiamo insieme.' },
+  { title: 'Prepariamo struttura e testi', text: 'Organizziamo dettagli, immagini e risposte ai dubbi che possono frenare una richiesta. Ti mostriamo come sarà presentata l’offerta prima dello sviluppo.' },
+  { title: 'Sviluppiamo e proviamo la pagina', text: 'Controlliamo la resa da smartphone, il funzionamento del modulo o del collegamento concordato e quello che succede dopo l’invio o il clic.' },
+  { title: 'Concordiamo cosa misurare', text: 'Se il progetto prevede il tracciamento, definiamo l’azione da registrare, per esempio l’invio di un modulo, e verifichiamo che venga rilevata.' },
+];
+
+const faqs = [
+  { question: 'Posso chiedervi solo la landing page?', answer: 'Sì. Se segui già le campagne in autonomia o con un’altra persona, possiamo partire dagli annunci e dai materiali che usi per costruire una pagina coerente.' },
+  { question: 'Devo avere già tutti i testi pronti?', answer: 'Puoi partire dai dettagli dell’offerta, dalle condizioni e dai materiali che hai. Li usiamo per scrivere la pagina e rispondere alle domande di chi la visiterà.' },
+  { question: 'Ho già una pagina. Ha senso rifarla?', answer: 'La guardiamo prima di proporti un nuovo sviluppo. Se presenta già bene l’offerta, può bastare intervenire sui contenuti, sul modulo o sul percorso da smartphone.' },
+  { question: 'Quanto costa una landing page?', answer: 'Il preventivo dipende dal lavoro sui contenuti, da dove va pubblicata la pagina e da cosa deve succedere quando una persona risponde all’offerta. Un modulo, una prenotazione e un preordine richiedono configurazioni diverse.' },
+];
+
+const structuredData = [{
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map(({ label, href }, index) => ({ '@type': 'ListItem', position: index + 1, name: label, item: href ? sitePath(href) : pageUrl })) },
+    { '@type': 'Service', '@id': `${pageUrl}#service`, name: 'Realizzazione landing page per campagne e offerte', description, url: pageUrl, provider: { '@id': `${SITE.url}/#business` }, areaServed: { '@type': 'Country', name: 'Italia' } },
+    { '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+  ],
+}];
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <SeoHead title={title} description={description} image={`${imageRoot}/luce-forma-sequenza.webp`} structuredData={structuredData} />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <SiteHeader contactTarget="#contatti-landing" />
+    <main id="contenuto" class="launch-page">
+      <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={breadcrumbs} /></div></div>
+
+      <section class="launch-hero" aria-labelledby="landing-title">
+        <div class="wrap launch-hero-grid">
+          <h1 id="landing-title">Landing page per <em>campagne e offerte.</em></h1>
+          <div class="launch-copy">
+            <p>Realizziamo landing page per lanciare un prodotto, promuovere un servizio o presentare un’offerta a chi arriva da un annuncio, un’email o un post.</p>
+            <div class="launch-actions"><a class="button" href="#contatti-landing">Raccontaci cosa vuoi promuovere</a></div>
+          </div>
+        </div>
+        <figure class="wrap launch-campaign">
+          <figcaption>Il lancio di Luce Forma <span>· Esempio dimostrativo</span></figcaption>
+          <ol class="launch-stage-grid" role="list">
+            {campaignStages.map(({ file, width, label, alt }, index) => (
+              <li>
+                <img src={`${imageRoot}/${file}`} width={width} height={841} loading="eager" fetchpriority={index === 1 ? 'high' : undefined} decoding="async" alt={alt} />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ol>
+        </figure>
+      </section>
+
+      <section class="launch-example launch-section" aria-labelledby="landing-example">
+        <div class="wrap launch-hero-grid">
+          <h2 id="landing-example">Chi clicca deve ritrovare la tua offerta.</h2>
+          <div class="launch-copy">
+            <p>Nell’esempio, la lampada vista nell’annuncio è la stessa che ritrovi sulla landing. Lì puoi preordinarla e, dopo l’invio, sapere come riceverai conferma.</p>
+            <p>In un’altra campagna potresti voler raccogliere iscrizioni o richieste di preventivo. <strong>Scegliamo un’azione principale e organizziamo la pagina intorno a quella.</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="launch-process launch-section" aria-labelledby="landing-process">
+        <div class="wrap launch-process-grid">
+          <div class="launch-copy">
+            <h2 id="landing-process">Come realizziamo la tua landing.</h2>
+            <p>Da Legnaro, in provincia di Padova, lavoriamo anche da remoto in tutta Italia. Possiamo progettare la pagina per la campagna che stai già preparando o affiancarti con la <a href="/pubblicita-su-google/">gestione Google Ads</a>.</p>
+          </div>
+          <ol class="launch-steps">
+            {steps.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section class="launch-faq-section launch-section" aria-labelledby="landing-faq">
+        <div class="wrap launch-process-grid launch-faq">
+          <h2 id="landing-faq">Prima di partire.</h2>
+          <div>{faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+        </div>
+      </section>
+
+      <section id="contatti-landing" class="launch-contact launch-section" aria-labelledby="landing-contact-title">
+        <div class="wrap launch-split">
+          <h2 id="landing-contact-title">Cosa vuoi promuovere?</h2>
+          <div class="launch-copy">
+            <p>Dicci cosa vuoi promuovere, dove pensi di mostrare l’offerta e che cosa vuoi ottenere, per esempio iscrizioni o preventivi. Se hai già un annuncio o una pagina, mandaci anche il link.</p>
+            <div class="launch-actions">
+              <a class="button" href="/contatti/#scrivici">Parliamo della tua landing</a>
+              <a class="launch-text-link" href="https://wa.me/393514656042">Scrivici su WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <SiteFooter class="launch-footer" dark />
+  </body>
+</html>

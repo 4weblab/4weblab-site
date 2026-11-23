@@ -1,17 +1,17 @@
 ---
 const logos = [
-  ['Riva Sonora', 'riva-sonora'],
-  ['Quercia Ottava', 'quercia-ottava'],
-  ['Filo di Quota', 'filo-di-quota'],
-  ['Vela Isobara', 'vela-isobara'],
-  ['Cadmio Zero', 'cadmio-zero'],
-  ['Carta Settima', 'carta-settima'],
-  ['Faro Remoto', 'faro-remoto'],
-  ['Argilla Quieta', 'argilla-quieta'],
-  ['Nido Orbitale', 'nido-orbitale'],
-  ['Selce Nera', 'selce-nera'],
+  ['Corte Lievito', 'corte-lievito'],
   ['Ottica Frattale', 'ottica-frattale'],
-  ['Tramavia', 'tramavia'],
+  ['Soglia Interni', 'soglia-interni'],
+  ['Atlante Telai', 'atlante-telai'],
+  ['Filo di Quota', 'filo-di-quota'],
+  ['Nordcella', 'nordcella'],
+  ['Tono Vivo', 'tono-vivo'],
+  ['Selce Nera', 'selce-nera'],
+  ['Seme Comune', 'seme-comune'],
+  ['Riga Editoriale', 'riga-editoriale'],
+  ['Cadmio Zero', 'cadmio-zero'],
+  ['Vettore Mare', 'vettore-mare'],
 ];
 ---
 
@@ -35,37 +35,30 @@ const logos = [
 
 <script>
   const strip = document.querySelector<HTMLElement>('[data-logo-scroll]');
+  const track = strip?.querySelector<HTMLElement>('.hero-logos-track');
   const set = strip?.querySelector<HTMLElement>('[data-logo-set]');
   const copy = strip?.querySelector<HTMLElement>('[data-logo-copy]');
 
-  function setUpLogoStrip(strip: HTMLElement, set: HTMLElement, copy: HTMLElement) {
+  function setUpLogoStrip(strip: HTMLElement, track: HTMLElement, set: HTMLElement, copy: HTMLElement) {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const speed = 36;
     const copies = [copy];
-    let frame = 0;
     let cycle = 0;
-    let position = 0;
-    let previousTime: number | undefined;
+    let animatedCycle = 0;
+    let animation: Animation | undefined;
     let inView = false;
     let manual = false;
     let resumeTimer = 0;
     let activePointer: number | undefined;
 
-    function animate(time: number) {
-      if (previousTime !== undefined) {
-        position = (position + Math.min(time - previousTime, 50) * speed / 1000) % cycle;
-        strip.scrollLeft = position;
-      }
-      previousTime = time;
-      frame = requestAnimationFrame(animate);
-    }
-
     function syncPlayback() {
       const interacting = manual || strip.matches(':focus-visible');
-      const looping = !interacting && !reducedMotion.matches && cycle > 0 && strip.clientWidth > 0;
-      const visibleCopies = looping ? Math.ceil(strip.clientWidth / cycle) : 0;
-      const wasLooping = strip.hasAttribute('data-logo-loop');
-      const scroll = strip.scrollLeft;
+      const canLoop = !reducedMotion.matches && cycle > 0 && strip.clientWidth > 0;
+      const looping = canLoop && !interacting;
+      const visibleCopies = canLoop ? Math.ceil(strip.clientWidth / cycle) : 0;
+      const offset = animation
+        ? (animation.effect?.getComputedTiming().progress ?? 0) * animatedCycle
+        : strip.scrollLeft;
 
       while (copies.length < visibleCopies) {
         const extraCopy = copy.cloneNode(true) as HTMLElement;
@@ -74,16 +67,26 @@ const logos = [
       }
       copies.forEach((item, index) => { item.hidden = index >= visibleCopies; });
       strip.toggleAttribute('data-logo-loop', looping);
-      if (wasLooping && !looping) strip.scrollLeft = cycle ? scroll % cycle : 0;
 
-      if (!looping || !inView || document.hidden) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        previousTime = undefined;
-      } else if (!frame) {
-        position = strip.scrollLeft;
-        frame = requestAnimationFrame(animate);
+      if (animation && (!looping || animatedCycle !== cycle)) {
+        animation.cancel();
+        animation = undefined;
+        if (!looping) strip.scrollLeft = cycle ? offset % cycle : 0;
       }
+      if (!looping) return;
+
+      if (!animation) {
+        strip.scrollLeft = 0;
+        animation = track.animate([
+          { transform: 'translate3d(0, 0, 0)' },
+          { transform: `translate3d(${-cycle}px, 0, 0)` },
+        ], { duration: cycle / speed * 1000, easing: 'linear', iterations: Infinity });
+        animation.currentTime = offset % cycle / speed * 1000;
+        animatedCycle = cycle;
+      }
+
+      if (inView && !document.hidden) animation.play();
+      else animation.pause();
     }
 
     function pauseForInput() {
@@ -135,7 +138,7 @@ const logos = [
     reducedMotion.addEventListener('change', syncPlayback);
   }
 
-  if (strip && set && copy) setUpLogoStrip(strip, set, copy);
+  if (strip && track && set && copy) setUpLogoStrip(strip, track, set, copy);
 </script>
 
 <style>
@@ -145,13 +148,12 @@ const logos = [
     min-width: 0;
     grid-column: 1 / -1;
     margin-inline: calc(-1 * var(--hero-inline-padding, 0px));
-    padding-block-start: 16px;
-    border-block-start: 1px solid rgb(255 255 255 / .16);
   }
 
   .hero-logos-scroll {
-    height: calc(var(--logo-height) + 1rem);
-    padding-block: .2rem;
+    --logo-row-space: calc(17px + 1rem + var(--hero-logo-bottom-space, 0px));
+    height: calc(var(--logo-height) + var(--logo-row-space));
+    padding-block-start: calc(var(--logo-row-space) / 2);
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-inline: contain;
@@ -160,7 +162,7 @@ const logos = [
   }
 
   .hero-logos-scroll:focus-visible { outline-offset: -3px; }
-  .hero-logos-scroll[data-logo-loop] { scrollbar-width: none; }
+  .hero-logos-scroll[data-logo-loop] { overflow-x: hidden; scrollbar-width: none; }
 
   .hero-logos-track,
   .hero-logos-set {
@@ -179,8 +181,7 @@ const logos = [
   .hero-logos-set[hidden] { display: none; }
 
   .hero-logos-set li {
-    display: grid;
-    place-items: center;
+    display: flex;
     width: clamp(7.5rem, 11.5vw, 11rem);
     height: var(--logo-height);
   }

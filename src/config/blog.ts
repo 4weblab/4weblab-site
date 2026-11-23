@@ -8,6 +8,7 @@ export type BlogArticle = {
 const article = (value: BlogArticle) => value;
 
 const articleSeoTitles: Record<string, string> = {
+  'google-penalizza-testi-ia': 'Google penalizza i testi scritti con l’IA?',
   'come-controllare-un-sito-web-gratis': 'Controllare un sito web gratis: SEO e velocità',
   'guida-wordpress-alternative-2026': 'WordPress è facile da usare? Pro, contro e alternative',
   'aruba-supersite-conviene-davvero-limiti-e-cosa-sapere': 'Aruba SuperSite: conviene per creare un sito?',
@@ -23,6 +24,23 @@ const articleSeoTitles: Record<string, string> = {
 };
 
 export const blogArticles = [
+  article({
+    slug: 'google-penalizza-testi-ia',
+    title: 'Google penalizza i testi scritti con l’IA? Cosa rischia il tuo sito',
+    description: 'Google penalizza i testi scritti con l’IA? Scopri cosa verifica SynthID, quando si applicano le regole antispam e come controllare il tuo sito.',
+    excerpt: 'Google ha aperto al pubblico SynthID Detector. Ecco cosa fa il rilevatore e quando i testi di un sito creato con l’IA possono perdere visibilità.',
+    category: 'SEO & Visibilità',
+    image: '/images/blog/covers/blog-google-testi-ia.webp',
+    alt: 'Una lente d’ingrandimento sopra le righe di una pagina web stampata',
+    published: '2026-11-23',
+    modified: '2026-11-23',
+    serviceHref: '/perizia-sito-web/',
+    serviceLabel: 'perizia tecnica del sito',
+    related: ['siti-web-fatti-con-ia-limiti-tecnici-seo', 'come-controllare-un-sito-web-gratis'],
+    intro: [],
+    sections: [],
+    faqs: [],
+  }),
   article({ slug: 'come-controllare-un-sito-web-gratis', title: 'Come controllare gratis un sito web: SEO, velocità e indicizzazione', description: 'Come controllare gratis un sito web con Search Console, PageSpeed e altri strumenti: indicizzazione, SEO, velocità, link rotti e limiti dei test automatici.', excerpt: 'Search Console, PageSpeed e altri tool gratuiti aiutano a trovare segnali utili. Ecco come leggerli senza scambiare un punteggio per una diagnosi.', category: 'SEO & Visibilità', image: '/images/blog/covers/blog-seo-google.webp', alt: 'Schermata editoriale dedicata alla verifica SEO e alla visibilità di un sito web', published: '2026-10-16', modified: '2026-11-06', serviceHref: '/perizia-sito-web/', serviceLabel: 'perizia del sito web', related: ['perche-il-tuo-sito-non-si-trova-su-google', 'sito-web-obsoleto-5-segnali-che-ti-stanno-facendo-perdere-clienti-nel-2026'], intro: [], sections: [], faqs: [] }),
   article({ slug: 'eu-code-week-2026-programmazione-intelligenza-artificiale', title: 'EU Code Week 2026: nell’era dell’intelligenza artificiale, saper programmare serve ancora?', description: 'EU Code Week 2026, dal 10 al 25 ottobre: scopri perché programmazione, competenze digitali e pensiero critico contano anche nell\'era dell\'IA.', excerpt: 'Nell’era dell’IA, capire come funziona la tecnologia resta essenziale per valutarla e guidarla.', category: 'Tecnologia & AI', image: '/images/blog/covers/blog-eu-code-week-2026.webp', alt: 'Laptop con elementi di programmazione, rete di intelligenza artificiale e taccuino con diagrammi logici', published: '2026-10-09', modified: '2026-10-09', serviceHref: '/sito-web-aziendale/', serviceLabel: 'sito web aziendale', related: [], intro: [], sections: [], faqs: [] }),
   article({ slug: 'guida-wordpress-alternative-2026', title: 'Guida WordPress: è davvero facile da usare? Pro, contro e alternative', h1Title: 'WordPress è facile da usare? Plugin, aggiornamenti e alternative', description: 'WordPress è davvero semplice da usare? Guida pratica su plugin, aggiornamenti, sicurezza e alternative per un sito professionale.', excerpt: 'Plugin, aggiornamenti e sicurezza: cosa aspettarti davvero da WordPress prima di sceglierlo.', category: 'Strategia digitale', image: '/images/blog/covers/blog-wordpress.webp', alt: 'Illustrazione editoriale di un sito WordPress e degli strumenti di manutenzione', published: '2026-09-09', modified: '2026-10-02', serviceHref: '/perizia-sito-web/', serviceLabel: 'perizia tecnica del sito', related: ['creare-sito-web-da-soli-conviene', 'quanto-costa-un-sito-web-nel-2026'], intro: ['WordPress è una piattaforma diffusa e può essere una scelta sensata. Il problema nasce quando viene venduta come soluzione automatica: installare un tema non equivale a progettare un sito che chiarisce un’offerta, si carica bene e porta contatti.', 'Prima di scegliere conta capire chi aggiornerà il sito, quali funzioni servono davvero e quanto tempo sei disposto a dedicare a manutenzione, sicurezza e contenuti.'], sections: [{ title: 'Quando WordPress è una buona scelta', paragraphs: ['Può funzionare bene per progetti editoriali, siti che richiedono aggiornamenti frequenti o organizzazioni che hanno una persona interna capace di gestire contenuti e manutenzione.', 'La scelta è sana quando tema, plugin, hosting e processo di aggiornamento sono pensati insieme. Non quando si aggiungono strumenti ogni volta che compare un’esigenza.'] }, { title: 'Plugin e aggiornamenti: il costo che non si vede', paragraphs: ['Ogni plugin aggiunge una dipendenza: può richiedere aggiornamenti, introdurre conflitti o rallentare il sito. Non significa che i plugin siano sempre un errore; significa che vanno scelti, ridotti e mantenuti con criterio.', 'Un sito va quindi valutato anche dopo la pubblicazione: chi controlla backup, vulnerabilità, compatibilità e prestazioni? Se la risposta non è chiara, il risparmio iniziale può diventare tempo perso.'] }, { title: 'Le alternative non sono una gara di tecnologie', paragraphs: ['Un sito statico moderno, un CMS headless o una soluzione su misura possono ridurre le parti da aggiornare e rendere il progetto più essenziale. La tecnologia giusta dipende dall’obiettivo, non dalla popolarità della piattaforma.', 'Se il sito esiste già e genera dubbi, prima di rifarlo conviene capire se il blocco è tecnico, di contenuti o di conversione.'] }], faqs: [['WordPress è sicuro?', 'Può esserlo, se core, tema e plugin sono aggiornati, l’hosting è configurato bene e il progetto prevede backup e controlli regolari.'], ['Serve WordPress per fare SEO?', 'No. La SEO dipende da struttura, contenuti, prestazioni, accessibilità e segnali tecnici: non da un CMS in sé.']] }),

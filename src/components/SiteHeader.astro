@@ -11,6 +11,7 @@ const services = [
   { href: '/sito-web-per-negozio/', label: 'Siti per negozi' },
   { href: '/sito-web-per-professionisti/', label: 'Siti per professionisti' },
   { href: '/sito-web-aziendale/', label: 'Siti web aziendali' },
+  { href: '/realizzazione-landing-page/', label: 'Landing page' },
   { href: '/pubblicita-su-google/', label: 'Pubblicità su Google' },
   { href: '/pubblicita-su-chatgpt/', label: 'Pubblicità su ChatGPT' },
 ].map(link => ({ ...link, current: isCurrent(link.href) ? 'page' : undefined }));
@@ -63,6 +64,19 @@ const mainNav = [
     if (menu instanceof HTMLDetailsElement && menuSummary instanceof HTMLElement) {
       menu.addEventListener('toggle', () => { if (menu.open) animateMenu(true); });
       menu.closest('.header-actions')?.querySelector('.top-cta')?.addEventListener('click', () => { menu.open = false; });
+      menu.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !menu.open) return;
+        event.preventDefault();
+        menuAnimation?.cancel();
+        menu.open = false;
+        menuSummary.focus();
+      });
+      menu.addEventListener('focusout', (event) => {
+        if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) {
+          menuAnimation?.cancel();
+          menu.open = false;
+        }
+      });
       menuSummary.addEventListener('click', (event) => {
         if (!menu.open) return;
         event.preventDefault();

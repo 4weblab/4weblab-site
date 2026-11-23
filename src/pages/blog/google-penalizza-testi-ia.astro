@@ -1,0 +1,111 @@
+---
+import '../../styles/global.css';
+import SeoHead from '../../components/SeoHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import { SITE } from '../../config/site';
+import { formatArticleDate, getArticle, getArticleSeoTitle, getArticleVisual } from '../../config/blog';
+
+const article = getArticle('google-penalizza-testi-ia');
+if (!article) throw new Error('Articolo sui testi IA non trovato');
+
+const visual = getArticleVisual(article);
+const pageUrl = `${SITE.url}/blog/${article.slug}/`;
+const structuredData = [{
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` },
+        { '@type': 'ListItem', position: 3, name: article.title, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'BlogPosting',
+      '@id': `${pageUrl}#article`,
+      headline: article.title,
+      description: article.description,
+      image: [`${SITE.url}${visual.image}`],
+      url: pageUrl,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+      datePublished: article.published,
+      dateModified: article.modified,
+      articleSection: article.category,
+      inLanguage: 'it-IT',
+      author: { '@type': 'Organization', name: '4 Web Lab', '@id': `${SITE.url}/#business` },
+      publisher: { '@id': `${SITE.url}/#business` },
+    },
+  ],
+}];
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <SeoHead title={`${getArticleSeoTitle(article)} | 4 Web Lab`} description={article.description} image={visual.image} type="article" structuredData={structuredData} />
+    <meta property="article:published_time" content={article.published} />
+    <meta property="article:modified_time" content={article.modified} />
+    <meta property="article:section" content={article.category} />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <SiteHeader contactTarget="/contatti/" />
+    <main id="contenuto">
+      <article class="article-linear">
+        <header class="article-linear-header">
+          <div class="wrap">
+            <nav class="article-breadcrumb" aria-label="Breadcrumb">
+              <a href="/">Home</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span aria-current="page">Testi IA e Google</span>
+            </nav>
+            <p class="eyebrow light">{article.category}</p>
+            <h1>{article.title}</h1>
+            <p class="article-linear-meta">4 Web Lab · <time datetime={article.published}>{formatArticleDate(article.published)}</time></p>
+          </div>
+        </header>
+
+        <div class="article-linear-body">
+          <p class="article-kicker">Hai fatto il sito con l’IA e adesso ti chiedi se Google possa farlo scendere nei risultati? Usare l’IA per scrivere una pagina, di per sé, non viola le regole di Google. Pubblicare molte pagine quasi uguali per ottenere più visibilità può violare le regole antispam. Anche un sito di poche pagine può faticare a farsi trovare se i testi sono troppo generici.</p>
+
+          <figure class="article-cover">
+            <ResponsiveImage src={visual.image} alt={visual.alt} width={1536} height={1024} sizes="(max-width: 680px) calc(100vw - 40px), 760px" loading="eager" />
+          </figure>
+
+          <h2>Google ha davvero cambiato le regole?</h2>
+          <p>Lo scorso 24 settembre Google ha avviato un aggiornamento antispam, concluso l’8 ottobre. Il 10 novembre ha avviato un aggiornamento generale del posizionamento. Negli annunci dei due aggiornamenti Google non indica i testi scritti con l’IA come bersaglio specifico. <a href="https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu">Aggiornamento antispam</a> · <a href="https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc">Aggiornamento di novembre</a></p>
+          <p>La regola che conta qui risale a marzo 2024. Google può intervenire quando un sito pubblica molte pagine di scarso valore soprattutto per manipolare i risultati di ricerca. Vale a prescindere da chi o da cosa le abbia scritte. Un sito che viola le regole può perdere posizioni o essere escluso dai risultati. <a href="https://developers.google.com/search/blog/2024/03/core-update-spam-policies">Annuncio di marzo 2024</a> · <a href="https://developers.google.com/search/docs/essentials/spam-policies#scaled-content">Norme antispam di Google</a></p>
+
+          <h2>Il rilevatore di Google può controllare i testi del tuo sito?</h2>
+          <p>Il 7 ottobre 2026 Google ha aperto al pubblico SynthID Detector. Il portale cerca una filigrana digitale nelle immagini, nei video e nei file audio prodotti con strumenti compatibili. DeepMind spiega che la tecnologia può anche contrassegnare e riconoscere testi generati da Gemini. Il portale pubblico, però, accetta file multimediali. La documentazione consultata non descrive uno strumento pubblico che scansioni i testi di un sito per segnalare penalizzazioni SEO. <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/">Annuncio di SynthID Detector</a> · <a href="https://deepmind.google/models/synthid/">Documentazione di DeepMind</a></p>
+
+          <h2>Quando il risparmio iniziale diventa lavoro da rifare</h2>
+          <p>Immagina un serramentista che usa l’IA per pubblicare quaranta pagine, una per ogni comune vicino. Cambia il nome della città e lascia il resto quasi identico. Chi arriva da Google vorrebbe capire se l’impresa lavora davvero in quella zona e come prenotare un sopralluogo. Se le pagine ripetono le stesse frasi e servono soprattutto a occupare più risultati, la pubblicazione in serie può ricadere nelle regole antispam. <a href="https://developers.google.com/search/docs/essentials/spam-policies#scaled-content">Cosa dice Google sui contenuti prodotti in massa</a></p>
+          <p>Anche con un sito di cinque pagine puoi avere un problema più comune. «Soluzioni su misura, qualità e professionalità» suona bene, ma vale per qualunque impresa. Se devo sostituire le finestre di casa mi serve sapere se ti occupi anche dello smontaggio, se lavori nel mio comune e cosa devo preparare per chiederti un preventivo. Se devo chiamarti solo per scoprire se fai al caso mio, quella pagina ha ancora del lavoro da fare.</p>
+          <p>Lo stesso vale per la configurazione. Una pagina può avere un’istruzione <code>noindex</code> lasciata dalla fase di prova o essere difficile da raggiungere perché nessuna pagina importante la collega. Una grafica curata può convivere con entrambi i problemi. <a href="/blog/siti-web-fatti-con-ia-limiti-tecnici-seo/">Guida ai limiti tecnici dei siti fatti con l’IA</a></p>
+
+          <h2>Da dove partire se hai già pubblicato</h2>
+          <p>Apri la pagina del servizio che ti interessa vendere di più e controlla se risponde alle domande che ricevi prima di un preventivo. Poi confrontala con le pagine simili. Se cambia solo il nome del comune, valuta se una pagina sulle zone servite chiarirebbe meglio dove lavori e come ti organizzi.</p>
+          <p>Per capire se la pagina è nell’indice di Google, incolla il suo indirizzo in <strong>Controllo URL</strong> di Search Console. Se sospetti un intervento manuale, cerca il report <strong>Azioni manuali</strong>. Un calo di clic può avere più cause. Per orientarti, guarda quali pagine e ricerche hanno perso visibilità e da quando. <a href="https://support.google.com/webmasters/answer/9012289?hl=it">Guida al Controllo URL</a> · <a href="/blog/come-controllare-un-sito-web-gratis/">Come controllare un sito web gratis</a></p>
+
+          <p class="article-interlink">Se il sito è già online e vuoi capire quali problemi affrontare per primi, puoi partire da una <a href={article.serviceHref}>{article.serviceLabel}</a>.</p>
+        </div>
+      </article>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .article-cover {
+    margin: 1.75rem 0;
+  }
+
+  .article-cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+</style>

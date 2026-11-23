@@ -308,7 +308,7 @@
 /* Direction 3: controlled light and tangible screens. */
 .home-test2-page .home-test { --test-heading: "DM Sans", Arial, sans-serif; }
 .home-test2-page .home-test :is(h1,h2,h3) { text-transform:none; letter-spacing:-.045em; }
-.home-test2-page .home-test .laboratory-hero { --hero-inline-padding: max(40px, calc((100vw - 1320px) / 2)); position:relative; display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:36px; padding:62px var(--hero-inline-padding) 66px; overflow:hidden; background:radial-gradient(ellipse at 78% 48%,#46535c 0,transparent 52%),#101a2d; }
+.home-test2-page .home-test .laboratory-hero { --hero-inline-padding: max(40px, calc((100vw - 1320px) / 2)); --hero-logo-bottom-space: 66px; position:relative; display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:36px; padding:62px var(--hero-inline-padding) 0; overflow:hidden; background:radial-gradient(ellipse at 78% 48%,#46535c 0,transparent 52%),#101a2d; }
 .home-test2-page .home-test .laboratory-hero .hero-layout { display:block; width:auto; max-width:none; padding:0; }
 .home-test2-page .home-test .hero h1 { margin-bottom:26px; }
 .home-test2-page .home-test .hero h1 em { color:#d7f54a; }
@@ -333,11 +333,11 @@
 .home-test2-page .home-test .home-start-list strong { text-transform:none; font:700 22px/1.15 var(--sans); }
 .home-test2-page .home-test .board-top strong { text-transform:none; font:700 22px/1.2 var(--sans); }
 @media(max-width:1100px){
-.home-test2-page .home-test .laboratory-hero { --hero-inline-padding: 24px; padding:40px var(--hero-inline-padding); gap:24px; }
+.home-test2-page .home-test .laboratory-hero { --hero-inline-padding: 24px; --hero-logo-bottom-space: 40px; padding:40px var(--hero-inline-padding) 0; gap:24px; }
 .laboratory-devices { height:340px; }
 }
 @media(max-width:800px){
-.home-test2-page .home-test .laboratory-hero { --hero-inline-padding: 20px; grid-template-columns:1fr; padding:32px var(--hero-inline-padding) 20px; gap:28px; }
+.home-test2-page .home-test .laboratory-hero { --hero-inline-padding: 20px; --hero-logo-bottom-space: 20px; grid-template-columns:1fr; padding:32px var(--hero-inline-padding) 0; gap:28px; }
 .laboratory-devices { width:min(100%,600px); margin:auto; height:350px; }
 }
 @media(max-width:450px){.laboratory-devices{height:260px}}
@@ -401,7 +401,7 @@
 .home-test2-page .home-test .test-perizia-layout{grid-template-columns:1fr;gap:20px}
 .home-test2-page .home-test .local-strip>div{display:block}.home-test2-page .home-test .local-strip p{margin:8px 0 0}
 .home-test2-page .home-test .board-main{display:flex}
-.home-test2-page .home-test .diagnostic-feature{grid-template-columns:1fr;grid-template-areas:"copy" "trust" "photo"}
+.home-test2-page .home-test .diagnostic-feature{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "trust" "photo"}
 .home-test2-page .home-test .diagnostic-feature-copy{padding:26px 20px 12px}
 .home-test2-page .home-test .test-trust{padding:0 20px 24px}
 .home-test2-page .home-test .diagnostic-feature-visual img{height:185px}

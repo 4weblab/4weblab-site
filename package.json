@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/create-sitemap-alias.mjs && node scripts/validate-url-consistency.mjs",
+    "build": "astro build && node scripts/format-public-html.mjs && node scripts/create-sitemap-alias.mjs && node scripts/validate-url-consistency.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -17,5 +17,8 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
   }
 }

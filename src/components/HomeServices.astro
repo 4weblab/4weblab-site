@@ -1,0 +1,90 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import '../styles/home-services.css';
+
+const services = [
+  {
+    layout: 'feature',
+    href: '/perizia-sito-web/',
+    title: 'Perizia tecnica del sito web',
+    description: 'Controlliamo il codice pubblico, le configurazioni tecniche, il caricamento e il comportamento da mobile. Nel report trovi i problemi documentati e l’ordine in cui conviene affrontarli.',
+    action: 'Scopri la verifica',
+    image: '/images/perizia-direction-1/report-tecnico.webp',
+  },
+  {
+    layout: 'feature landing',
+    href: '/realizzazione-landing-page/',
+    title: 'Landing page per campagne e offerte',
+    description: 'Una pagina dedicata a ciò che vuoi promuovere, pensata per portare chi clicca verso una richiesta, un’iscrizione o un preordine.',
+    action: 'Scopri le landing page',
+    image: '/images/landing-page/luce-forma-sequenza.webp',
+  },
+  {
+    layout: 'website',
+    href: '/sito-web-per-negozio/',
+    title: 'Siti web per negozi e attività locali',
+    description: 'Mostra cosa vendi, dove sei e quando passare. Chi ti cerca può chiamarti o trovare le indicazioni dalla pagina.',
+    action: 'Vedi i siti per attività locali',
+    image: '/images/home-test/negozio-abbigliamento.webp',
+  },
+  {
+    layout: 'website',
+    href: '/sito-web-per-professionisti/',
+    title: 'Siti web per professionisti',
+    description: 'Per spiegare con chiarezza cosa fai, per chi lavori e perché una persona dovrebbe contattarti.',
+    action: 'Vedi i siti per professionisti',
+    image: '/images/professionisti-direction-3/dossier-progetto.webp',
+  },
+  {
+    layout: 'website',
+    href: '/sito-web-aziendale/',
+    title: 'Siti web aziendali per PMI',
+    description: 'Per presentare servizi, competenze e casi reali a clienti, partner e interlocutori B2B.',
+    action: 'Vedi i siti aziendali',
+    image: '/images/aziende-direction-3/architettura-pagine.webp',
+  },
+  {
+    layout: 'channel',
+    href: '/pubblicita-su-google/',
+    title: 'Google Ads per ottenere richieste',
+    description: 'Prepariamo annunci per chi cerca i tuoi servizi e misuriamo le azioni concordate, come le richieste inviate dal sito.',
+    action: 'Valuta Google Ads',
+    image: '/images/home-test/campagne-google.webp',
+  },
+  {
+    layout: 'channel',
+    href: '/pubblicita-su-chatgpt/',
+    title: 'Pubblicità su ChatGPT',
+    description: 'Valutiamo il tuo progetto, prepariamo gli annunci e gestiamo la campagna in OpenAI Ads Manager.',
+    action: 'Scopri come funziona',
+    image: '/images/home-test/chatgpt-italiano.webp',
+  },
+];
+---
+
+<section id="soluzioni" class="home-services-section" aria-labelledby="home-services-title">
+  <div class="wrap">
+    <div class="home-services-heading">
+      <h2 id="home-services-title">Siti web, verifiche <em>e pubblicità</em></h2>
+      <p>Scopri cosa comprende ogni servizio e quando può esserti utile.</p>
+    </div>
+    <div class="home-services-bento">
+      {services.map(({layout, href, title, description, action, image}) => (
+        <a class:list={['home-service-tile', layout]} href={href}>
+          <div class="home-service-media">
+            {layout.includes('landing') ? (
+              <img src={image} width="1536" height="1024" loading="lazy" decoding="async" alt="" />
+            ) : (
+              <ResponsiveImage src={image} width={960} height={640} sizes="calc(100vw - 40px)" alt="" />
+            )}
+          </div>
+          <div class="home-service-tile-copy">
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <span class="home-service-action">{action} <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

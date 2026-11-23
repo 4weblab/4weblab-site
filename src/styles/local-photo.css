@@ -107,6 +107,7 @@
 }
 
 .local-photo .local-needs-heading { grid-row: auto; }
+.local-photo .local-needs-heading > .eyebrow { color: var(--label-dark); }
 
 .local-photo .local-needs-copy {
   padding: 0;
