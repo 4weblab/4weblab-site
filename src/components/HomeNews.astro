@@ -1,0 +1,132 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import { formatArticleDate, getArticleVisual, orderedBlogArticles } from '../config/blog';
+
+const latestArticles = orderedBlogArticles.slice(0, 3);
+---
+
+{latestArticles.length > 0 && (
+  <section class="home-news" aria-labelledby="ultime-news">
+    <div class="wrap">
+      <div class="home-news-heading">
+        <h2 id="ultime-news">Ultime dal blog</h2>
+        <a class="plain" href="/blog/">Tutti gli articoli <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="home-news-list" role="list">
+        {latestArticles.map(article => (
+          <li>
+            <a class="home-news-card" href={`/blog/${article.slug}/`}>
+              <ResponsiveImage
+                src={getArticleVisual(article).image}
+                alt=""
+                width={1536}
+                height={1024}
+                sizes="(max-width: 680px) calc(100vw - 80px), 33vw"
+              />
+              <div class="home-news-copy">
+                <time datetime={article.published}>{formatArticleDate(article.published)}</time>
+                <h3>{article.title}</h3>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .home-news {
+    padding-block: clamp(40px, 6vw, 88px);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .home-news-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px 24px;
+    margin-block-end: 24px;
+  }
+
+  .home-news-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .home-news-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    inline-size: 100%;
+    min-block-size: max(100%, 260px);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--ink);
+    color: white;
+    text-decoration: none;
+  }
+
+  .home-news-card :global(picture),
+  .home-news-card::before {
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-news-card :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-news-card::before {
+    z-index: 1;
+    content: '';
+    background: linear-gradient(to bottom, rgb(8 15 27 / .25), rgb(8 15 27 / .75) 50%, rgb(8 15 27 / .97));
+  }
+
+  .home-news-copy {
+    position: relative;
+    z-index: 2;
+    padding: clamp(18px, 2.5vw, 32px);
+  }
+
+  time {
+    display: block;
+    margin-block-end: 8px;
+    color: #e2eaf5;
+  }
+
+  .home-news-copy h3 { margin: 0; color: inherit; }
+  .home-news-card:hover h3 { text-decoration: underline; text-underline-offset: .16em; }
+  .home-news-card:focus-visible { outline-offset: -5px; }
+
+  @media (max-width: 680px) {
+    .home-news-list {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(100% - 40px);
+      gap: 12px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      padding-block-end: 8px;
+    }
+
+    .home-news-list li {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+  }
+</style>

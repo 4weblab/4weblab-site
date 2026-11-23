@@ -1,0 +1,75 @@
+:root {
+  --type-body: 1.0625rem;
+  --type-lead: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  --type-h1: clamp(2.5rem, 5vw, 3.75rem);
+  --type-h2: clamp(1.875rem, 3.4vw, 2.5rem);
+  --type-h3: clamp(1.375rem, 2.2vw, 1.5rem);
+  --type-button: .875rem;
+  --type-base: 1rem;
+  --leading-body: 1.65;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: var(--type-base);
+  line-height: 1.6;
+}
+
+main :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+main h1 {
+  font-size: var(--type-h1);
+  line-height: 1.08;
+}
+
+main h2 {
+  font-size: var(--type-h2);
+  line-height: 1.15;
+}
+
+main :where(h3, h4, h5, h6) {
+  font-size: var(--type-h3);
+  line-height: 1.25;
+}
+
+/* Editorial emphasis, notes and technical labels keep their dedicated styles. */
+main :where(p, li):not(:where(
+  blockquote *, figcaption *, .logo-showcase *, .eyebrow, .hero-location,
+  .section-context, .statement, .article-linear-meta, .article-sources,
+  .privacy, .form-status, .promo-kicker, .promo-label, .promo-microcopy,
+  .promo-plan-audience, .promo-privacy, .promo-form-status, .promo-plan-discount,
+  .promo-big-copy, .promo-process-lead, .promo-offer-note,
+  [class$="-note"], [class$="-badge"], [class$="-caption"], [class$="-status"], [class$="-label"]
+)) {
+  font-family: var(--sans);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+
+main :is(.lead, .article-kicker, .legal-page__intro, .promo-hero-lead) {
+  font-family: var(--sans);
+  font-size: var(--type-lead);
+  line-height: var(--leading-body);
+}
+
+main details > summary {
+  font-family: var(--sans);
+  font-size: var(--type-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+:is(.button, .promo-button, .promo-top-cta) {
+  font-family: var(--sans);
+  font-size: var(--type-button);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+main :where(input:not([type="checkbox"], [type="hidden"]), select, textarea) {
+  font-family: var(--sans);
+  font-size: var(--type-base);
+}

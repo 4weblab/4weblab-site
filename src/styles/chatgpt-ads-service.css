@@ -1,19 +1,20 @@
 /* Direzione 3 approvata: gesto fotografico, serif e palette ufficiale. Solo ChatGPT Ads. */
 .chatgpt-direction { background: var(--paper); }
-.chatgpt-direction h1, .chatgpt-direction h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.04em; }
+.chatgpt-direction h1, .chatgpt-direction h2 { letter-spacing: -.04em; }
 .chatgpt-direction .breadcrumb-strip { background: var(--paper); color: var(--ink); }
 .chatgpt-direction .breadcrumb-strip a, .chatgpt-direction .breadcrumb-strip span { color: var(--ink); }
 .chatgpt-direction .cg-hero { padding: 32px 0 54px; }
 .chatgpt-direction .cg-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: center; }
 .chatgpt-direction .cg-hero-copy { min-width: 0; position: relative; z-index: 1; }
 .chatgpt-direction .hero-location { margin: 0 0 22px; color: var(--ink); font: 400 11px/1.5 var(--mono); letter-spacing: .04em; }
-.chatgpt-direction .cg-hero h1 { max-width: 12ch; margin: 0 0 28px; font-size: clamp(54px, 5vw, 70px); line-height: 1.03; }
+.chatgpt-direction .cg-hero h1 { max-width: 12ch; margin: 0 0 28px; }
 .chatgpt-direction .cg-prose { font-size: 17px; line-height: 1.65; }
 .chatgpt-direction .cg-prose p { margin: 0 0 18px; }
 .chatgpt-direction .cg-prose > :last-child { margin-bottom: 0; }
 .chatgpt-direction .cg-money { white-space: nowrap; }
 .chatgpt-direction .cg-hero .actions { margin-top: 26px; gap: 12px; align-items: stretch; }
-.chatgpt-direction .button, .chatgpt-direction .cg-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 18px; border-radius: 999px; font: 700 14px/1.4 var(--sans); text-align: center; text-decoration: none; }
+.chatgpt-direction .button, .chatgpt-direction .cg-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 18px; border-radius: 999px; text-align: center; text-decoration: none; }
+.chatgpt-direction .cg-secondary { font: 700 14px/1.4 var(--sans); }
 .chatgpt-direction .cg-secondary { border: 1px solid var(--ink); color: var(--ink); }
 .chatgpt-direction .cg-secondary:hover { background: var(--ink); color: var(--paper); }
 .chatgpt-direction figure { min-width: 0; margin: 0; }
@@ -39,8 +40,9 @@
 .chatgpt-direction .cg-setup { padding-bottom: 48px; }
 .chatgpt-direction .cg-setup-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr); gap: 38px; align-items: center; margin: 24px 0; }
 .chatgpt-direction .cg-inclusions ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; counter-reset: cg-inclusion; }
-.chatgpt-direction .cg-inclusions li { position: relative; min-width: 0; padding: 20px 0 20px 38px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.6; counter-increment: cg-inclusion; }
-.chatgpt-direction .cg-inclusions li::before { content: counter(cg-inclusion); position: absolute; top: 23px; left: 0; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); font: 700 14px/1 var(--sans); }
+.chatgpt-direction .cg-inclusions li { position: relative; min-width: 0; padding: 20px 0 20px 38px; border-top: 1px solid var(--line); counter-increment: cg-inclusion; }
+.chatgpt-direction .cg-inclusions li::before { content: counter(cg-inclusion); position: absolute; top: 23px; left: 0; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); }
+.chatgpt-direction .cg-inclusions li::before { font-weight: 700; }
 .chatgpt-direction .cg-setup-grid img { border-radius: 14px; }
 .chatgpt-direction .cg-setup-notes { max-width: 100ch; margin-bottom: 26px; }
 .chatgpt-direction .cg-management { padding: 48px 0; background: var(--ink); color: var(--paper); }
@@ -49,7 +51,7 @@
 .chatgpt-direction .cg-management-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 44px; }
 .chatgpt-direction .cg-management-grid > .cg-prose { border-right: 1px solid #ffffff55; padding-right: 30px; color: #dbe4ef; }
 .chatgpt-direction .cg-management-actions ul { margin: 0; padding: 0; list-style: none; }
-.chatgpt-direction .cg-management-actions li { position: relative; padding-left: 22px; margin-bottom: 12px; font-size: 17px; line-height: 1.6; }
+.chatgpt-direction .cg-management-actions li { position: relative; padding-left: 22px; margin-bottom: 12px; }
 .chatgpt-direction .cg-management-actions li:last-child { margin-bottom: 0; }
 .chatgpt-direction .cg-management-actions li::before { content: ''; position: absolute; top: 11px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
 .chatgpt-direction .cg-management-notes { margin-top: 30px; padding-top: 26px; border-top: 1px solid #ffffff38; color: #dbe4ef; }
@@ -74,8 +76,8 @@
 .chatgpt-direction .cg-landing-figure figcaption { text-align: center; margin-top: 26px; }
 .chatgpt-direction .cg-faq { display: block; padding-top: 42px; padding-bottom: 68px; }
 .chatgpt-direction .cg-faq > div:last-child { padding-top: 0; }
-.chatgpt-direction h2 { margin: 0 0 28px; font-size: clamp(32px, 3vw, 42px); line-height: 1.15; text-wrap: balance; }
-.chatgpt-direction .cg-faq summary { min-height: 60px; padding: 18px 0; font-size: 17px; }
+.chatgpt-direction h2 { margin: 0 0 28px; text-wrap: balance; }
+.chatgpt-direction .cg-faq summary { min-height: 60px; padding: 18px 0; }
 .chatgpt-direction .cg-faq summary span { color: var(--ink); }
 .chatgpt-direction .cg-faq-answer { max-width: 85ch; color: var(--muted); font-size: 16px; line-height: 1.65; }
 .chatgpt-direction .cg-faq-answer p { max-width: none; margin: 0 0 18px; }
@@ -92,12 +94,11 @@
 .chatgpt-direction .cg-contact .privacy { margin: 0; font-size: 14px; line-height: 1.6; }
 @media (max-width: 1100px) and (min-width: 901px) {
   .chatgpt-direction .cg-hero-grid { gap: 20px; }
-  .chatgpt-direction .cg-hero h1 { font-size: 56px; }
 }
 @media (max-width: 900px) {
   .chatgpt-direction .cg-hero-grid, .chatgpt-direction .cg-contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .chatgpt-direction .cg-hero-copy { max-width: 720px; }
-  .chatgpt-direction .cg-hero h1 { max-width: 16ch; font-size: clamp(48px, 7vw, 62px); }
+  .chatgpt-direction .cg-hero h1 { max-width: 16ch; }
   .chatgpt-direction .cg-hero-figure { width: min(480px, 100%); margin: auto; }
   .chatgpt-direction .cg-format-grid, .chatgpt-direction .cg-setup-grid, .chatgpt-direction .cg-management-grid, .chatgpt-direction .cg-landing-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .chatgpt-direction .cg-format-grid figure { width: min(400px, 100%); margin: 0 auto; }
@@ -111,13 +112,10 @@
   .chatgpt-direction .wrap { width: calc(100% - 40px); }
   .chatgpt-direction .cg-hero { padding: 22px 0 36px; }
   .chatgpt-direction .hero-location { font-size: 10px; }
-  .chatgpt-direction .cg-hero h1 { font-size: clamp(43px, 11.5vw, 50px); }
   .chatgpt-direction .cg-hero .actions { flex-direction: column; }
   .chatgpt-direction .cg-hero .actions > a { width: 100%; }
   .chatgpt-direction .cg-phone-scene { transform: none; }
-  .chatgpt-direction h2 { font-size: 32px; }
   .chatgpt-direction .cg-faq { padding-top: 32px; padding-bottom: 42px; }
-  .chatgpt-direction .cg-faq summary { font-size: 16px; }
   .chatgpt-direction .contact { padding: 42px 0; }
   .chatgpt-direction .cg-contact form { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .chatgpt-direction .cg-section { padding-top: 28px; padding-bottom: 28px; }

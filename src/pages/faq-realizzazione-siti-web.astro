@@ -3,13 +3,14 @@ import '../styles/global.css';
 import SeoHead from '../components/SeoHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import HubHero from "../components/HubHero.astro";
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../config/site';
 
 const pageUrl = `${SITE.url}/faq-realizzazione-siti-web/`;
 const groups = [
   { label: 'Prima di iniziare', title: 'Il progetto,<br /><em>senza zone grigie.</em>', questions: [
-    ['Cosa vi serve per iniziare il progetto?', 'Logo, testi anche grezzi, fotografie, listini, riferimenti ai servizi, accessi e contatti ci aiutano a costruire una struttura fedele alla tua attività. Se manca qualcosa, lo definiamo insieme prima di partire: arrivare con le informazioni principali ordinate rende il lavoro più rapido.'],
+    ['Cosa vi serve per iniziare il progetto?', 'Logo, testi anche grezzi, fotografie, riferimenti ai servizi, accessi e contatti ci aiutano a costruire una struttura fedele alla tua attività. Se manca qualcosa, lo definiamo insieme prima di partire: arrivare con le informazioni principali ordinate rende il lavoro più rapido.'],
     ['Posso mantenere il mio dominio, hosting e indirizzo email?', 'Nella maggior parte dei casi sì. Dominio ed email possono restare dove sono. Prima di iniziare verifichiamo l’hosting: se non è adatto per prestazioni o configurazione, ti proponiamo un’alternativa compatibile prima della pubblicazione.'],
     ['A chi appartengono dominio, sito e account dopo la consegna?', 'Dominio, sito e accessi ai servizi collegati restano del cliente. Se l’hosting è gestito da 4 Web Lab, l’accesso tecnico al pannello può restare a noi per motivi di sicurezza e gestione dell’infrastruttura. La titolarità del progetto e del dominio resta comunque tua.'],
     ['Come pubblicate il nuovo sito senza bloccare quello attuale?', 'Il nuovo sito viene sviluppato e verificato prima della pubblicazione. Pianifichiamo il passaggio per ridurre al minimo interruzioni e rischi per sito, dominio ed email aziendale.'],
@@ -45,8 +46,15 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
     <a class="skip" href="#contenuto">Vai al contenuto</a>
     <SiteHeader contactTarget="#faq-contatti" />
     <main id="contenuto">
-      <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQ realizzazione siti web' }]} /></div></div>
-      <section class="faq-hub-hero"><div class="wrap"><p class="hero-location">Home / Domande frequenti</p><h1>Domande frequenti<br /><em>sulla realizzazione di siti web.</em></h1><p class="lead">Cosa serve per partire, chi prepara i contenuti, cosa succede dopo la pubblicazione e come proteggere il lavoro già fatto.</p><a class="plain light" href="#domande">Vai alle domande ↓</a></div></section>
+      <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]} /></div></div>
+      <HubHero
+  eyebrow="Home / Domande frequenti"
+  title="Domande frequenti"
+  emphasis="sulla realizzazione di siti web."
+  description="Cosa serve per partire, chi prepara i contenuti, cosa succede dopo la pubblicazione e come proteggere il lavoro già fatto."
+  symbol="?"
+  action={{ href: "#domande", label: "Vai alle domande" }}
+/>
 
       <section class="faq-hub-intro section wrap"><div><p class="eyebrow">Prima di iniziare</p><h2>Chiarezza<br />prima del<br /><em>preventivo.</em></h2></div><div><p class="statement">Un sito web non è un pacchetto standard. Prima di partire è utile sapere quali materiali servono, chi decide sui contenuti, cosa viene consegnato e come viene gestito il passaggio online.</p><p>Qui trovi le risposte sul lavoro e sulla gestione del progetto. Per dubbi su un servizio specifico, trovi approfondimenti nelle relative pagine.</p></div></section>
 

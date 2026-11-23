@@ -1,20 +1,35 @@
 ---
 import CookieBanner from './CookieBanner.astro';
 import FormFeedback from './FormFeedback.astro';
-interface Props { contactTarget?: string; showHome?: boolean; }
-const { contactTarget = '#contatti', showHome = true } = Astro.props;
-const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-const servicePaths = new Set([
-  '/sito-web-per-negozio/',
-  '/sito-web-per-professionisti/',
-  '/sito-web-aziendale/',
-  '/pubblicita-su-google/',
-  '/pubblicita-su-chatgpt/',
-]);
+interface Props { contactTarget?: string }
+const { contactTarget = '#contatti' } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 const isCurrent = (href: string) => pathname === href;
-const isServiceCurrent = servicePaths.has(pathname);
-const resourcePaths = new Set(['/zone-servite/', '/blog/', '/faq-realizzazione-siti-web/']);
-const isResourceCurrent = resourcePaths.has(pathname) || pathname.startsWith('/realizzazione-siti-web-') || pathname.startsWith('/blog/');
+
+const services = [
+  { href: '/perizia-sito-web/', label: 'Perizia tecnica' },
+  { href: '/sito-web-per-negozio/', label: 'Siti per negozi' },
+  { href: '/sito-web-per-professionisti/', label: 'Siti per professionisti' },
+  { href: '/sito-web-aziendale/', label: 'Siti web aziendali' },
+  { href: '/pubblicita-su-google/', label: 'Pubblicità su Google' },
+  { href: '/pubblicita-su-chatgpt/', label: 'Pubblicità su ChatGPT' },
+].map(link => ({ ...link, current: isCurrent(link.href) ? 'page' : undefined }));
+
+const resources = [
+  { href: '/zone-servite/', label: 'Zone servite', includes: pathname.startsWith('/realizzazione-siti-web-') },
+  { href: '/blog/', label: 'Blog', includes: pathname.startsWith('/blog/') },
+  { href: '/faq-realizzazione-siti-web/', label: 'FAQ' },
+].map(link => ({ ...link, current: isCurrent(link.href) ? 'page' : link.includes ? 'location' : undefined }));
+
+const serviceMenu = { label: 'Servizi', links: services };
+const resourceMenu = { label: 'Risorse', links: resources };
+const mainNav = [
+  { href: '/', label: 'Home', current: isCurrent('/') ? 'page' : undefined },
+  serviceMenu,
+  { href: '/realizzazioni/', label: 'Portfolio', current: isCurrent('/realizzazioni/') ? 'page' : pathname.startsWith('/realizzazioni/') ? 'location' : undefined },
+  resourceMenu,
+  { href: '/contatti/', label: 'Contatti', current: isCurrent('/contatti/') ? 'page' : undefined },
+];
 ---
 
 <script is:inline src="/analytics-consent.js" defer></script>
@@ -47,6 +62,7 @@ const isResourceCurrent = resourcePaths.has(pathname) || pathname.startsWith('/r
     };
     if (menu instanceof HTMLDetailsElement && menuSummary instanceof HTMLElement) {
       menu.addEventListener('toggle', () => { if (menu.open) animateMenu(true); });
+      menu.closest('.header-actions')?.querySelector('.top-cta')?.addEventListener('click', () => { menu.open = false; });
       menuSummary.addEventListener('click', (event) => {
         if (!menu.open) return;
         event.preventDefault();
@@ -91,58 +107,36 @@ const isResourceCurrent = resourcePaths.has(pathname) || pathname.startsWith('/r
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialiseInteractionPolish, { once: true });
   else initialiseInteractionPolish();
 </script>
-<header>
+<header class="site-header">
   <a class="brand brand-image" href="/" aria-label="4 Web Lab, home"><img src="/4weblab-logo-header.svg" width="240" height="88" alt="4 Web Lab" /></a>
-  <nav aria-label="Navigazione principale">
-    {showHome && <a class="nav-home" href="/" aria-label="Home" aria-current={isCurrent('/') ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" /></svg></a>}
-    <a href="/perizia-sito-web/" aria-current={isCurrent('/perizia-sito-web/') ? 'page' : undefined}>Perizia</a>
-    <details class:list={['service-menu', { 'is-current': isServiceCurrent }]}>
-      <summary>Servizi <span aria-hidden="true">+</span></summary>
-      <div class="service-menu-panel">
-        <a href="/sito-web-per-negozio/" aria-current={isCurrent('/sito-web-per-negozio/') ? 'page' : undefined}>Siti per negozi</a>
-        <a href="/sito-web-per-professionisti/" aria-current={isCurrent('/sito-web-per-professionisti/') ? 'page' : undefined}>Siti per professionisti</a>
-        <a href="/sito-web-aziendale/" aria-current={isCurrent('/sito-web-aziendale/') ? 'page' : undefined}>Siti web aziendali</a>
-        <a href="/pubblicita-su-google/" aria-current={isCurrent('/pubblicita-su-google/') ? 'page' : undefined}>Google Ads</a>
-        <a href="/pubblicita-su-chatgpt/" aria-current={isCurrent('/pubblicita-su-chatgpt/') ? 'page' : undefined}>ChatGPT Ads</a>
-      </div>
-    </details>
-    <a href="/realizzazioni/" aria-current={isCurrent('/realizzazioni/') || pathname.startsWith('/realizzazioni/') ? 'page' : undefined}>Portfolio</a>
-    <details class:list={['service-menu', 'resource-menu', { 'is-current': isResourceCurrent }]}>
-      <summary>Risorse <span aria-hidden="true">+</span></summary>
-      <div class="service-menu-panel">
-        <a href="/zone-servite/" aria-current={isCurrent('/zone-servite/') || pathname.startsWith('/realizzazione-siti-web-') ? 'page' : undefined}>Zone servite</a>
-        <a href="/blog/" aria-current={isCurrent('/blog/') || pathname.startsWith('/blog/') ? 'page' : undefined}>Blog</a>
-        <a href="/faq-realizzazione-siti-web/" aria-current={isCurrent('/faq-realizzazione-siti-web/') ? 'page' : undefined}>FAQ</a>
-      </div>
-    </details>
+  <nav class="header-nav" aria-label="Navigazione principale">
+    {mainNav.map(item => 'links' in item ? (
+      <details name="header-desktop" class:list={['service-menu', { 'is-current': item.links.some(link => link.current) }]}>
+        <summary>{item.label} <span aria-hidden="true">+</span></summary>
+        <div class="service-menu-panel">
+          {item.links.map(link => <a href={link.href} aria-current={link.current}>{link.label}</a>)}
+        </div>
+      </details>
+    ) : (
+      <a href={item.href} aria-current={item.current}>{item.label}</a>
+    ))}
   </nav>
   <div class="header-actions">
     <a class="top-cta" href={contactTarget}>Parliamone <span aria-hidden="true">→</span></a>
     <details class="mobile-menu">
-      <summary aria-label="Apri il menu di navigazione"><span class="mobile-menu-icon" aria-hidden="true"></span><span class="sr-only">Apri il menu</span></summary>
+      <summary aria-label="Menu di navigazione"><span class="mobile-menu-icon" aria-hidden="true"></span></summary>
       <div class="mobile-menu-panel">
         <nav aria-label="Navigazione mobile">
-          <a href="/" aria-current={isCurrent('/') ? 'page' : undefined}>Home</a>
-          <a href="/perizia-sito-web/" aria-current={isCurrent('/perizia-sito-web/') ? 'page' : undefined}>Perizia</a>
-          <details class:list={['mobile-service-menu', { 'is-current': isServiceCurrent }]}>
-            <summary>Servizi <span aria-hidden="true">+</span></summary>
-            <div class="mobile-service-links">
-              <a href="/sito-web-per-negozio/" aria-current={isCurrent('/sito-web-per-negozio/') ? 'page' : undefined}>Sito web per negozio</a>
-              <a href="/sito-web-per-professionisti/" aria-current={isCurrent('/sito-web-per-professionisti/') ? 'page' : undefined}>Sito web per professionisti</a>
-              <a href="/sito-web-aziendale/" aria-current={isCurrent('/sito-web-aziendale/') ? 'page' : undefined}>Sito web aziendale</a>
-              <a href="/pubblicita-su-google/" aria-current={isCurrent('/pubblicita-su-google/') ? 'page' : undefined}>Pubblicità su Google</a>
-              <a href="/pubblicita-su-chatgpt/" aria-current={isCurrent('/pubblicita-su-chatgpt/') ? 'page' : undefined}>Pubblicità su ChatGPT</a>
-            </div>
-          </details>
-          <a href="/realizzazioni/" aria-current={isCurrent('/realizzazioni/') || pathname.startsWith('/realizzazioni/') ? 'page' : undefined}>Portfolio</a>
-          <details class:list={['mobile-service-menu', { 'is-current': isResourceCurrent }]}>
-            <summary>Risorse <span aria-hidden="true">+</span></summary>
-            <div class="mobile-service-links">
-              <a href="/zone-servite/" aria-current={isCurrent('/zone-servite/') || pathname.startsWith('/realizzazione-siti-web-') ? 'page' : undefined}>Zone servite</a>
-              <a href="/blog/" aria-current={isCurrent('/blog/') || pathname.startsWith('/blog/') ? 'page' : undefined}>Blog</a>
-              <a href="/faq-realizzazione-siti-web/" aria-current={isCurrent('/faq-realizzazione-siti-web/') ? 'page' : undefined}>FAQ</a>
-            </div>
-          </details>
+          {mainNav.map(item => 'links' in item ? (
+            <details name="header-mobile" class:list={['mobile-service-menu', { 'is-current': item.links.some(link => link.current) }]}>
+              <summary>{item.label} <span aria-hidden="true">+</span></summary>
+              <div class="mobile-service-links">
+                {item.links.map(link => <a href={link.href} aria-current={link.current}>{link.label}</a>)}
+              </div>
+            </details>
+          ) : (
+            <a href={item.href} aria-current={item.current}>{item.label}</a>
+          ))}
         </nav>
       </div>
     </details>

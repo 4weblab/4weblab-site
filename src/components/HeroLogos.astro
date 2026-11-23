@@ -1,0 +1,171 @@
+---
+const logos = [
+  ['Riva Sonora', 'riva-sonora'],
+  ['Quercia Ottava', 'quercia-ottava'],
+  ['Filo di Quota', 'filo-di-quota'],
+  ['Vela Isobara', 'vela-isobara'],
+  ['Cadmio Zero', 'cadmio-zero'],
+  ['Carta Settima', 'carta-settima'],
+  ['Faro Remoto', 'faro-remoto'],
+  ['Argilla Quieta', 'argilla-quieta'],
+  ['Nido Orbitale', 'nido-orbitale'],
+  ['Selce Nera', 'selce-nera'],
+  ['Ottica Frattale', 'ottica-frattale'],
+  ['Tramavia', 'tramavia'],
+];
+---
+
+<div class="hero-logos">
+  <p id="hero-logos-instructions" class="sr-only">Quando selezioni la fascia, puoi scorrere i loghi con le frecce sinistra e destra.</p>
+  <div class="hero-logos-scroll" data-logo-scroll role="region" tabindex="0" aria-label="Loghi di esempio" aria-describedby="hero-logos-instructions">
+    <div class="hero-logos-track">
+      <ul class="hero-logos-set" data-logo-set role="list">
+        {logos.map(([name, slug]) => (
+          <li><img src={`/loghi-concept/${slug}.svg`} alt={name} decoding="async" draggable="false" /></li>
+        ))}
+      </ul>
+      <ul class="hero-logos-set" data-logo-copy aria-hidden="true" hidden>
+        {logos.map(([, slug]) => (
+          <li><img src={`/loghi-concept/${slug}.svg`} alt="" decoding="async" draggable="false" /></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const strip = document.querySelector<HTMLElement>('[data-logo-scroll]');
+  const set = strip?.querySelector<HTMLElement>('[data-logo-set]');
+  const copy = strip?.querySelector<HTMLElement>('[data-logo-copy]');
+
+  function setUpLogoStrip(strip: HTMLElement, set: HTMLElement, copy: HTMLElement) {
+    const devices = strip.closest('.laboratory-hero')?.querySelector<HTMLElement>('.laboratory-devices');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const speed = 36;
+    let frame = 0;
+    let cycle = 0;
+    let position = 0;
+    let previousTime: number | undefined;
+    let inView = false;
+    let manual = false;
+
+    function animate(time: number) {
+      if (previousTime !== undefined) {
+        position = (position + Math.min(time - previousTime, 50) * speed / 1000) % cycle;
+        strip.scrollLeft = position;
+      }
+      previousTime = time;
+      frame = requestAnimationFrame(animate);
+    }
+
+    function syncPlayback() {
+      const looping = !manual && !reducedMotion.matches && cycle > strip.clientWidth;
+      const hideCopy = !looping;
+      if (copy.hidden !== hideCopy) {
+        const scroll = strip.scrollLeft;
+        copy.hidden = hideCopy;
+        if (hideCopy) strip.scrollLeft = cycle ? scroll % cycle : 0;
+      }
+      strip.toggleAttribute('data-logo-loop', looping);
+
+      if (!looping || !inView || document.hidden || devices?.dataset.float !== 'running') {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        previousTime = undefined;
+      } else if (!frame) {
+        position = strip.scrollLeft;
+        frame = requestAnimationFrame(animate);
+      }
+    }
+
+    function useManualScroll() {
+      if (manual) return;
+      manual = true;
+      syncPlayback();
+    }
+
+    const sizing = new ResizeObserver(() => {
+      cycle = set.getBoundingClientRect().width;
+      syncPlayback();
+    });
+    sizing.observe(set);
+    sizing.observe(strip);
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncPlayback();
+    });
+    intersection.observe(strip);
+
+    strip.addEventListener('focus', useManualScroll);
+    strip.addEventListener('pointerdown', useManualScroll, { passive: true });
+    strip.addEventListener('wheel', (event) => {
+      if (event.deltaX || event.shiftKey) useManualScroll();
+    }, { passive: true });
+    document.addEventListener('visibilitychange', syncPlayback);
+    reducedMotion.addEventListener('change', syncPlayback);
+    if (devices) {
+      new MutationObserver(() => {
+        if (devices.dataset.float === 'running') manual = false;
+        syncPlayback();
+      }).observe(devices, { attributeFilter: ['data-float'] });
+    }
+  }
+
+  if (strip && set && copy) setUpLogoStrip(strip, set, copy);
+</script>
+
+<style>
+  .hero-logos {
+    --logo-gap: clamp(1.25rem, 3.4vw, 3.4rem);
+    --logo-height: clamp(2.15rem, 3.8vw, 3.05rem);
+    min-width: 0;
+    grid-column: 1 / -1;
+    margin-inline: calc(-1 * var(--hero-inline-padding, 0px));
+    padding-block-start: 16px;
+    border-block-start: 1px solid rgb(255 255 255 / .16);
+  }
+
+  .hero-logos-scroll {
+    height: calc(var(--logo-height) + 1rem);
+    padding-block: .2rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #8290a3 transparent;
+  }
+
+  .hero-logos-scroll:focus-visible { outline-offset: -3px; }
+  .hero-logos-scroll[data-logo-loop] { scrollbar-width: none; }
+
+  .hero-logos-track,
+  .hero-logos-set {
+    display: flex;
+    width: max-content;
+  }
+
+  .hero-logos-set {
+    align-items: center;
+    gap: var(--logo-gap);
+    list-style: none;
+    padding: 0 var(--logo-gap) 0 0;
+    margin: 0;
+  }
+
+  .hero-logos-set[hidden] { display: none; }
+
+  .hero-logos-set li {
+    display: grid;
+    place-items: center;
+    width: clamp(7.5rem, 11.5vw, 11rem);
+    height: var(--logo-height);
+  }
+
+  .hero-logos-set img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+</style>

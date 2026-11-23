@@ -166,7 +166,7 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
   .elisa-before-copy ul { margin: 40px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .elisa-before-copy li { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .elisa-before-copy li span { color: var(--label); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-  .elisa-before-copy li p { margin: 0; color: #314057; font-size: 14px; line-height: 1.5; }
+  .elisa-before-copy li p { margin: 0; color: #314057; }
   .elisa-before figure, .elisa-showcase figure, .elisa-performance figure { margin: 0; overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
   .elisa-before img, .elisa-showcase img, .elisa-performance img { display: block; width: 100%; height: auto; }
   .elisa-before figcaption, .elisa-performance figcaption { border-color: var(--line); color: var(--muted); }
@@ -174,17 +174,17 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
   .elisa-section-heading { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 64px; align-items: end; margin-bottom: 60px; }
   .elisa-section-heading .eyebrow, .elisa-section-heading h2 { grid-column: 2; text-align: right; }
   .elisa-section-heading h2 { margin-top: 4px; }
-  .elisa-section-heading > p:last-child { grid-column: 1; grid-row: 1 / span 2; max-width: 35rem; margin: 0 0 4px; color: var(--muted); font-size: 18px; }
+  .elisa-section-heading > p:last-child { grid-column: 1; grid-row: 1 / span 2; max-width: 35rem; margin: 0 0 4px; color: var(--muted); }
   .elisa-intervention-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
   .elisa-intervention-grid article { min-height: 270px; padding: 25px 26px 28px 0; border-bottom: 1px solid var(--line); }
   .elisa-intervention-grid article + article { padding-left: 26px; border-left: 1px solid var(--line); }
   .elisa-intervention-grid span { color: var(--label); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-  .elisa-intervention-grid h3 { margin: 24px 0 12px; font: 600 25px/1.05 var(--serif); letter-spacing: -.02em; }
-  .elisa-intervention-grid p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .elisa-intervention-grid h3 { margin: 24px 0 12px; letter-spacing: -.02em; }
+  .elisa-intervention-grid p { margin: 0; color: var(--muted); }
   .elisa-after { padding: 116px 0; background: var(--ink); color: white; }
   .elisa-after-heading { display: grid; grid-template-columns: .95fr 1.05fr; gap: 70px; align-items: end; margin-bottom: 62px; }
   .elisa-after-heading h2 { margin: 0; }
-  .elisa-after-heading > p { max-width: 34rem; margin: 0 0 7px; color: #c5d1e1; font-size: 18px; }
+  .elisa-after-heading > p { max-width: 34rem; margin: 0 0 7px; color: #c5d1e1; }
   .elisa-showcase { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); gap: 16px; align-items: start; }
   .elisa-showcase figure { border-color: var(--dark-line); background: #16233a; }
   .elisa-showcase-home { grid-column: 1 / -1; }
@@ -195,7 +195,7 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
   .elisa-performance { padding: 116px 0; background: #1a2d49; color: white; }
   .elisa-performance-heading { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: end; margin-bottom: 60px; }
   .elisa-performance-heading h2 { margin: 0; }
-  .elisa-performance-heading > div:last-child p { color: #d0d9e6; font-size: 18px; line-height: 1.55; }
+  .elisa-performance-heading > div:last-child p { color: #d0d9e6; }
   .elisa-performance-heading strong { color: var(--lime); }
   .elisa-performance-note { padding-top: 16px; border-top: 1px solid var(--dark-line); font-size: 12px !important; }
   .elisa-performance-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 16px; align-items: stretch; margin-bottom: 34px; }
@@ -206,8 +206,10 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
   .elisa-technical-list { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 42px; border-top: 1px solid var(--line); }
   .elisa-technical-list article { padding: 21px 25px 0 0; }
   .elisa-technical-list article + article { padding-left: 25px; border-left: 1px solid var(--line); }
-  .elisa-technical-list h3 { margin: 0 0 10px; font: 600 23px/1.05 var(--serif); }
-  .elisa-technical-list p, .elisa-note { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .elisa-technical-list h3 { margin: 0 0 10px; }
+  .elisa-technical-list p, .elisa-note { margin: 0; color: var(--muted); }
+  .elisa-note { font-size: 14px; }
+  .elisa-note { line-height: 1.55; }
   .elisa-note { margin-top: 37px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; }
   .elisa-note strong { color: var(--ink); }
   .elisa-testimonial { padding: 120px 0; background: var(--lime); color: var(--ink); }
@@ -220,7 +222,7 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
   .elisa-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: end; }
   .elisa-next-grid h2 { margin: 0; }
   .elisa-next-grid > div:last-child { max-width: 34rem; }
-  .elisa-next-grid > div:last-child > p { margin: 0 0 31px; color: #d0d9e6; font-size: 19px; line-height: 1.45; }
+  .elisa-next-grid > div:last-child > p { margin: 0 0 31px; color: #d0d9e6; }
   @media (max-width: 900px) {
     .elisa-hero-grid, .elisa-before-grid, .elisa-context, .elisa-journey-grid, .elisa-technical, .elisa-after-heading, .elisa-performance-heading, .elisa-next-grid { grid-template-columns: 1fr; gap: 36px; }
     .elisa-hero-media img { min-height: 360px; }
@@ -243,11 +245,10 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
     .elisa-before-copy li { grid-template-columns: 74px 1fr; }
     .elisa-section-heading { grid-template-columns: 1fr; gap: 24px; margin-bottom: 42px; }
     .elisa-section-heading .eyebrow, .elisa-section-heading h2 { grid-column: 1; text-align: left; }
-    .elisa-section-heading > p:last-child { grid-column: 1; grid-row: auto; margin: 0; font-size: 16px; }
+    .elisa-section-heading > p:last-child { grid-column: 1; grid-row: auto; margin: 0; }
     .elisa-intervention-grid { grid-template-columns: 1fr; }
     .elisa-intervention-grid article:nth-child(n) { min-height: auto; padding: 23px 0; border-left: 0; }
     .elisa-after-heading, .elisa-performance-heading { margin-bottom: 42px; }
-    .elisa-after-heading > p, .elisa-performance-heading > div:last-child p { font-size: 16px; }
     .elisa-showcase { gap: 12px; }
     .elisa-performance-grid { gap: 12px; }
     .elisa-performance .button { width: 100%; text-align: center; }
@@ -255,7 +256,6 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
     .elisa-testimonial-grid { grid-template-columns: 1fr; gap: 0; }
     .elisa-quote-mark { margin-bottom: -35px; }
     .elisa-testimonial blockquote p { font-size: 35px; }
-    .elisa-next-grid > div:last-child > p { font-size: 17px; }
   }
 </style>
 </body>

@@ -6,7 +6,6 @@ const updatedPages = new Set([
   '/',
   '/blog/',
   '/blog/come-controllare-un-sito-web-gratis/',
-  '/black-friday-2026/',
   '/perizia-sito-web/',
   '/pubblicita-su-google/',
   '/sito-web-aziendale/',
@@ -46,8 +45,6 @@ export default defineConfig({
         item.lastmod = '2026-11-12T00:00:00.000Z';
       } else if (copyUpdatedPages.has(pathname)) {
         item.lastmod = '2026-11-06T00:00:00.000Z';
-      } else if (pathname === '/black-friday-2026/') {
-        item.lastmod = '2026-11-01T00:00:00.000Z';
       } else if (latestPages.has(pathname)) {
         item.lastmod = '2026-10-27T00:00:00.000Z';
       } else if (updatedPages.has(pathname)) {

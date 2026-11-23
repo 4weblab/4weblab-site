@@ -1,0 +1,62 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  emphasis: string;
+  description: string;
+  symbol: '?' | 'Aa' | 'PD' | '↗';
+  action: { href: string; label: string };
+}
+
+const { eyebrow, title, emphasis, description, symbol, action } = Astro.props;
+---
+
+<section class="hub-hero">
+  <span class="hub-hero-symbol" aria-hidden="true">{symbol}</span>
+  <div class="wrap hub-hero-content">
+    <p class="hero-location">{eyebrow}</p>
+    <h1>{title}<br /><em>{emphasis}</em></h1>
+    <p class="lead">{description}</p>
+    <a class="plain light" href={action.href}>{action.label} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<style>
+  .hub-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: start;
+    min-block-size: 700px;
+    padding-block: 110px 64px;
+    overflow: hidden;
+    color: white;
+    background: radial-gradient(circle at 78% 22%, #2d5688 0, transparent 31%), var(--ink);
+  }
+
+  .hub-hero-content { position: relative; z-index: 1; margin-block: 0; }
+  .hub-hero-content h1 { max-inline-size: 56rem; margin: 0; }
+  .hub-hero-content h1 em { margin: 0; padding: 0; color: var(--lime); background: transparent; }
+  .hub-hero-content .lead { max-inline-size: 43rem; margin: 24px 0 20px; color: #d0d9e6; }
+  .hub-hero-content .plain { display: inline-block; margin: 0; }
+
+  .hub-hero-symbol {
+    position: absolute;
+    inset: 50% clamp(24px, 7vw, 116px) auto auto;
+    transform: translateY(-50%);
+    color: rgb(255 255 255 / .055);
+    font: 600 clamp(180px, 32vw, 480px)/1 var(--serif);
+    letter-spacing: -.08em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  @media (max-width: 680px) {
+    .hub-hero {
+      min-block-size: 590px;
+      padding-block: 52px 48px;
+    }
+
+    .hub-hero-symbol { inset-inline-end: 14px; }
+  }
+</style>

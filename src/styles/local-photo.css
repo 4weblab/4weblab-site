@@ -38,8 +38,6 @@
 
 .local-photo h1,
 .local-photo h2 {
-  font-family: var(--sans);
-  font-weight: 700;
   letter-spacing: -.045em;
 }
 
@@ -47,13 +45,6 @@
   max-width: 9.35em;
   padding-bottom: 22px;
   border-bottom: 1px solid #ffffff80;
-  font-size: clamp(38px, 4.65vw, 67px);
-  line-height: 1;
-}
-
-.local-photo h2 {
-  font-size: clamp(32px, 4vw, 54px);
-  line-height: 1.05;
 }
 
 .local-photo h2 em {
@@ -67,7 +58,6 @@
 .local-photo .local-hero .lead {
   max-width: 36rem;
   color: white;
-  font-size: clamp(17px, 2vw, 20px);
 }
 
 .local-photo .local-hero .actions,
@@ -138,11 +128,6 @@
 .local-photo .local-needs-heading h2 em,
 .local-photo .local-cta h2 em { color: var(--lime); }
 .local-photo .local-needs-points p { color: #d0d9e6; }
-
-.local-photo :is(.local-audience-list, .local-needs-points, .local-continuity-steps) h3 {
-  font-family: var(--sans);
-  font-weight: 700;
-}
 
 .local-photo .local-audience { align-items: start; }
 

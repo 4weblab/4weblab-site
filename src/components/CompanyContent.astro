@@ -3,8 +3,8 @@ import copyData from '../data/service-copy.json';
 import CompanyStructure from './CompanyStructure.astro';
 import ResponsiveImage from './ResponsiveImage.astro';
 
-interface Props { content: typeof copyData.aziende; promotional: boolean; ordinarySubmit: string }
-const { content, promotional, ordinarySubmit } = Astro.props;
+interface Props { content: typeof copyData.aziende }
+const { content } = Astro.props;
 const [audience, research, materials, architecture, enquiries, process, price] = content.sections;
 // Split only at existing paragraph/list boundaries. Every original word is rendered once.
 const paragraphs = (html: string) => [...html.matchAll(/<p\b[^>]*>(.*?)<\/p>/gs)].map(match => match[1]);
@@ -12,7 +12,7 @@ const audienceParagraphs = paragraphs(audience.html);
 const researchParagraphs = paragraphs(research.html);
 const enquiryParagraphs = paragraphs(enquiries.html);
 const processItems = [...process.html.matchAll(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/gs)].map(match => ({ title: match[1], body: match[2] }));
-const priceHtml = promotional ? price.html : price.ordinaryHtml ?? price.html;
+const priceHtml = price.html;
 const priceBlocks = [...priceHtml.matchAll(/<p\b[^>]*>.*?<\/p>|<ul>.*?<\/ul>/gs)].map(match => match[0]);
 const priceListIndex = priceBlocks.findIndex(block => block.startsWith('<ul>'));
 const priceIntro = priceBlocks.slice(0, priceListIndex).join('');
@@ -24,9 +24,7 @@ const priceDetails = priceBlocks.slice(priceListIndex).join('');
       <p class="hero-location">{content.eyebrow}</p>
       <h1>{content.h1}</h1>
       <div class="company-hero-text" set:html={content.heroHtml} />
-      {!promotional && <p class="company-ordinary-price">Da 1.890 € + IVA.</p>}
-      <div class="actions"><a class="button" href={`#${content.contactId}`}>{promotional ? content.primary : ordinarySubmit}</a><a class="plain" href="#prezzo-aziendale">{content.secondary}</a></div>
-      {promotional && <div class="company-promotion" set:html={content.promoHtml} />}
+      <div class="actions"><a class="button" href={`#${content.contactId}`}>{content.primary}</a><a class="plain" href="#cosa-include">{content.secondary}</a></div>
     </div>
     <div class="company-hero-art" aria-hidden="true">
       <ResponsiveImage src="/images/aziende-direction-3/architettura-pagine.webp" width={1200} height={1200} sizes="(max-width: 900px) calc(100vw - 40px), 46vw" alt="" loading="eager" fetchpriority="high" />

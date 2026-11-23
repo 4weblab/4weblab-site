@@ -2,8 +2,8 @@
 import copyData from '../data/service-copy.json';
 import ResponsiveImage from './ResponsiveImage.astro';
 
-interface Props { content: typeof copyData.professionisti; promotional: boolean; ordinarySubmit: string }
-const { content, promotional, ordinarySubmit } = Astro.props;
+interface Props { content: typeof copyData.professionisti }
+const { content } = Astro.props;
 const [questions, writing, pages, process, seo, offer] = content.sections;
 // Split at approved paragraph/list boundaries only. Every source word stays in order.
 const paragraphs = (html: string) => [...html.matchAll(/<p\b[^>]*>(.*?)<\/p>/gs)].map(match => match[1]);
@@ -11,12 +11,10 @@ const questionParagraphs = paragraphs(questions.html);
 const pageParagraphs = paragraphs(pages.html);
 const seoParagraphs = paragraphs(seo.html);
 const processItems = [...process.html.matchAll(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/gs)].map(match => ({ title: match[1], body: match[2] }));
-// Keep each amount and VAT label on one line, without changing any source characters.
-const keepMoneyTogether = (html: string) => html.replace(/(\d[\d.,]* € \+ IVA)/g, '<span class="professional-money">$1</span>');
-const offerHtml = promotional ? offer.html : offer.ordinaryHtml ?? offer.html;
+const offerHtml = offer.html;
 const offerBlocks = [...offerHtml.matchAll(/<p\b[^>]*>.*?<\/p>|<ul>.*?<\/ul>/gs)].map(match => match[0]);
 const offerListIndex = offerBlocks.findIndex(block => block.startsWith('<ul>'));
-const offerIntro = keepMoneyTogether(offerBlocks.slice(0, offerListIndex).join(''));
+const offerIntro = offerBlocks.slice(0, offerListIndex).join('');
 const offerList = offerBlocks[offerListIndex].replace('<ul>', '<ul role="list">');
 const offerNotes = offerBlocks.slice(offerListIndex + 1).join('');
 ---
@@ -26,9 +24,7 @@ const offerNotes = offerBlocks.slice(offerListIndex + 1).join('');
       <p class="hero-location">{content.eyebrow}</p>
       <h1>{content.h1}</h1>
       <div class="professional-prose" set:html={content.heroHtml} />
-      {!promotional && <p class="professional-ordinary-price">Da 990 € + IVA.</p>}
-      <div class="actions"><a class="button" href={`#${content.contactId}`}>{promotional ? content.primary : ordinarySubmit}</a><a class="professional-secondary" href="#cosa-include">{content.secondary}</a></div>
-      {promotional && <div class="professional-promotion" set:html={keepMoneyTogether(content.promoHtml)} />}
+      <div class="actions"><a class="button" href={`#${content.contactId}`}>{content.primary}</a><a class="professional-secondary" href="#cosa-include">{content.secondary}</a></div>
     </div>
     <div class="professional-hero-art" aria-hidden="true">
       <svg class="professional-browser-outline" viewBox="0 0 400 530" fill="none"><rect x="2" y="2" width="396" height="526" rx="14" stroke="currentColor" /><path d="M2 36H398" stroke="currentColor" /><circle cx="20" cy="20" r="4" stroke="currentColor" /><circle cx="38" cy="20" r="4" stroke="currentColor" /><circle cx="56" cy="20" r="4" stroke="currentColor" /></svg>
@@ -67,7 +63,7 @@ const offerNotes = offerBlocks.slice(offerListIndex + 1).join('');
   <div class="wrap professional-ruled"><h2>{seo.title}</h2><div class="professional-reading-pair">{seoParagraphs.map(paragraph => <p set:html={paragraph} />)}</div></div>
 </section>
 
-<section id={offer.id} class:list={['professional-offer', 'professional-section', { 'professional-offer-promo': promotional }]}>
+<section id={offer.id} class="professional-offer professional-section">
   <div class="wrap">
     <h2>{offer.title}</h2>
     <div class="professional-offer-grid"><div class="professional-offer-price" set:html={offerIntro} /><div class="professional-offer-list" set:html={offerList} /></div>

@@ -4,8 +4,6 @@ import ResponsiveImage from './ResponsiveImage.astro';
 
 interface Props { content: typeof copyData.google }
 const { content } = Astro.props;
-const keepMoneyTogether = (html: string) => html.replace(/(\d[\d.,]* € \+ IVA)/g, '<span class="google-money">$1</span>');
-const highlightPrice = (title: string) => title.replace(/((?:da )?\d[\d.,]* € \+ IVA(?: al mese)?)/, '<mark>$1</mark>');
 const [suitability, setup, management, landing] = content.sections;
 // Rearrange only complete source blocks: preserve every word and reading order.
 const blocks = (html: string) => [...html.matchAll(/<p\b[^>]*>.*?<\/p>|<ul>.*?<\/ul>/gs)].map(match => match[0]);
@@ -17,7 +15,7 @@ const managementBlocks = blocks(management.html);
     <div class="google-hero-copy">
       <p class="hero-location">{content.eyebrow}</p>
       <h1 set:html={content.h1.replace('Google Ads', '<span>Google Ads</span>')} />
-      <div class="google-prose" set:html={keepMoneyTogether(content.heroHtml)} />
+      <div class="google-prose" set:html={content.heroHtml} />
       <div class="actions"><a class="button" href={`#${content.contactId}`}>{content.primary}</a><a class="google-secondary" href="#avvio-google-ads">{content.secondary}</a></div>
     </div>
     <figure class="google-hero-figure" data-visual-caption>
@@ -40,7 +38,7 @@ const managementBlocks = blocks(management.html);
 <section id={setup.id} class="google-section google-setup">
   <span id="metodo-google-ads" aria-hidden="true"></span>
   <div class="wrap google-ruled">
-    <h2 set:html={highlightPrice(setup.title)} />
+    <h2>{setup.title}</h2>
     <div class="google-prose" set:html={setupBlocks.slice(0, 2).join('')} />
     <div class="google-inclusions" set:html={setupBlocks[2].replace('<ul>', '<ul role="list">')} />
     <div class="google-prose google-setup-notes" set:html={setupBlocks.slice(3).join('')} />
@@ -49,7 +47,7 @@ const managementBlocks = blocks(management.html);
 
 <section id={management.id} class="google-section google-management">
   <div class="wrap">
-    <h2 set:html={highlightPrice(management.title)} />
+    <h2>{management.title}</h2>
     <div class="google-management-grid">
       <div class="google-prose google-management-intro" set:html={managementBlocks.slice(0, 2).join('')} />
       <div class="google-management-actions" set:html={managementBlocks[2].replace('<ul>', '<ul role="list">')} />
@@ -60,7 +58,7 @@ const managementBlocks = blocks(management.html);
 
 <section id={landing.id} class="google-section google-landing">
   <div class="wrap">
-    <h2 set:html={highlightPrice(landing.title)} />
+    <h2>{landing.title}</h2>
     <div class="google-landing-grid">
       <figure class="google-landing-figure" data-visual-caption>
         <div class="google-landing-browser">
@@ -70,7 +68,7 @@ const managementBlocks = blocks(management.html);
         </div>
         <figcaption>Esempio illustrativo di landing · Immagine generata</figcaption>
       </figure>
-      <div class="google-prose google-landing-copy" set:html={keepMoneyTogether(landing.html)} />
+      <div class="google-prose google-landing-copy" set:html={landing.html} />
     </div>
   </div>
 </section>

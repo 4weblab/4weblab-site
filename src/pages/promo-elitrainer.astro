@@ -2,7 +2,6 @@
 import '../styles/global.css';
 
 const promoCode = 'SCONTO PROMO ELITRAINER';
-const promoDeadline = '2026-11-06T12:00:00+01:00';
 const plans = [
   {
     id: 'negozio',
@@ -11,8 +10,6 @@ const plans = [
     title: 'Il tuo negozio\nsi fa trovare.',
     image: '/images/negozi-storefront.webp',
     alt: 'Vetrina di un negozio',
-    original: '490 €',
-    price: '343 €',
     features: ['Design e struttura del sito', 'Versione mobile', 'Ottimizzazione tecnica di base', 'Inserimento dei contenuti iniziali', '3 mesi di hosting inclusi*'],
   },
   {
@@ -22,8 +19,6 @@ const plans = [
     title: 'Fai capire\nquanto vali.',
     image: '/images/professionista.webp',
     alt: 'Professionista al lavoro',
-    original: '990 €',
-    price: '693 €',
     features: ['Design su misura', 'Fino a 3 pagine iniziali', 'Versione mobile', 'Base SEO on-page', 'Form e contatti diretti'],
   },
   {
@@ -33,8 +28,6 @@ const plans = [
     title: 'Metti ordine\nalla tua crescita.',
     image: '/images/aziendali-mockup.webp',
     alt: 'Mockup di un sito web aziendale',
-    original: '1.890 €',
-    price: '1.323 €',
     features: ['Architettura multipagina', 'Design dedicato e versione mobile', 'Base SEO tecnica e on-page', 'Form, contatti e tracciamenti essenziali', 'Pubblicazione e passaggio di consegne'],
   },
   {
@@ -55,7 +48,9 @@ const plans = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-    <title>30% di sconto su siti e app personalizzate · Collaborazione di lancio</title>
+    <meta name="description" content="La collaborazione tra 4 Web Lab ed Elisa Piovan offre il 15% di sconto sulla realizzazione di siti web e app personalizzate, senza scadenza." />
+    <link rel="canonical" href="https://4weblab.it/promo-elitrainer/" />
+    <title>15% di sconto su siti web e app · 4 Web Lab ed Elisa Piovan</title>
   </head>
   <body class="promo-page">
     <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -68,7 +63,7 @@ const plans = [
           <a href="#richiedi">Richiedi</a>
         </nav>
         <div class="promo-nav-actions">
-          <a class="promo-top-cta" href="#richiedi">Blocca il 30%</a>
+          <a class="promo-top-cta" href="#richiedi">Richiedi il 15% di sconto</a>
           <details class="promo-mobile-menu">
             <summary aria-label="Apri il menu"><span aria-hidden="true"></span><span class="sr-only">Apri il menu</span></summary>
             <div class="promo-mobile-panel">
@@ -87,31 +82,17 @@ const plans = [
         <div class="promo-hero-noise" aria-hidden="true"></div>
         <div class="wrap promo-hero-grid">
           <div class="promo-hero-copy">
-            <p class="promo-kicker">COLLABORAZIONE DI LANCIO · FINO AL 6 NOVEMBRE, ORE 12:00</p>
-            <h1>Il tuo prossimo progetto<br /><em>parte con il 30% in meno.</em></h1>
-            <p class="promo-hero-lead">Il nuovo sito di Elisa e del suo Team EP è online. Per festeggiare il lancio, apro una collaborazione speciale: fino al 6 novembre alle ore 12:00 puoi scegliere il progetto digitale giusto per la tua attività e bloccare il prezzo promozionale.</p>
+            <p class="promo-kicker">COLLABORAZIONE CON ELISA PIOVAN</p>
+            <h1>Il tuo prossimo progetto<br /><em>parte con il 15% in meno.</em></h1>
+            <p class="promo-hero-lead">Il nuovo sito di Elisa e del suo Team EP è online. Per festeggiare il lancio, apro una collaborazione speciale. Puoi scegliere il progetto digitale giusto per la tua attività e ricevere il 15% di sconto. La promozione non ha scadenza.</p>
             <div class="promo-actions">
               <a class="promo-button" href="#offerta">Scegli il tuo pacchetto ↓</a>
               <a class="promo-text-link" href="https://wa.me/393514656042">Parliamone su WhatsApp ↗</a>
             </div>
-            <p class="promo-microcopy">Quattro soluzioni. Un prezzo trasparente. Una scadenza vera.</p>
-            <aside class="promo-countdown" data-deadline={promoDeadline} aria-label="Tempo rimanente alla scadenza della promo">
-              <p class="promo-countdown-label">Tempo rimasto</p>
-              <div class="promo-countdown-values" role="timer" aria-label="Conto alla rovescia">
-                <span><strong data-countdown-days>--</strong><small>gg</small></span>
-                <b aria-hidden="true">:</b>
-                <span><strong data-countdown-hours>--</strong><small>hh</small></span>
-                <b aria-hidden="true">:</b>
-                <span><strong data-countdown-minutes>--</strong><small>mm</small></span>
-                <b aria-hidden="true">:</b>
-                <span><strong data-countdown-seconds>--</strong><small>ss</small></span>
-              </div>
-              <p class="promo-countdown-note">La promo termina il 6 novembre alle ore 12:00.</p>
-              <p class="sr-only" data-countdown-status aria-live="polite"></p>
-            </aside>
+            <p class="promo-microcopy">Quattro soluzioni per il tuo progetto digitale.</p>
           </div>
           <div class="promo-hero-visual">
-            <div class="promo-sticker"><strong>-30%</strong><span>fino al<br />6 novembre · ore 12</span></div>
+            <div class="promo-sticker"><strong>−15%</strong><span>senza scadenza</span></div>
             <figure class="promo-hero-image"><img src="/images/promo-elitrainer-hero-v2.webp" width="1672" height="940" alt="Pagina web che prende forma in una composizione luminosa" fetchpriority="high" /></figure>
             <div class="promo-hero-caption"><span>NUOVO PROGETTO · NUOVA PRESENZA</span><strong>Adesso tocca al tuo.</strong></div>
           </div>
@@ -121,13 +102,13 @@ const plans = [
       <section class="promo-intro" aria-labelledby="promo-intro-title">
         <div class="wrap promo-intro-grid">
           <div>
-            <p class="promo-label">Una collaborazione, non un codice sconto</p>
+            <p class="promo-label">La collaborazione con Elisa</p>
             <h2 id="promo-intro-title">Il progetto che ti serve.<br /><em>Al momento giusto.</em></h2>
           </div>
           <div class="promo-intro-copy">
             <p class="promo-big-copy">Un progetto digitale non è un vezzo: è il punto in cui una persona decide se fidarsi, chiamare o chiedere un preventivo.</p>
             <p>Per questo ho raccolto quattro partenze chiare. Negozi, professionisti, aziende e studi di settore hanno bisogni diversi: scegli la tua, compila il form e ti ricontatto con il perimetro giusto del progetto.</p>
-            <a class="promo-arrow-link" href="#richiedi">Voglio partire con il 30% →</a>
+            <a class="promo-arrow-link" href="#richiedi">Voglio partire con il 15% di sconto →</a>
           </div>
         </div>
       </section>
@@ -136,10 +117,10 @@ const plans = [
         <div class="wrap">
           <div class="promo-section-heading">
             <div>
-              <p class="promo-label">L'offerta di lancio</p>
+              <p class="promo-label">La promozione della collaborazione</p>
               <h2 id="offerta-title">Quattro modi per<br /><em>farti scegliere.</em></h2>
             </div>
-            <p>Per i primi tre percorsi trovi il prezzo di partenza già scontato. Per un’app personalizzata definiamo insieme il progetto e applichiamo il 30% di sconto al preventivo promo, per richieste ricevute entro il 6 novembre alle ore 12:00.</p>
+            <p>Il 15% di sconto si applica al preventivo per ciascuna delle quattro soluzioni. Per un’app personalizzata definiamo insieme il progetto prima di preparare il preventivo.</p>
           </div>
           <div class="promo-plan-list">
             {plans.map((plan) => (
@@ -166,18 +147,14 @@ const plans = [
                   <h3>{plan.title.split('\n').map((line, index) => <>{index > 0 && <br />}{line}</>)}</h3>
                   <ul>{plan.features.map((feature) => <li><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
                   <div class="promo-plan-footer">
-                    {plan.custom ? (
-                      <div class="promo-custom-price"><strong>Su progetto</strong><span>30% di sconto promo</span></div>
-                    ) : (
-                      <div class="promo-price"><del>{plan.original}</del><strong>{plan.price}</strong><span>+ IVA</span></div>
-                    )}
+                    <p class="promo-plan-discount">15% di sconto</p>
                     <a class="promo-small-cta" href="#richiedi">{plan.custom ? 'Parliamone →' : 'Voglio questo →'}</a>
                   </div>
                 </div>
               </article>
             ))}
           </div>
-          <p class="promo-offer-note">* Per il pacchetto negozio sono inclusi 3 mesi di hosting; dal quarto mese l'hosting è 99 € / anno + IVA. Eventuali extra vengono sempre concordati prima.</p>
+          <p class="promo-offer-note">* Per il pacchetto negozio sono inclusi 3 mesi di hosting; dopo i primi tre mesi puoi rinnovare l’hosting. Eventuali extra vengono sempre concordati prima.</p>
         </div>
       </section>
 
@@ -190,8 +167,8 @@ const plans = [
           </div>
           <div class="promo-steps">
             <article><span>01</span><div><h3>Mi racconti cosa fai</h3><p>Compili il form o mi scrivi su WhatsApp. Bastano attività, obiettivo e contatti.</p></div></article>
-            <article><span>02</span><div><h3>Inquadriamo il progetto</h3><p>Ti restituisco il pacchetto più adatto, cosa comprende e il prezzo già scontato.</p></div></article>
-            <article><span>03</span><div><h3>Partiamo con il tuo nuovo progetto</h3><p>Blocchi la collaborazione entro il 6 novembre alle ore 12:00 e diamo forma al prossimo passo.</p></div></article>
+            <article><span>02</span><div><h3>Inquadriamo il progetto</h3><p>Ti restituisco il pacchetto più adatto, cosa comprende e il preventivo con il 15% di sconto.</p></div></article>
+            <article><span>03</span><div><h3>Partiamo con il tuo nuovo progetto</h3><p>Quando confermi il preventivo, diamo forma al tuo progetto.</p></div></article>
           </div>
         </div>
       </section>
@@ -214,17 +191,17 @@ const plans = [
           <div class="promo-contact-copy">
             <p class="promo-label">Richiedi il tuo preventivo</p>
             <h2 id="contact-title">Il prossimo<br />progetto è<br /><em>questo.</em></h2>
-            <p>Compila il form: ti rispondo con il percorso più adatto e, per le app personalizzate, con un preventivo promo già scontato. Se preferisci parlare subito, scrivimi su WhatsApp.</p>
+            <p>Compila il form. Ti rispondo con il percorso più adatto e un preventivo con il 15% di sconto. Se preferisci parlare subito, scrivimi su WhatsApp.</p>
             <a class="promo-whatsapp" href="https://wa.me/393514656042"><span>CONTATTO DIRETTO</span><strong>Scrivimi su WhatsApp ↗</strong><small>Risposta rapida, senza impegno</small></a>
           </div>
           <form id="promo-elitrainer-form" class="promo-form" method="post" action="https://api.web3forms.com/submit">
             <input type="hidden" name="access_key" value="2afa7184-7e7d-4881-9472-d10ca4e3c6c3" />
-            <input type="hidden" name="subject" value="Richiesta promo Elitrainer - 30% sito o app" />
+            <input type="hidden" name="subject" value="Richiesta promo EliTrainer - 15% sito o app" />
             <input type="hidden" name="source_page" value="promo-elitrainer" />
             <label>Nome *<input name="name" required autocomplete="name" /></label>
             <label>Email *<input name="email" type="email" required autocomplete="email" /></label>
             <label>Telefono<input name="phone" type="tel" autocomplete="tel" /></label>
-            <label>Quale progetto ti interessa? *<select name="service" required><option value="" selected disabled>Scegli una soluzione</option><option value="Sito per negozio - 343 euro + IVA">Sito per negozio · 343 € + IVA</option><option value="Sito per professionista - 693 euro + IVA">Sito per professionista · 693 € + IVA</option><option value="Sito web aziendale - 1323 euro + IVA">Sito web aziendale · 1.323 € + IVA</option><option value="App personalizzata per professionista o studio - preventivo su progetto con 30% promo">App personalizzata per professionista o studio · preventivo su progetto, 30% promo</option><option value="Non so ancora, vorrei un consiglio">Non so ancora, vorrei un consiglio</option></select></label>
+            <label>Quale progetto ti interessa? *<select name="service" required><option value="" selected disabled>Scegli una soluzione</option><option>Sito per negozio</option><option>Sito per professionista</option><option>Sito web aziendale</option><option>App personalizzata per professionista o studio</option><option value="Non so ancora, vorrei un consiglio">Non so ancora, vorrei un consiglio</option></select></label>
             <label>Raccontami cosa vuoi ottenere *<textarea name="message" required rows="4"></textarea></label>
             <label class="promo-code-label">Codice promozionale<input name="promo_code" value={promoCode} readonly aria-readonly="true" /></label>
             <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
@@ -236,52 +213,9 @@ const plans = [
       </section>
     </main>
 
-    <footer class="promo-footer"><div class="wrap"><span>© 4 Web Lab · Collaborazione di lancio</span><span>Promo valida per richieste ricevute entro il 6 novembre alle ore 12:00.</span></div></footer>
+    <footer class="promo-footer"><div class="wrap"><span>© 4 Web Lab · Collaborazione con Elisa Piovan</span><span>15% di sconto su siti web e app personalizzate.</span></div></footer>
 
     <script is:inline>
-      const countdown = document.querySelector('[data-deadline]');
-      const countdownValues = {
-        days: countdown?.querySelector('[data-countdown-days]'),
-        hours: countdown?.querySelector('[data-countdown-hours]'),
-        minutes: countdown?.querySelector('[data-countdown-minutes]'),
-        seconds: countdown?.querySelector('[data-countdown-seconds]'),
-      };
-      const countdownStatus = countdown?.querySelector('[data-countdown-status]');
-      const deadline = countdown ? new Date(countdown.dataset.deadline).getTime() : NaN;
-      let lastAnnouncedMinute = '';
-      let countdownInterval;
-
-      const updateCountdown = () => {
-        if (!countdown || !Number.isFinite(deadline)) return;
-        const remainingSeconds = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
-        const days = Math.floor(remainingSeconds / 86400);
-        const hours = Math.floor((remainingSeconds % 86400) / 3600);
-        const minutes = Math.floor((remainingSeconds % 3600) / 60);
-        const seconds = remainingSeconds % 60;
-        const pad = (value) => String(value).padStart(2, '0');
-
-        countdownValues.days.textContent = pad(days);
-        countdownValues.hours.textContent = pad(hours);
-        countdownValues.minutes.textContent = pad(minutes);
-        countdownValues.seconds.textContent = pad(seconds);
-
-        if (remainingSeconds === 0) {
-          countdown.dataset.expired = 'true';
-          countdownStatus.textContent = 'La promo è terminata.';
-          window.clearInterval(countdownInterval);
-          return;
-        }
-
-        const minuteAnnouncement = `${days}:${hours}:${minutes}`;
-        if (minuteAnnouncement !== lastAnnouncedMinute) {
-          countdownStatus.textContent = `Mancano ${days} giorni, ${hours} ore e ${minutes} minuti alla scadenza della promo.`;
-          lastAnnouncedMinute = minuteAnnouncement;
-        }
-      };
-
-      updateCountdown();
-      countdownInterval = window.setInterval(updateCountdown, 1000);
-
       const promoForm = document.querySelector('#promo-elitrainer-form');
       const promoStatus = document.querySelector('#promo-elitrainer-status');
       promoForm?.addEventListener('submit', async (event) => {
@@ -320,7 +254,7 @@ const plans = [
       .promo-desktop-nav a { color: #eaf0f7; font-size: 14px; font-weight: 700; text-decoration: none; }
       .promo-desktop-nav a:hover, .promo-desktop-nav a:focus-visible { color: var(--promo-yellow); }
       .promo-nav-actions { display: flex; align-items: center; gap: 10px; }
-      .promo-top-cta, .promo-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 18px; border: 1px solid var(--promo-yellow); background: var(--promo-yellow); color: var(--ink); font: 700 13px/1 var(--sans); text-decoration: none; transition: transform .2s var(--ease-out), background .2s var(--ease-out), color .2s var(--ease-out); }
+      .promo-top-cta, .promo-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 18px; border: 1px solid var(--promo-yellow); background: var(--promo-yellow); color: var(--ink); text-decoration: none; transition: transform .2s var(--ease-out), background .2s var(--ease-out), color .2s var(--ease-out); }
       .promo-top-cta:hover, .promo-button:hover { transform: translateY(-2px); background: #fff; color: var(--ink); }
       .promo-mobile-menu { display: none; position: relative; }
       .promo-mobile-menu summary { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .7); list-style: none; cursor: pointer; }
@@ -338,23 +272,14 @@ const plans = [
       .promo-hero-noise { position: absolute; inset: 0; opacity: .22; background: linear-gradient(120deg, transparent 0 47%, rgb(255 103 77 / .18) 47% 47.4%, transparent 47.4% 100%); pointer-events: none; }
       .promo-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(390px, .78fr); gap: clamp(46px, 8vw, 120px); align-items: center; padding-top: 54px; padding-bottom: 70px; }
       .promo-kicker, .promo-label { margin: 0 0 23px; color: var(--promo-coral); font: 11px/1.4 var(--mono); letter-spacing: .11em; text-transform: uppercase; }
-      .promo-page h1, .promo-page h2, .promo-page h3 { font-family: var(--serif); letter-spacing: -.035em; }
-      .promo-page h1 { max-width: 11ch; margin: 0; color: #fff; font: 600 clamp(56px, 7.2vw, 104px)/.91 var(--serif); }
+      .promo-page h1, .promo-page h2, .promo-page h3 { letter-spacing: -.035em; }
+      .promo-page h1 { max-width: 11ch; margin: 0; color: #fff; }
       .promo-page h1 em, .promo-page .promo-offer h2 em, .promo-page .promo-contact h2 em { color: var(--promo-yellow) !important; font-style: italic; background: transparent !important; padding: 0 !important; }
-      .promo-hero-lead { max-width: 570px; margin: 31px 0 28px; color: #d8e2ef; font-size: clamp(18px, 1.65vw, 22px); line-height: 1.5; }
+      .promo-hero-lead { max-width: 570px; margin: 31px 0 28px; color: #d8e2ef; }
       .promo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
       .promo-text-link, .promo-arrow-link { color: inherit; font-weight: 700; text-underline-offset: 5px; }
       .promo-text-link { color: #fff; text-decoration: none; border-bottom: 1px solid var(--promo-coral); padding-bottom: 4px; }
       .promo-microcopy { margin: 34px 0 0; color: #9fb1c9; font: 11px var(--mono); letter-spacing: .04em; }
-      .promo-countdown { width: fit-content; margin-top: 24px; padding: 16px 18px 14px; border: 1px solid rgb(255 255 255 / .28); background: rgb(24 35 59 / .72); }
-      .promo-countdown-label { margin: 0 0 9px; color: var(--promo-yellow); font: 10px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-      .promo-countdown-values { display: flex; align-items: baseline; gap: 8px; color: #fff; }
-      .promo-countdown-values span { display: grid; gap: 2px; min-width: 42px; text-align: center; }
-      .promo-countdown-values strong { font: 600 clamp(28px, 3.2vw, 42px)/.9 var(--serif); letter-spacing: -.04em; }
-      .promo-countdown-values small { color: #aebed4; font: 9px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-      .promo-countdown-values b { color: var(--promo-coral); font: 700 22px/1 var(--mono); }
-      .promo-countdown-note { margin: 10px 0 0; color: #b9c8dc; font-size: 11px; }
-      .promo-countdown[data-expired="true"] { border-color: var(--promo-coral); }
       .promo-hero-visual { position: relative; min-height: 540px; }
       .promo-hero-image { position: absolute; right: 0; bottom: 35px; width: min(100%, 500px); margin: 0; transform: rotate(3deg); border: 1px solid rgb(255 255 255 / .65); background: #253552; box-shadow: 22px 26px 0 rgb(255 103 77 / .8), 0 28px 60px rgb(0 0 0 / .34); }
       .promo-hero-image img { display: block; width: 100%; height: 430px; object-fit: cover; }
@@ -362,21 +287,22 @@ const plans = [
       .promo-sticker strong { display: block; font: 700 32px/.9 var(--serif); }.promo-sticker span { margin-top: 7px; font: 10px/1.1 var(--mono); text-transform: uppercase; }
       .promo-hero-caption { position: absolute; right: -14px; bottom: 0; z-index: 3; display: grid; gap: 4px; padding: 14px 17px; background: var(--promo-coral); color: var(--ink); transform: rotate(-2deg); }.promo-hero-caption span { font: 10px var(--mono); letter-spacing: .08em; }.promo-hero-caption strong { font: 600 25px/1 var(--serif); }
 
-      .promo-intro { padding: 132px 0; background: #f5f3ed; }.promo-intro-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(50px, 9vw, 150px); align-items: start; }.promo-page h2 { margin: 0; color: var(--ink); font: 600 clamp(50px, 6vw, 84px)/.94 var(--serif); }.promo-page .promo-intro h2 em, .promo-page .promo-process h2 em, .promo-page .promo-proof h2 em { color: var(--ink) !important; background: var(--promo-yellow) !important; padding: 0.015em 0.12em 0.08em !important; font-style: italic; }.promo-intro-copy { padding-top: 37px; max-width: 560px; }.promo-intro-copy p { color: var(--muted); }.promo-intro-copy p:not(.promo-big-copy) { max-width: 45ch; }.promo-big-copy { margin: 0 0 25px; color: var(--ink) !important; font-size: clamp(21px, 2.1vw, 29px); line-height: 1.28; }.promo-arrow-link { display: inline-block; margin-top: 24px; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--promo-coral); padding-bottom: 4px; }
+      .promo-intro { padding: 132px 0; background: #f5f3ed; }.promo-intro-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(50px, 9vw, 150px); align-items: start; }.promo-page h2 { margin: 0; color: var(--ink); }.promo-page .promo-intro h2 em, .promo-page .promo-process h2 em, .promo-page .promo-proof h2 em { color: var(--ink) !important; background: var(--promo-yellow) !important; padding: 0.015em 0.12em 0.08em !important; font-style: italic; }.promo-intro-copy { padding-top: 37px; max-width: 560px; }.promo-intro-copy p { color: var(--muted); }.promo-intro-copy p:not(.promo-big-copy) { max-width: 45ch; }.promo-big-copy { margin: 0 0 25px; color: var(--ink) !important; font-size: clamp(21px, 2.1vw, 29px); line-height: 1.28; }.promo-arrow-link { display: inline-block; margin-top: 24px; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--promo-coral); padding-bottom: 4px; }
 
-      .promo-offer { padding: 125px 0 135px; background: var(--promo-surface); color: #fff; }.promo-section-heading { display: flex; justify-content: space-between; gap: 50px; align-items: end; margin-bottom: 68px; }.promo-section-heading h2 { color: #fff; }.promo-section-heading > p { max-width: 390px; margin: 0 0 5px; color: #c0cde0; }.promo-plan-list { display: grid; gap: 22px; }.promo-plan { display: grid; grid-template-columns: minmax(260px, .63fr) 1fr; min-height: 330px; border: 1px solid rgb(255 255 255 / .19); background: #1e2b46; }.promo-plan-app { border-color: var(--promo-yellow); background: #203150; }.promo-plan-visual { position: relative; min-height: 330px; overflow: hidden; }.promo-plan-visual::after { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 45%, #1e2b46); content: ''; }.promo-plan-app .promo-plan-visual::after { background: linear-gradient(90deg, transparent 45%, #203150); }.promo-plan-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }.promo-plan-visual > span { position: absolute; top: 18px; left: 20px; z-index: 1; color: var(--promo-yellow); font: 12px var(--mono); }.promo-app-visual-art { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 24% 30%, rgb(215 245 74 / .17), transparent 34%), linear-gradient(135deg, #15233c, #263a5d); }.promo-app-device { width: 190px; height: 285px; padding: 8px; transform: rotate(-6deg); border: 1px solid rgb(255 255 255 / .55); border-radius: 22px; background: #0b162b; box-shadow: 18px 22px 35px rgb(0 0 0 / .28); }.promo-app-screen { position: relative; height: 100%; display: grid; align-content: start; gap: 18px; padding: 25px 18px 18px; border: 1px solid rgb(215 245 74 / .42); border-radius: 15px; background: linear-gradient(160deg, #213554, #101c32); color: #fff; }.promo-app-screen::before { position: absolute; top: 10px; left: 50%; width: 42px; height: 4px; transform: translateX(-50%); border-radius: 4px; background: rgb(255 255 255 / .45); content: ''; }.promo-app-screen > span { color: var(--promo-yellow); font: 9px var(--mono); letter-spacing: .08em; }.promo-app-screen strong { font: 600 27px/.98 var(--serif); }.promo-app-lines { display: grid; gap: 8px; margin-top: 12px; }.promo-app-lines i { display: block; height: 8px; background: rgb(255 255 255 / .18); }.promo-app-lines i:first-child { width: 78%; background: var(--promo-coral); }.promo-app-lines i:nth-child(2) { width: 92%; }.promo-app-lines i:nth-child(3) { width: 58%; }.promo-app-screen b { width: 34px; height: 34px; display: grid; place-items: center; margin-top: auto; border-radius: 50%; background: var(--promo-yellow); color: var(--ink); font: 24px/1 var(--sans); }.promo-plan-app .promo-plan-audience { color: var(--promo-yellow); }.promo-plan-body { display: grid; grid-template-columns: minmax(180px, .9fr) 1.1fr; column-gap: 42px; padding: 33px 40px 30px 16px; }.promo-plan-audience { grid-column: 1 / -1; margin: 0 0 7px; color: var(--promo-coral); font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }.promo-plan h3 { grid-column: 1; margin: 0; align-self: start; color: #fff; white-space: pre-line; font-size: clamp(32px, 3.5vw, 50px); line-height: .95; }.promo-plan ul { grid-column: 2; margin: 0; padding: 0; list-style: none; }.promo-plan li { display: flex; gap: 11px; padding: 7px 0; border-bottom: 1px solid rgb(255 255 255 / .13); color: #d7e0ec; font-size: 14px; line-height: 1.35; }.promo-plan li span { color: var(--promo-yellow); font-weight: 700; }.promo-plan-footer { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-top: 24px; }.promo-price { display: flex; align-items: baseline; gap: 10px; }.promo-price del { color: #9daac0; font: 17px var(--sans); }.promo-price strong { color: var(--promo-yellow); font: 600 38px/1 var(--serif); }.promo-price span { color: #c2ccda; font-size: 12px; }.promo-custom-price { display: grid; gap: 4px; }.promo-custom-price strong { color: var(--promo-yellow); font: 600 30px/1 var(--serif); }.promo-custom-price span { color: #c2ccda; font-size: 12px; }.promo-small-cta { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--promo-coral); padding-bottom: 4px; white-space: nowrap; }.promo-offer-note { margin: 28px 0 0; color: #9daac0; font-size: 12px; }
+      .promo-offer { padding: 125px 0 135px; background: var(--promo-surface); color: #fff; }.promo-section-heading { display: flex; justify-content: space-between; gap: 50px; align-items: end; margin-bottom: 68px; }.promo-section-heading h2 { color: #fff; }.promo-section-heading > p { max-width: 390px; margin: 0 0 5px; color: #c0cde0; }.promo-plan-list { display: grid; gap: 22px; }.promo-plan { display: grid; grid-template-columns: minmax(260px, .63fr) 1fr; min-height: 330px; border: 1px solid rgb(255 255 255 / .19); background: #1e2b46; }.promo-plan-app { border-color: var(--promo-yellow); background: #203150; }.promo-plan-visual { position: relative; min-height: 330px; overflow: hidden; }.promo-plan-visual::after { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 45%, #1e2b46); content: ''; }.promo-plan-app .promo-plan-visual::after { background: linear-gradient(90deg, transparent 45%, #203150); }.promo-plan-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }.promo-plan-visual > span { position: absolute; top: 18px; left: 20px; z-index: 1; color: var(--promo-yellow); font: 12px var(--mono); }.promo-app-visual-art { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 24% 30%, rgb(215 245 74 / .17), transparent 34%), linear-gradient(135deg, #15233c, #263a5d); }.promo-app-device { width: 190px; height: 285px; padding: 8px; transform: rotate(-6deg); border: 1px solid rgb(255 255 255 / .55); border-radius: 22px; background: #0b162b; box-shadow: 18px 22px 35px rgb(0 0 0 / .28); }.promo-app-screen { position: relative; height: 100%; display: grid; align-content: start; gap: 18px; padding: 25px 18px 18px; border: 1px solid rgb(215 245 74 / .42); border-radius: 15px; background: linear-gradient(160deg, #213554, #101c32); color: #fff; }.promo-app-screen::before { position: absolute; top: 10px; left: 50%; width: 42px; height: 4px; transform: translateX(-50%); border-radius: 4px; background: rgb(255 255 255 / .45); content: ''; }.promo-app-screen > span { color: var(--promo-yellow); font: 9px var(--mono); letter-spacing: .08em; }.promo-app-screen strong { font: 600 27px/.98 var(--serif); }.promo-app-lines { display: grid; gap: 8px; margin-top: 12px; }.promo-app-lines i { display: block; height: 8px; background: rgb(255 255 255 / .18); }.promo-app-lines i:first-child { width: 78%; background: var(--promo-coral); }.promo-app-lines i:nth-child(2) { width: 92%; }.promo-app-lines i:nth-child(3) { width: 58%; }.promo-app-screen b { width: 34px; height: 34px; display: grid; place-items: center; margin-top: auto; border-radius: 50%; background: var(--promo-yellow); color: var(--ink); font: 24px/1 var(--sans); }.promo-plan-app .promo-plan-audience { color: var(--promo-yellow); }.promo-plan-body { display: grid; grid-template-columns: minmax(180px, .9fr) 1.1fr; column-gap: 42px; padding: 33px 40px 30px 16px; }.promo-plan-audience { grid-column: 1 / -1; margin: 0 0 7px; color: var(--promo-coral); font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }.promo-plan h3 { grid-column: 1; margin: 0; align-self: start; color: #fff; white-space: pre-line; }.promo-plan ul { grid-column: 2; margin: 0; padding: 0; list-style: none; }.promo-plan li { display: flex; gap: 11px; padding: 7px 0; border-bottom: 1px solid rgb(255 255 255 / .13); color: #d7e0ec; }.promo-plan li span { color: var(--promo-yellow); font-weight: 700; }.promo-plan-footer { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-top: 24px; }.promo-small-cta { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--promo-coral); padding-bottom: 4px; white-space: nowrap; }.promo-offer-note { margin: 28px 0 0; color: #9daac0; font-size: 12px; }
 
-      .promo-process { padding: 132px 0; background: #e6e9e2; }.promo-process-grid { display: grid; grid-template-columns: .74fr 1.26fr; gap: clamp(50px, 9vw, 150px); }.promo-process-lead { max-width: 290px; margin-top: 31px; color: var(--muted); font-size: 20px; line-height: 1.35; }.promo-steps { border-top: 1px solid #abb6b0; }.promo-steps article { display: grid; grid-template-columns: 60px 1fr; gap: 24px; padding: 27px 0; border-bottom: 1px solid #abb6b0; }.promo-steps article > span { color: var(--promo-coral); font: 12px var(--mono); }.promo-steps h3 { margin: 0 0 6px; color: var(--ink); font-size: 29px; line-height: 1; }.promo-steps p { max-width: 47ch; margin: 0; color: var(--muted); }
+      .promo-plan-discount { margin: 0; font-weight: 700; }
+      .promo-process { padding: 132px 0; background: #e6e9e2; }.promo-process-grid { display: grid; grid-template-columns: .74fr 1.26fr; gap: clamp(50px, 9vw, 150px); }.promo-process-lead { max-width: 290px; margin-top: 31px; color: var(--muted); font-size: 20px; line-height: 1.35; }.promo-steps { border-top: 1px solid #abb6b0; }.promo-steps article { display: grid; grid-template-columns: 60px 1fr; gap: 24px; padding: 27px 0; border-bottom: 1px solid #abb6b0; }.promo-steps article > span { color: var(--promo-coral); font: 12px var(--mono); }.promo-steps h3 { margin: 0 0 6px; color: var(--ink); }.promo-steps p { max-width: 47ch; margin: 0; color: var(--muted); }
 
       .promo-proof { padding: 132px 0; background: #f5f3ed; }.promo-proof-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(52px, 9vw, 150px); align-items: center; }.promo-proof-image { position: relative; }.promo-proof-image img { display: block; width: 100%; height: 480px; object-fit: cover; border: 1px solid #c3c9c1; box-shadow: 16px 18px 0 var(--promo-yellow); }.promo-proof-image span { position: absolute; right: -21px; bottom: 22px; padding: 12px 14px; background: var(--promo-coral); color: var(--ink); font: 600 21px/1 var(--serif); transform: rotate(-4deg); }.promo-proof > div > div:last-child > p:not(.promo-label) { max-width: 580px; color: var(--muted); }.promo-proof .promo-big-copy { margin-top: 32px; }
 
-      .promo-contact { padding: 132px 0 145px; background: var(--ink); color: #fff; }.promo-contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(50px, 8vw, 120px); align-items: start; }.promo-contact h2 { color: #fff; }.promo-contact-copy > p:not(.promo-label) { max-width: 370px; margin: 29px 0; color: #c5d2e2; font-size: 18px; }.promo-whatsapp { display: grid; gap: 4px; width: fit-content; margin-top: 40px; padding: 18px 20px; border: 1px solid var(--promo-yellow); background: transparent; color: #fff; text-decoration: none; }.promo-whatsapp:hover { background: var(--promo-yellow); color: var(--ink); }.promo-whatsapp span { font: 10px var(--mono); letter-spacing: .1em; }.promo-whatsapp strong { font: 700 18px var(--sans); }.promo-whatsapp small { color: #b9c8dc; }.promo-whatsapp:hover small { color: var(--ink); }.promo-form { display: grid; gap: 16px; padding: 34px; border: 1px solid rgb(255 255 255 / .28); background: #182842; }.promo-form label { display: grid; gap: 5px; color: #dce5f1; font-size: 12px; }.promo-form input, .promo-form select, .promo-form textarea { width: 100%; border: 0; border-bottom: 1px solid rgb(255 255 255 / .34); border-radius: 0; background: transparent; color: #fff; padding: 10px 0; font: 16px var(--sans); }.promo-form select { color: #fff; }.promo-form select option { color: var(--ink); }.promo-form input:focus, .promo-form select:focus, .promo-form textarea:focus { outline: 2px solid var(--promo-yellow); outline-offset: 3px; }.promo-form .promo-code-label input { border: 1px solid var(--promo-yellow); padding: 13px 12px; color: var(--promo-yellow); font-family: var(--mono); font-size: 13px; }.promo-submit { width: 100%; margin-top: 6px; }.promo-submit:disabled { cursor: wait; opacity: .65; }.promo-privacy { margin: 0; color: #aebed4; font-size: 11px; }.promo-form-status { min-height: 1.6em; margin: 0; color: var(--promo-yellow); font-size: 13px; }.promo-footer { padding: 24px 0; background: #0b1220; color: #9fb0c7; font: 11px var(--mono); }.promo-footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+      .promo-contact { padding: 132px 0 145px; background: var(--ink); color: #fff; }.promo-contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(50px, 8vw, 120px); align-items: start; }.promo-contact h2 { color: #fff; }.promo-contact-copy > p:not(.promo-label) { max-width: 370px; margin: 29px 0; color: #c5d2e2; }.promo-whatsapp { display: grid; gap: 4px; width: fit-content; margin-top: 40px; padding: 18px 20px; border: 1px solid var(--promo-yellow); background: transparent; color: #fff; text-decoration: none; }.promo-whatsapp:hover { background: var(--promo-yellow); color: var(--ink); }.promo-whatsapp span { font: 10px var(--mono); letter-spacing: .1em; }.promo-whatsapp strong { font: 700 18px var(--sans); }.promo-whatsapp small { color: #b9c8dc; }.promo-whatsapp:hover small { color: var(--ink); }.promo-form { display: grid; gap: 16px; padding: 34px; border: 1px solid rgb(255 255 255 / .28); background: #182842; }.promo-form label { display: grid; gap: 5px; color: #dce5f1; font-size: 12px; }.promo-form input, .promo-form select, .promo-form textarea { width: 100%; border: 0; border-bottom: 1px solid rgb(255 255 255 / .34); border-radius: 0; background: transparent; color: #fff; padding: 10px 0; font: 16px var(--sans); }.promo-form select { color: #fff; }.promo-form select option { color: var(--ink); }.promo-form input:focus, .promo-form select:focus, .promo-form textarea:focus { outline: 2px solid var(--promo-yellow); outline-offset: 3px; }.promo-form .promo-code-label input { border: 1px solid var(--promo-yellow); padding: 13px 12px; color: var(--promo-yellow); font-family: var(--mono); font-size: 13px; }.promo-submit { width: 100%; margin-top: 6px; }.promo-submit:disabled { cursor: wait; opacity: .65; }.promo-privacy { margin: 0; color: #aebed4; font-size: 11px; }.promo-form-status { min-height: 1.6em; margin: 0; color: var(--promo-yellow); font-size: 13px; }.promo-footer { padding: 24px 0; background: #0b1220; color: #9fb0c7; font: 11px var(--mono); }.promo-footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
 
       @media (max-width: 900px) {
         .promo-header { height: 68px; }.promo-desktop-nav, .promo-top-cta { display: none; }.promo-mobile-menu { display: block; }.promo-mobile-panel { top: 68px; }.promo-hero { min-height: auto; }.promo-hero-grid, .promo-intro-grid, .promo-process-grid, .promo-proof-grid, .promo-contact-grid { grid-template-columns: 1fr; gap: 48px; }.promo-hero-grid { padding-top: 76px; }.promo-hero-copy { max-width: 700px; }.promo-hero-visual { min-height: 500px; width: min(100%, 620px); margin: 0 auto; }.promo-section-heading { display: grid; gap: 25px; align-items: start; }.promo-section-heading > p { max-width: 520px; }.promo-process-lead { max-width: 500px; }.promo-proof-image { width: min(100%, 620px); }.promo-contact-copy { max-width: 580px; }
       }
       @media (max-width: 680px) {
-        .promo-page .wrap { width: calc(100% - 40px); }.promo-header { padding: 0 20px; }.promo-brand img { width: 96px; }.promo-hero-grid { padding-top: 58px; padding-bottom: 70px; }.promo-page h1 { font-size: clamp(52px, 15vw, 77px); }.promo-hero-lead { font-size: 17px; }.promo-countdown { width: min(100%, 360px); }.promo-countdown-values { justify-content: space-between; gap: 4px; }.promo-countdown-values span { min-width: 0; flex: 1; }.promo-countdown-values strong { font-size: clamp(25px, 9vw, 36px); }.promo-countdown-values b { font-size: 18px; }.promo-hero-visual { min-height: 390px; }.promo-hero-image { right: 8px; bottom: 25px; width: calc(100% - 22px); }.promo-hero-image img { height: 320px; }.promo-sticker { top: 12px; left: -5px; width: 104px; height: 104px; }.promo-sticker strong { font-size: 27px; }.promo-hero-caption { right: -4px; bottom: 0; }.promo-hero-caption strong { font-size: 20px; }.promo-intro, .promo-offer, .promo-process, .promo-proof, .promo-contact { padding: 84px 0; }.promo-page h2 { font-size: clamp(48px, 14vw, 68px); }.promo-intro-copy { padding-top: 0; }.promo-plan { grid-template-columns: 1fr; }.promo-plan-visual { min-height: 230px; }.promo-plan-visual::after { background: linear-gradient(0deg, #1e2b46, transparent 62%); }.promo-plan-app .promo-plan-visual::after { background: linear-gradient(0deg, #203150, transparent 62%); }.promo-app-device { width: 140px; height: 210px; }.promo-app-screen { gap: 13px; padding: 22px 14px 14px; }.promo-app-screen strong { font-size: 22px; }.promo-plan-body { display: block; padding: 26px 23px 28px; }.promo-plan h3 { margin-bottom: 25px; }.promo-plan ul { margin-bottom: 25px; }.promo-plan-footer { display: flex; align-items: center; margin-top: 25px; }.promo-price strong { font-size: 32px; }.promo-section-heading { margin-bottom: 45px; }.promo-steps article { grid-template-columns: 42px 1fr; gap: 14px; }.promo-steps h3 { font-size: 25px; }.promo-proof-image img { height: 350px; box-shadow: 10px 12px 0 var(--promo-yellow); }.promo-proof-image span { right: -4px; bottom: 14px; font-size: 18px; }.promo-form { padding: 24px 20px; }.promo-footer .wrap { display: grid; gap: 7px; }
+        .promo-page .wrap { width: calc(100% - 40px); }.promo-header { padding: 0 20px; }.promo-brand img { width: 96px; }.promo-hero-grid { padding-top: 58px; padding-bottom: 70px; }.promo-hero-visual { min-height: 390px; }.promo-hero-image { right: 8px; bottom: 25px; width: calc(100% - 22px); }.promo-hero-image img { height: 320px; }.promo-sticker { top: 12px; left: -5px; width: 104px; height: 104px; }.promo-sticker strong { font-size: 27px; }.promo-hero-caption { right: -4px; bottom: 0; }.promo-hero-caption strong { font-size: 20px; }.promo-intro, .promo-offer, .promo-process, .promo-proof, .promo-contact { padding: 84px 0; }.promo-intro-copy { padding-top: 0; }.promo-plan { grid-template-columns: 1fr; }.promo-plan-visual { min-height: 230px; }.promo-plan-visual::after { background: linear-gradient(0deg, #1e2b46, transparent 62%); }.promo-plan-app .promo-plan-visual::after { background: linear-gradient(0deg, #203150, transparent 62%); }.promo-app-device { width: 140px; height: 210px; }.promo-app-screen { gap: 13px; padding: 22px 14px 14px; }.promo-app-screen strong { font-size: 22px; }.promo-plan-body { display: block; padding: 26px 23px 28px; }.promo-plan h3 { margin-bottom: 25px; }.promo-plan ul { margin-bottom: 25px; }.promo-plan-footer { display: flex; align-items: center; margin-top: 25px; }.promo-section-heading { margin-bottom: 45px; }.promo-steps article { grid-template-columns: 42px 1fr; gap: 14px; }.promo-proof-image img { height: 350px; box-shadow: 10px 12px 0 var(--promo-yellow); }.promo-proof-image span { right: -4px; bottom: 14px; font-size: 18px; }.promo-form { padding: 24px 20px; }.promo-footer .wrap { display: grid; gap: 7px; }
       }
       @media (prefers-reduced-motion: reduce) { .promo-page *, .promo-page *::before, .promo-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
     </style>

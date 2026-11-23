@@ -1,11 +1,11 @@
 /* Regia della campagna: direzione approvata, isolata sulla pagina Google Ads. */
 .google-direction { background: var(--paper); }
-.google-direction h1, .google-direction h2, .google-direction h3 { font-family: var(--sans); letter-spacing: -.035em; }
+.google-direction h1, .google-direction h2, .google-direction h3 { letter-spacing: -.035em; }
 .google-direction .google-hero { padding: 38px 0 76px; background: var(--ink); color: var(--paper); }
 .google-direction .google-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 42px; align-items: center; }
 .google-direction .google-hero-copy { min-width: 0; }
 .google-direction .hero-location { margin: 0 0 20px; color: #dbe4ef; font: 400 11px/1.6 var(--mono); letter-spacing: .035em; }
-.google-direction .google-hero h1 { margin: 0 0 26px; font-size: clamp(44px, 4.1vw, 58px); font-weight: 700; line-height: 1.04; letter-spacing: -.045em; }
+.google-direction .google-hero h1 { margin: 0 0 26px; letter-spacing: -.045em; }
 .google-direction .google-hero h1 span { color: var(--lime); }
 .google-direction .google-prose { font-size: 17px; line-height: 1.65; }
 .google-direction .google-prose p { margin: 0 0 18px; }
@@ -14,7 +14,10 @@
 .google-direction .google-hero .google-prose strong { color: var(--paper); font-weight: 700; }
 .google-direction .google-money { white-space: nowrap; }
 .google-direction .google-hero .actions { margin-top: 26px; gap: 12px; align-items: stretch; }
-.google-direction .button, .google-direction .google-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; }
+.google-direction .button, .google-direction .google-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 18px; border-radius: 999px; text-align: center; text-decoration: none; }
+.google-direction .google-secondary { font-size: 14px; }
+.google-direction .google-secondary { font-weight: 700; }
+.google-direction .google-secondary { line-height: 1.4; }
 .google-direction .google-secondary { border: 1px solid var(--paper); color: var(--paper); }
 .google-direction .google-secondary:hover { background: var(--paper); color: var(--ink); }
 .google-direction figure { margin: 0; min-width: 0; }
@@ -27,7 +30,7 @@
 .google-direction figcaption a { color: inherit; }
 .google-direction .google-hero-figure figcaption { color: #bdc9d9; text-align: right; }
 .google-direction .google-section { padding: 44px 0; }
-.google-direction .google-section h2, .google-direction .copy-faq h2, .google-direction .copy-contact h2 { margin: 0 0 28px; font-size: clamp(30px, 2.8vw, 39px); font-weight: 700; line-height: 1.15; text-wrap: balance; }
+.google-direction .google-section h2, .google-direction .copy-faq h2, .google-direction .copy-contact h2 { margin: 0 0 28px; text-wrap: balance; }
 .google-direction mark { padding: 0 .13em .04em; border-radius: 5px; background: var(--lime); color: var(--ink); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .google-direction .google-suitability { padding-top: 52px; padding-bottom: 32px; }
 .google-direction .google-suitability-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: 64px; align-items: center; }
@@ -36,8 +39,9 @@
 .google-direction .google-ruled { border-top: 1px solid var(--line); padding-top: 38px; }
 .google-direction .google-setup { padding-top: 12px; padding-bottom: 56px; }
 .google-direction .google-inclusions ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 42px; margin: 28px 0; padding: 0; list-style: none; counter-reset: google-step; }
-.google-direction .google-inclusions li { position: relative; min-width: 0; padding: 22px 0 22px 52px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.6; counter-increment: google-step; }
-.google-direction .google-inclusions li::before { content: counter(google-step); position: absolute; top: 24px; left: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); font: 700 16px/1 var(--sans); }
+.google-direction .google-inclusions li { position: relative; min-width: 0; padding: 22px 0 22px 52px; border-top: 1px solid var(--line); counter-increment: google-step; }
+.google-direction .google-inclusions li::before { content: counter(google-step); position: absolute; top: 24px; left: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); }
+.google-direction .google-inclusions li::before { font-weight: 700; }
 .google-direction .google-inclusions li strong { font-weight: 700; }
 .google-direction .google-setup-notes p { max-width: 100ch; }
 .google-direction .google-setup-notes .button { margin-top: 8px; }
@@ -46,7 +50,7 @@
 .google-direction .google-management-intro { grid-area: intro; color: #dbe4ef; }
 .google-direction .google-management-actions { grid-area: actions; }
 .google-direction .google-management-actions ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; list-style: none; margin: 0; padding: 0; }
-.google-direction .google-management-actions li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.6; }
+.google-direction .google-management-actions li { position: relative; padding-left: 28px; }
 .google-direction .google-management-actions li::before { position: absolute; top: 5px; left: 2px; width: 7px; height: 12px; border: solid var(--lime); border-width: 0 2px 2px 0; transform: rotate(45deg); content: ''; }
 .google-direction .google-management-notes { grid-area: notes; align-self: start; padding-left: 32px; border-left: 1px solid #ffffff55; }
 .google-direction .google-management-notes p:last-child { padding: 22px 24px; border-radius: 12px; background: var(--lime); color: var(--ink); }
@@ -65,9 +69,9 @@
 .google-direction .copy-faq { display: block; padding-top: 36px; padding-bottom: 64px; }
 .google-direction .copy-faq > div:last-child { padding-top: 0; }
 .google-direction .copy-faq h2 { padding-top: 32px; border-top: 1px solid var(--line); }
-.google-direction .copy-faq summary { min-height: 60px; padding: 18px 0; font-size: 17px; }
+.google-direction .copy-faq summary { min-height: 60px; padding: 18px 0; }
 .google-direction .copy-faq summary span { color: var(--ink); }
-.google-direction .copy-faq details p { max-width: 85ch; font-size: 16px; }
+.google-direction .copy-faq details p { max-width: 85ch; }
 .google-direction .contact { padding: 64px 0; }
 .google-direction .copy-contact { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: start; }
 .google-direction .copy-contact form { order: initial; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; padding: 28px; border-color: #ffffff38; }
@@ -85,11 +89,10 @@
 .google-direction .copy-contact .privacy a { color: inherit; }
 @media (max-width: 1100px) and (min-width: 901px) {
   .google-direction .google-hero-grid { gap: 28px; }
-  .google-direction .google-hero h1 { font-size: 46px; }
 }
 @media (max-width: 900px) {
   .google-direction .google-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
-  .google-direction .google-hero h1 { max-width: 21ch; font-size: clamp(42px, 6.7vw, 56px); }
+  .google-direction .google-hero h1 { max-width: 21ch; }
   .google-direction .google-hero-copy { max-width: 720px; }
   .google-direction .google-hero-figure { width: min(650px, 100%); margin: auto; }
   .google-direction .google-suitability-grid, .google-direction .google-landing-grid, .google-direction .copy-contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -106,7 +109,6 @@
   .google-direction .wrap { width: calc(100% - 40px); }
   .google-direction .google-hero { padding: 24px 0 44px; }
   .google-direction .hero-location { font-size: 10px; margin-bottom: 18px; }
-  .google-direction .google-hero h1 { font-size: clamp(37px, 10vw, 44px); }
   .google-direction .google-hero .actions { flex-direction: column; }
   .google-direction .google-hero .actions > a { width: 100%; }
   .google-direction .google-hero-figure { padding: 4px 0 0; }
@@ -115,7 +117,7 @@
   .google-direction .google-screen-frame img { border-radius: 7px; }
   .google-direction .google-hero-figure figcaption { text-align: left; }
   .google-direction .google-section { padding-top: 32px; padding-bottom: 32px; }
-  .google-direction .google-section h2, .google-direction .copy-faq h2, .google-direction .copy-contact h2 { font-size: 30px; margin-bottom: 24px; }
+  .google-direction .google-section h2, .google-direction .copy-faq h2, .google-direction .copy-contact h2 { margin-bottom: 24px; }
   .google-direction .google-ruled { padding-top: 28px; }
   .google-direction .google-setup { padding-top: 0; padding-bottom: 40px; }
   .google-direction .google-search-figure { width: min(280px, 100%); }
@@ -131,7 +133,6 @@
   .google-direction .google-landing-figure { padding: 0; }
   .google-direction .google-landing-browser { transform: none; box-shadow: 0 12px 28px #101a2d15; }
   .google-direction .copy-faq { padding-top: 8px; padding-bottom: 44px; }
-  .google-direction .copy-faq summary { font-size: 16px; }
   .google-direction .contact { padding: 44px 0; }
   .google-direction .copy-contact { gap: 38px; }
   .google-direction .copy-contact form { grid-template-columns: minmax(0, 1fr); padding: 20px; }

@@ -1,5 +1,48 @@
 ---
-import Realizzazione2 from "../components/Realizzazione2.astro";
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 ---
 
-<Realizzazione2 />
+<!doctype html>
+<html lang="it">
+  <head>
+    <SeoHead
+      title="Realizzazioni in aggiornamento | 4 Web Lab"
+      description="Stiamo rinnovando la pagina delle realizzazioni di 4 Web Lab."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <SiteHeader contactTarget="/contatti/#scrivici" />
+    <main id="contenuto" class="renewal" aria-labelledby="renewal-title">
+      <div class="wrap">
+        <h1 id="renewal-title">Realizzazioni in<br /> <em>aggiornamento.</em></h1>
+        <p>Stiamo rinnovando questa pagina. Ci scusiamo per il disagio.</p>
+        <a class="button" href="/">Torna alla home</a>
+      </div>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .renewal {
+    display: grid;
+    align-items: center;
+    min-height: min(680px, 85svh);
+    padding-block: calc(var(--header-height) + 48px) clamp(62px, 9vw, 126px);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .renewal h1 {
+    margin: 0;
+    letter-spacing: -.035em;
+  }
+
+  .renewal em { color: var(--lime); }
+  .renewal p { margin: 22px 0 26px; color: #c9d4e3; }
+  .renewal .button { display: inline-flex; }
+</style>

@@ -11,19 +11,14 @@ import { SITE } from '../config/site';
 
 const pageUrl = SITE.url + '/pubblicita-su-chatgpt/';
 const contactId = 'contatti-pubblicita-su-chatgpt';
-const money = (html: string) => html.replace(/(\d[\d.,]* € \+ IVA)/g, '<span class="cg-money">$1</span>');
 const [format, assessment, setup, management, landing] = copy.sections;
 const blocks = (html: string) => [...html.matchAll(/<p\b[^>]*>.*?<\/p>|<ul>.*?<\/ul>/gs)].map(match => match[0]);
 const setupBlocks = blocks(setup.html);
 const managementBlocks = blocks(management.html);
 const assessmentParagraphs = [...assessment.html.matchAll(/<p>(.*?)<\/p>/gs)].map(match => match[1]);
 const structuredData = [{ '@context': 'https://schema.org', '@graph': [
-  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' }, { '@type': 'ListItem', position: 2, name: 'ChatGPT Ads', item: pageUrl }] },
-  { '@type': 'Service', '@id': pageUrl + '#service', name: copy.h1, description: copy.description, serviceType: 'Consulenza e gestione campagne ChatGPT Ads', provider: { '@id': SITE.url + '/#business' }, areaServed: { '@type': 'Country', name: 'Italia' }, url: pageUrl, inLanguage: 'it-IT', isPartOf: { '@id': SITE.url + '/#website' }, offers: [
-    { '@type': 'Offer', name: 'Avvio e primo mese di gestione', url: pageUrl, priceCurrency: 'EUR', description: 'Primo mese dalla pubblicazione della campagna. Budget pubblicitario escluso e pagato direttamente a OpenAI. Landing aggiuntiva separata.', priceSpecification: { '@type': 'PriceSpecification', price: '699', priceCurrency: 'EUR', valueAddedTaxIncluded: false } },
-    { '@type': 'Offer', name: 'Gestione dal secondo mese', url: pageUrl, priceCurrency: 'EUR', description: 'Dal secondo mese. Budget pubblicitario escluso e pagato direttamente a OpenAI.', priceSpecification: { '@type': 'UnitPriceSpecification', price: '399', priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitText: 'MONTH' } },
-    { '@type': 'Offer', name: 'Landing dedicata alla singola campagna', url: pageUrl, priceCurrency: 'EUR', description: 'Servizio aggiuntivo, non incluso nell’avvio o nella gestione mensile.', priceSpecification: { '@type': 'PriceSpecification', minPrice: '199', priceCurrency: 'EUR', valueAddedTaxIncluded: false } },
-  ] },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' }, { '@type': 'ListItem', position: 2, name: 'Pubblicità su ChatGPT', item: pageUrl }] },
+  { '@type': 'Service', '@id': pageUrl + '#service', name: copy.h1, description: copy.description, serviceType: 'Gestione di campagne pubblicitarie su ChatGPT', provider: { '@id': SITE.url + '/#business' }, areaServed: { '@type': 'Country', name: 'Italia' }, url: pageUrl, inLanguage: 'it-IT', isPartOf: { '@id': SITE.url + '/#website' } },
   { '@type': 'FAQPage', mainEntity: copy.faqs.map(({question, answer}) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
 ] }];
 const privacy = copy.privacy.replace('Leggi l’informativa privacy.', '<a href="/privacy/">Leggi l’informativa privacy.</a>');
@@ -35,13 +30,13 @@ const privacy = copy.privacy.replace('Leggi l’informativa privacy.', '<a href=
     <a class="skip" href="#contenuto">Vai al contenuto</a>
     <SiteHeader contactTarget={'#' + contactId} />
     <main id="contenuto" class="chatgpt-direction">
-      <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'ChatGPT Ads' }]} /></div></div>
+      <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pubblicità su ChatGPT' }]} /></div></div>
       <section class="cg-hero">
         <div class="wrap cg-hero-grid">
           <div class="cg-hero-copy">
             <p class="hero-location">{copy.eyebrow}</p>
             <h1>{copy.h1}</h1>
-            <div class="cg-prose" set:html={money(copy.heroHtml)} />
+            <div class="cg-prose" set:html={copy.heroHtml} />
             <div class="actions"><a class="button" href={'#' + contactId}>{copy.primary}</a><a class="cg-secondary" href="#avvio-chatgpt-ads">{copy.secondary}</a></div>
           </div>
           <figure class="cg-hero-figure">
@@ -67,7 +62,7 @@ const privacy = copy.privacy.replace('Leggi l’informativa privacy.', '<a href=
       </section>
       <section id={setup.id} class="cg-section cg-setup">
         <div class="wrap">
-          <h2 set:html={money(setup.title)} />
+          <h2>{setup.title}</h2>
           <div class="cg-prose" set:html={setupBlocks.slice(0, 2).join('')} />
           <div class="cg-setup-grid">
             <div class="cg-inclusions" set:html={setupBlocks[2].replace('<ul>', '<ul role="list">')} />
@@ -79,7 +74,7 @@ const privacy = copy.privacy.replace('Leggi l’informativa privacy.', '<a href=
       </section>
       <section id={management.id} class="cg-section cg-management">
         <div class="wrap">
-          <h2 set:html={money(management.title)} />
+          <h2>{management.title}</h2>
           <div class="cg-management-grid">
             <div class="cg-prose" set:html={managementBlocks.slice(0, 2).join('')} />
             <div class="cg-management-actions" set:html={managementBlocks[2].replace('<ul>', '<ul role="list">')} />
@@ -89,9 +84,9 @@ const privacy = copy.privacy.replace('Leggi l’informativa privacy.', '<a href=
       </section>
       <section id={landing.id} class="cg-section cg-landing">
         <div class="wrap">
-          <h2 set:html={money(landing.title)} />
+          <h2>{landing.title}</h2>
           <div class="cg-landing-grid">
-            <div class="cg-prose" set:html={money(landing.html)} />
+            <div class="cg-prose" set:html={landing.html} />
             <figure class="cg-landing-figure">
               <div class="cg-laptop" aria-hidden="true"><div class="cg-laptop-display"><div class="cg-demo-bar"><i></i><i></i><i></i></div><div class="cg-demo-software"><div class="cg-demo-sidebar"><b></b><span></span><span></span><span></span></div><div class="cg-demo-content"><b></b><div class="cg-demo-cards"><i></i><i></i><i></i></div><span></span><span></span><span></span><em></em></div></div></div><div class="cg-laptop-base"></div></div>
               <figcaption>Esempio illustrativo di landing</figcaption>

@@ -1,4 +1,3 @@
-import { BLACK_FRIDAY, blackFriday, euro, promoPrice } from './black-friday';
 
 type Zone = {
   name: string; territory: string; title: string; description: string; heroTitle: string; heroLead: string;
@@ -8,29 +7,27 @@ type Zone = {
 };
 
 const localPreposition = (place: string) => place === 'Albignasego' || place === 'Abano Terme' ? 'ad' : 'a';
-const pricingFaq = (place: string): readonly [string, string] => [`Quanto costa un sito web ${localPreposition(place)} ${place}?`, 'Il costo dipende da pagine, contenuti, obiettivi e funzioni necessarie. Prima definiamo il perimetro del progetto, poi prepariamo un preventivo leggibile.'];
+const projectFaq: readonly [string, string] = ['Come si definisce il progetto?', 'Partiamo dalla tua attività e dagli obiettivi del sito. Concordiamo quali pagine, contenuti e funzioni servono e li riportiamo nella proposta.'];
 const timingFaq = (place: string): readonly [string, string] => [`Quanto tempo serve per realizzare un sito ${localPreposition(place)} ${place}?`, 'I tempi dipendono dalla struttura e dalla disponibilità dei contenuti. Dopo il primo confronto definiamo una sequenza di lavoro e una consegna realistica per il progetto.'];
 
-const padovaPricing = `I prezzi ordinari partono da 490 € per negozi, ${euro(BLACK_FRIDAY.plans.professionisti.ordinary)} € per professionisti e ${euro(BLACK_FRIDAY.plans.aziende.ordinary)} € per aziende, IVA esclusa. Per negozi e professionisti, dominio e hosting sono inclusi per 6 mesi, poi costano 99,90 € + IVA all’anno. Per le aziende, dominio e hosting sono quotati nel preventivo.`;
-const padovaPromotion = ` Black Friday 2026. I nuovi siti partono da ${euro(promoPrice('professionisti'))} € per professionisti e ${euro(promoPrice('aziende'))} € per aziende, IVA esclusa, con preventivo confermato entro il 27 novembre compreso. Negozi, restyling, interventi parziali, hosting e servizi ricorrenti seguono le condizioni ordinarie.`;
 
 export const areas = {
   padova: {
-    name: 'Padova', territory: 'Padova e area urbana', title: 'Realizzazione siti web a Padova | 4 Web Lab', description: 'Realizziamo siti web per negozi, professionisti e aziende di Padova e provincia. Guarda i progetti, i prezzi di partenza e cosa include il servizio.',
+    name: 'Padova', territory: 'Padova e area urbana', title: 'Realizzazione siti web a Padova | 4 Web Lab', description: 'Realizziamo siti web per negozi, professionisti e aziende di Padova e provincia. Scopri come strutturiamo le pagine e cosa comprende il servizio.',
     heroTitle: 'Realizzazione siti web a Padova per attività, professionisti e PMI.', heroLead: 'Per negozi, studi e aziende di Padova e provincia curiamo struttura, testi, design e SEO tecnica fino alla pubblicazione.',
     territoryHeading: 'Prima di contattarti devono capire chi sei.', detail: 'Da Legnaro seguiamo la creazione e il rifacimento di siti web a Padova e in provincia, anche da remoto.',
     benefitIntro: 'Chi visita il sito deve trovare i servizi, capire dove lavori e sapere come contattarti.',
     benefits: [{ title: 'Presentare l’offerta', text: 'Ogni pagina di servizio spiega cosa offri, a chi si rivolge e quali richieste puoi seguire.' }, { title: 'Farsi comprendere', text: 'Prepariamo titoli, descrizioni e link tra le pagine per chiarire servizi e area di lavoro.' }, { title: 'Aprire il contatto', text: 'Da smartphone si può chiamare, scrivere o inviare una richiesta dal modulo.' }],
     audience: ['Artigiani e attività locali', 'Professionisti e studi', 'PMI e aziende B2B'],
     faqs: [
-      ['Quanto costa un sito web a Padova?', padovaPricing + (blackFriday.visible ? padovaPromotion : '')],
+      projectFaq,
       ['Quanto tempo serve per realizzare un sito a Padova?', 'Dalla raccolta dei materiali, considera 7–15 giorni lavorativi per un negozio, 2–4 settimane per un professionista e 2–6 settimane per un’azienda. Concordiamo il calendario nel preventivo in base a pagine, funzioni e approvazioni.'],
       ['Offrite SEO locale per posizionarsi su Padova?', 'Sì. Prepariamo titoli, descrizioni, contenuti, link interni e dati strutturati. Nelle pagine indichiamo dove lavori e quali servizi offri. Le attività SEO continuative si valutano a parte.'],
       ['Quando basta un sito web di una sola pagina?', 'Una pagina può bastare per un negozio che vuole mostrare cosa vende, dove si trova, gli orari e i contatti. Se offri servizi diversi o hai bisogno di spiegare lavorazioni e mostrare progetti, conviene dare a ciascun argomento lo spazio di una pagina dedicata.'],
       ['Chi si occupa di testi e foto per il sito?', 'Per i negozi rivediamo e organizziamo i testi che ci dai. Per professionisti e aziende li scriviamo a partire dalle informazioni che raccogliamo con te. Per le foto partiamo dal tuo materiale. Se servono nuovi scatti, possiamo valutare un servizio fotografico a parte.'],
       ['Conviene rifare il sito o sistemare quello che ho già?', 'Se il problema riguarda solo un modulo, qualche pagina o la navigazione da telefono, può bastare un intervento mirato. Se struttura e contenuti fanno fatica a spiegare i tuoi servizi, valutiamo un rifacimento. La perizia tecnica può aiutarti a capire quali problemi affrontare prima.'],
       ['Cosa succede a dominio, email e vecchie pagine se rifaccio il sito?', 'Di solito puoi tenere dominio e indirizzi email. Prima del passaggio controlliamo come sono configurati e prepariamo il nuovo sito mentre il vecchio è ancora online. Se cambiano gli indirizzi delle pagine, impostiamo i reindirizzamenti verso quelle corrispondenti per aiutare utenti e motori di ricerca a ritrovarle.'],
-      ['Potrò aggiornare il sito in autonomia dopo il lancio?', 'Se vuoi aggiornare spesso contenuti come articoli o novità, possiamo prevedere un pannello nel preventivo e mostrarti come usarlo. L’assistenza dopo la pubblicazione è inclusa. Se preferisci affidare a noi gli aggiornamenti, concordiamo di volta in volta il lavoro e l’eventuale costo.'],
+      ['Potrò aggiornare il sito in autonomia dopo il lancio?', 'Se vuoi aggiornare spesso contenuti come articoli o novità, possiamo prevedere un pannello nel preventivo e mostrarti come usarlo. L’assistenza dopo la pubblicazione è inclusa. Se preferisci affidare a noi gli aggiornamenti, concordiamo di volta in volta il lavoro.'],
       ['Sito e dominio restano miei se cambio fornitore?', 'Sì. Il dominio è intestato a te e il sito resta tuo. Se decidi di passare a un altro fornitore, ti consegniamo i sorgenti e i materiali necessari per trasferirlo.'],
       ['Come capisco se il sito mi porta visite e richieste?', 'Con Google Search Console possiamo vedere per quali ricerche il sito compare e quanti clic riceve da Google. Se vuoi misurare anche le visite da altri canali, gli invii del modulo o i clic su WhatsApp, definiamo insieme cosa tracciare e con quali strumenti.'],
     ],
@@ -41,7 +38,7 @@ export const areas = {
         { title: 'Analisi e direzione', text: 'Definiamo quali servizi presentare, quali pagine servono e come raccogliere le richieste.' },
         { title: 'Sito e contenuti', text: 'Prepariamo design, testi e pagine a partire dai tuoi materiali. Li rivediamo con te prima di andare online.' },
         { title: 'SEO tecnica', text: 'Configuriamo metadati e sitemap e controlliamo la navigazione e la leggibilità da smartphone.' },
-        { title: 'Dopo la pubblicazione', text: 'L’assistenza è inclusa. Per nuovi contenuti e ampliamenti concordiamo l’intervento e l’eventuale costo.' },
+        { title: 'Dopo la pubblicazione', text: 'L’assistenza è inclusa. Per nuovi contenuti e ampliamenti concordiamo l’intervento.' },
       ],
       support: 'Il dominio è intestato a te. Se cambi fornitore, ti consegniamo i sorgenti e i materiali per il trasferimento.',
       proofs: [
@@ -57,7 +54,7 @@ export const areas = {
     benefitIntro: 'Tre elementi concreti per dare alla presenza digitale di Legnaro un ruolo utile.',
     benefits: [{ title: 'Raccontare il lavoro', text: 'Produzioni, servizi e competenze vengono presentati con parole comprensibili anche a chi non conosce il settore.' }, { title: 'Ordinare il percorso', text: 'Una struttura essenziale evita complessità inutili e porta il visitatore dalle informazioni al contatto.' }, { title: 'Rendere visibile il contesto', text: 'Area servita, contenuti e base SEO aiutano Google e le persone a capire dove operate e per chi.' }],
     audience: ['Attività locali e servizi', 'Professionisti della Saccisica', 'Aziende agricole, artigianali e PMI'],
-    faqs: [pricingFaq('Legnaro'), timingFaq('Legnaro'), ['Lavorate anche con aziende agricole o legate alla ricerca di Legnaro?', 'Sì. Seguiamo siti per aziende agricole e artigianali, attività scientifiche e formative: il progetto parte dalla specificità del lavoro e dalle informazioni che un potenziale cliente deve trovare.']],
+    faqs: [projectFaq, timingFaq('Legnaro'), ['Lavorate anche con aziende agricole o legate alla ricerca di Legnaro?', 'Sì. Seguiamo siti per aziende agricole e artigianali, attività scientifiche e formative: il progetto parte dalla specificità del lavoro e dalle informazioni che un potenziale cliente deve trovare.']],
   },
   'piove-di-sacco': {
     name: 'Piove di Sacco', territory: 'Piove di Sacco e Saccisica', title: 'Realizzazione siti web a Piove di Sacco | 4 Web Lab', description: 'Realizzazione siti web a Piove di Sacco e nella Saccisica per negozi, professionisti e PMI: struttura chiara e SEO tecnica.',
@@ -66,7 +63,7 @@ export const areas = {
     benefitIntro: 'Tre elementi concreti per aiutare una persona a passare dalla ricerca alla visita o alla richiesta.',
     benefits: [{ title: 'Mostrare cosa offri', text: 'Prodotti, servizi e differenze diventano chiari prima che il visitatore debba chiamare o passare in negozio.' }, { title: 'Ridurre i dubbi', text: 'Orari, posizione, modalità di accesso e contatti restano facili da trovare da mobile.' }, { title: 'Aprire una richiesta', text: 'SEO locale, CTA e form accompagnano il percorso senza confondere interesse e azione.' }],
     audience: ['Negozi e attività commerciali', 'Servizi alla persona', 'PMI della Saccisica'],
-    faqs: [pricingFaq('Piove di Sacco'), timingFaq('Piove di Sacco'), ['Realizzate siti per negozi del centro storico di Piove di Sacco?', 'Sì. Un sito ben strutturato è il naturale completamento della presenza fisica: aiuta a valorizzare botteghe, prodotti, servizi e contatti anche prima della visita in negozio.']],
+    faqs: [projectFaq, timingFaq('Piove di Sacco'), ['Realizzate siti per negozi del centro storico di Piove di Sacco?', 'Sì. Un sito ben strutturato è il naturale completamento della presenza fisica: aiuta a valorizzare botteghe, prodotti, servizi e contatti anche prima della visita in negozio.']],
   },
   'ponte-san-nicolo': {
     name: 'Ponte San Nicolò', territory: 'Ponte San Nicolò e Piovese', title: 'Realizzazione siti web a Ponte San Nicolò | 4 Web Lab', description: 'Realizzazione siti web a Ponte San Nicolò per attività, artigiani e imprese della Piovese: struttura chiara e SEO tecnica.',
@@ -75,7 +72,7 @@ export const areas = {
     benefitIntro: 'Tre elementi concreti per rendere comprensibile l’offerta di una realtà della Piovese.',
     benefits: [{ title: 'Dimostrare competenza', text: 'Lavorazioni, servizi e casi concreti aiutano clienti e buyer a capire se l’impresa è adatta alla richiesta.' }, { title: 'Semplificare il percorso', text: 'Pagine, navigazione e contenuti fanno trovare ciò che serve senza costringere il visitatore a cercare troppo.' }, { title: 'Aprire il confronto', text: 'La base SEO e i canali di contatto sostengono sia la ricerca locale sia una valutazione B2B più ragionata.' }],
     audience: ['Aziende e artigiani', 'Commercio e servizi', 'Professionisti della Piovese'],
-    faqs: [pricingFaq('Ponte San Nicolò'), timingFaq('Ponte San Nicolò'), ['Realizzate siti per aziende della zona industriale di Ponte San Nicolò?', 'Sì. Per realtà artigianali e industriali progettiamo siti che chiariscono competenze, servizi, referenze e canali di contatto: gli elementi che precedono una richiesta B2B.']],
+    faqs: [projectFaq, timingFaq('Ponte San Nicolò'), ['Realizzate siti per aziende della zona industriale di Ponte San Nicolò?', 'Sì. Per realtà artigianali e industriali progettiamo siti che chiariscono competenze, servizi, referenze e canali di contatto: gli elementi che precedono una richiesta B2B.']],
   },
   albignasego: {
     name: 'Albignasego', territory: 'Albignasego e cintura sud di Padova', title: 'Realizzazione siti web ad Albignasego | 4 Web Lab', description: 'Realizzazione siti web ad Albignasego e nella zona sud di Padova per negozi, professionisti e PMI.',
@@ -84,7 +81,7 @@ export const areas = {
     benefitIntro: 'Tre elementi concreti per distinguersi senza aggiungere rumore alla presenza digitale.',
     benefits: [{ title: 'Dichiarare l’offerta', text: 'Chi cerca capisce senza deviazioni cosa fai, per chi lavori e quale problema puoi aiutare a risolvere.' }, { title: 'Costruire fiducia', text: 'Servizi, metodo e prove vengono organizzati in una base tecnica ordinata e facile da consultare.' }, { title: 'Aprire il contatto', text: 'Contenuti, segnali SEO e CTA aiutano il sito a competere in un’area con molte offerte simili.' }],
     audience: ['Attività locali', 'Studi professionali', 'Imprese della cintura sud'],
-    faqs: [pricingFaq('Albignasego'), timingFaq('Albignasego'), ['Coprite anche i quartieri di Albignasego?', 'Sì, lavoriamo con attività del centro e delle aree più periferiche verso la cintura sud di Padova. Il progetto non cambia per il quartiere, ma per obiettivo, pubblico e tipo di servizio.']],
+    faqs: [projectFaq, timingFaq('Albignasego'), ['Coprite anche i quartieri di Albignasego?', 'Sì, lavoriamo con attività del centro e delle aree più periferiche verso la cintura sud di Padova. Il progetto non cambia per il quartiere, ma per obiettivo, pubblico e tipo di servizio.']],
   },
   vigonza: {
     name: 'Vigonza', territory: 'Vigonza e Padova nord-est', title: 'Realizzazione siti web a Vigonza | 4 Web Lab', description: 'Realizzazione siti web a Vigonza e nella zona nord-est di Padova per attività, professionisti e PMI.',
@@ -93,7 +90,7 @@ export const areas = {
     benefitIntro: 'Tre elementi concreti per rendere leggibile un’attività che opera tra più zone e pubblici.',
     benefits: [{ title: 'Chiarire l’area coperta', text: 'Prodotti, disponibilità, posizione e contatti aiutano chi cerca da Vigonza e dalle frazioni vicine.' }, { title: 'Crescere senza confusione', text: 'Pagine e contenuti possono evolvere quando cambiano servizi o priorità, mantenendo un percorso leggibile.' }, { title: 'Sostenere la scelta', text: 'Una base semantica e tecnica aiuta Google e le persone a capire competenze, destinatari e modalità di lavoro.' }],
     audience: ['Commercio e retail', 'Servizi professionali', 'PMI del nord-est padovano'],
-    faqs: [pricingFaq('Vigonza'), timingFaq('Vigonza'), ['Lavorate con attività della frazione di Busa o delle altre frazioni di Vigonza?', 'Sì, seguiamo attività della frazione di Busa e delle altre realtà del comune, come Codiverno, Pionca, Peraga e San Vito.']],
+    faqs: [projectFaq, timingFaq('Vigonza'), ['Lavorate con attività della frazione di Busa o delle altre frazioni di Vigonza?', 'Sì, seguiamo attività della frazione di Busa e delle altre realtà del comune, come Codiverno, Pionca, Peraga e San Vito.']],
   },
   'abano-terme': {
     name: 'Abano Terme', territory: 'Abano Terme e Bacino Euganeo', title: 'Realizzazione siti web ad Abano Terme | 4 Web Lab', description: 'Realizzazione siti web ad Abano Terme per hotel, attività termali, commercio e servizi del Bacino Euganeo.',
@@ -102,7 +99,7 @@ export const areas = {
     benefitIntro: 'Tre elementi concreti per trasformare la presenza digitale in un primo punto di accoglienza.',
     benefits: [{ title: 'Presentare l’esperienza', text: 'Camere, servizi, trattamenti e attività vengono ordinati per aiutare la scelta prima dell’arrivo.' }, { title: 'Ridurre le incertezze', text: 'Posizione, contatti e modalità di richiesta restano facili da trovare anche da mobile.' }, { title: 'Sostenere la ricerca', text: 'Contenuti e struttura aiutano il sito a rispondere alle ricerche per ospitalità, benessere e servizi locali.' }],
     audience: ['Hotel e strutture ricettive', 'Benessere e salute', 'Commercio e professionisti'],
-    faqs: [pricingFaq('Abano Terme'), timingFaq('Abano Terme'), ['Realizzate siti per hotel e strutture termali di Abano Terme?', 'Sì. Un sito chiaro e veloce è spesso il primo contatto con chi pianifica un soggiorno: per questo curiamo con particolare attenzione presentazione dei servizi, richieste e percorsi verso la prenotazione.']],
+    faqs: [projectFaq, timingFaq('Abano Terme'), ['Realizzate siti per hotel e strutture termali di Abano Terme?', 'Sì. Un sito chiaro e veloce è spesso il primo contatto con chi pianifica un soggiorno: per questo curiamo con particolare attenzione presentazione dei servizi, richieste e percorsi verso la prenotazione.']],
   },
   cittadella: {
     name: 'Cittadella', territory: 'Cittadella e Alta Padovana', title: 'Realizzazione siti web a Cittadella | 4 Web Lab', description: 'Realizzazione siti web a Cittadella e nell’Alta Padovana per negozi, artigiani e PMI.',
@@ -111,7 +108,7 @@ export const areas = {
     benefitIntro: 'Tre elementi concreti per collegare identità, competenze e ricerca locale.',
     benefits: [{ title: 'Dimostrare cosa sapete fare', text: 'Lavorazioni, materiali, servizi e casi d’uso rendono concreta la competenza dell’impresa.' }, { title: 'Semplificare la scelta', text: 'Una navigazione ordinata fa trovare ciò che interessa senza richiedere tempo a chi deve decidere.' }, { title: 'Collegare attività e territorio', text: 'SEO locale e contenuti chiariscono il rapporto fra offerta, area di lavoro e contatto.' }],
     audience: ['Artigiani e imprese tecniche', 'Attività commerciali', 'PMI dell’Alta Padovana'],
-    faqs: [pricingFaq('Cittadella'), timingFaq('Cittadella'), ['Realizzate siti per negozi e attività del centro storico di Cittadella?', 'Sì. Un sito professionale aiuta a valorizzare attività, prodotti e contatti per chi scopre il centro, prepara una visita o cerca un servizio nell’area.']],
+    faqs: [projectFaq, timingFaq('Cittadella'), ['Realizzate siti per negozi e attività del centro storico di Cittadella?', 'Sì. Un sito professionale aiuta a valorizzare attività, prodotti e contatti per chi scopre il centro, prepara una visita o cerca un servizio nell’area.']],
   },
 } satisfies Record<string, Zone>;
 

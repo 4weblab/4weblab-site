@@ -3,12 +3,13 @@ import '../styles/global.css';
 import SeoHead from '../components/SeoHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import HubHero from '../components/HubHero.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../config/site';
 
 const pageUrl = `${SITE.url}/contatti/`;
 const reassurances = [
-  ['01', 'Richiesta e preventivo gratuiti', 'Raccogliamo le informazioni necessarie e ti restituiamo un primo confronto senza costi e senza impegno.'],
+  ['01', 'Un primo confronto sul progetto', 'Raccogliamo le informazioni necessarie e ti restituiamo un primo confronto senza impegno.'],
   ['02', 'Parli con chi segue il progetto', 'Niente centralini, passaggi inutili o attese indefinite: il confronto resta diretto e personale.'],
   ['03', 'Risposta entro un giorno lavorativo', 'Le richieste da form, email e WhatsApp vengono gestite nello stesso giorno quando possibile, al più tardi nel giorno lavorativo successivo.'],
 ];
@@ -20,14 +21,21 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
 <!doctype html>
 <html lang="it">
   <head>
-    <SeoHead title="Contatti | 4 Web Lab" description="Contatta 4 Web Lab per un sito web, una perizia tecnica o una consulenza. Richiesta e preventivo gratuiti; risposta entro un giorno lavorativo." image="/images/og/contatti.webp" structuredData={structuredData} />
+    <SeoHead title="Contatti | 4 Web Lab" description="Contatta 4 Web Lab per un sito web, una perizia tecnica o una consulenza. Rispondiamo entro un giorno lavorativo." image="/images/og/contatti.webp" structuredData={structuredData} />
   </head>
   <body>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
     <SiteHeader contactTarget="#scrivici" />
     <main id="contenuto">
       <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contatti' }]} /></div></div>
-      <section class="contact-page-hero"><div class="wrap"><p class="hero-location">Home / Contatti</p><h1>Contatti e preventivo<br /><em>per il tuo progetto.</em></h1><p class="lead">Raccontaci attività, obiettivo o dubbio. La richiesta di informazioni e il preventivo sono sempre gratuiti.</p><div class="actions"><a class="button" href="#scrivici">Scrivici ↓</a><a class="plain light" href="tel:+393514656042">Chiamaci →</a></div></div></section>
+      <HubHero
+        eyebrow="Home / Contatti"
+        title="Contatti e preventivo"
+        emphasis="per il tuo progetto."
+        description="Raccontaci attività, obiettivo o dubbio. Ti rispondiamo per capire insieme da dove partire."
+        symbol="↗"
+        action={{ href: '#scrivici', label: 'Scrivici' }}
+      />
 
       <section class="contact-reassurance"><div class="wrap"><div><p class="eyebrow">Un primo confronto semplice</p><h2>Una risposta<br />chiara, prima<br /><em>di tutto.</em></h2></div><div class="contact-reassurance-list">{reassurances.map(([number, title, text]) => <article><small>{number}</small><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 
