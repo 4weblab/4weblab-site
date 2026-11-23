@@ -41,6 +41,7 @@ const logos = [
   function setUpLogoStrip(strip: HTMLElement, set: HTMLElement, copy: HTMLElement) {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const speed = 36;
+    const copies = [copy];
     let frame = 0;
     let cycle = 0;
     let position = 0;
@@ -61,14 +62,19 @@ const logos = [
 
     function syncPlayback() {
       const interacting = manual || strip.matches(':focus-visible');
-      const looping = !interacting && !reducedMotion.matches && cycle > strip.clientWidth;
-      const hideCopy = !looping;
-      if (copy.hidden !== hideCopy) {
-        const scroll = strip.scrollLeft;
-        copy.hidden = hideCopy;
-        if (hideCopy) strip.scrollLeft = cycle ? scroll % cycle : 0;
+      const looping = !interacting && !reducedMotion.matches && cycle > 0 && strip.clientWidth > 0;
+      const visibleCopies = looping ? Math.ceil(strip.clientWidth / cycle) : 0;
+      const wasLooping = strip.hasAttribute('data-logo-loop');
+      const scroll = strip.scrollLeft;
+
+      while (copies.length < visibleCopies) {
+        const extraCopy = copy.cloneNode(true) as HTMLElement;
+        copies[copies.length - 1].after(extraCopy);
+        copies.push(extraCopy);
       }
+      copies.forEach((item, index) => { item.hidden = index >= visibleCopies; });
       strip.toggleAttribute('data-logo-loop', looping);
+      if (wasLooping && !looping) strip.scrollLeft = cycle ? scroll % cycle : 0;
 
       if (!looping || !inView || document.hidden) {
         cancelAnimationFrame(frame);
