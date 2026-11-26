@@ -3,9 +3,10 @@ export const SITE = {
   legalName: '4 Web Lab di Fullin Carlo',
   url: 'https://4weblab.it',
   description:
-    'Perizia e creazione siti web a Padova. Analizziamo ciò che blocca il tuo sito o progettiamo una presenza digitale che porta contatti.',
+    'Studio web con base a Legnaro, Padova. Realizza siti web, landing page e applicazioni su misura, svolge perizie tecniche sui siti esistenti e gestisce campagne pubblicitarie.',
   email: 'info@4weblab.it',
   telephone: '+393514656042',
+  web3FormsFormId: '2afa7184-7e7d-4881-9472-d10ca4e3c6c3',
   logo: '/4weblab-logo-header.svg',
 } as const;
 

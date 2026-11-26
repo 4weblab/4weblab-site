@@ -88,8 +88,8 @@
 .home-test .home-start h2 br { display: none; }
 .home-test .home-start h2 em::before { content: " "; }
 .home-test .home-start p { max-width: 27ch; margin: 12px 0 0; }
-.home-test .home-start-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-.home-test .home-start-list a { display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: 5px; align-items: start; padding: 0 24px; border: 0; border-left: 1px solid var(--test-rule); color: var(--ink); text-decoration: none; }
+.home-test .home-start-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.home-test .home-start-list a { display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: 5px; align-items: start; padding: 0 clamp(12px, 1.5vw, 24px); border: 0; border-left: 1px solid var(--test-rule); color: var(--ink); text-decoration: none; }
 .home-test .home-start-list small { font: 800 34px/.95 var(--test-heading); color: #617316; }
 .home-test .home-start-list strong { display: block; margin-bottom: 5px; font: 800 27px/.98 var(--test-heading); text-transform: uppercase; }
 .home-test .home-start-list em { display: block; font: 400 14px/1.5 var(--sans); color: var(--ink); }
@@ -235,6 +235,9 @@
   .home-test .contact form { padding-left: 24px; gap: 16px 12px; }
 }
 @media (min-width: 681px) and (max-width: 900px) {
+  .home-test .home-start-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-test .home-start-list a:nth-child(n + 3) { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--test-rule); }
+  .home-test .home-start-list a:nth-child(odd) { border-left: 0; padding-left: 0; }
   .home-test .services > a, .home-test .services > a.featured { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; grid-template-areas: "photo" "copy" "art" "link"; min-height: 0; }
   .home-test .services > a > picture { height: 195px; }
   .home-test .service-copy { padding: 18px 17px 10px; }
@@ -258,7 +261,7 @@
   .home-test .home-start-layout > div:first-child { display: block; }
   .home-test .home-start p { margin-top: 12px; }
   .home-test .home-start-list { grid-template-columns: 1fr; }
-  .home-test .home-start-list a, .home-test .home-start-list a:first-child { grid-template-columns: 32px 1fr 22px; grid-template-rows: auto; align-items: start; gap: 14px; padding: 22px 0; border: 0; border-top: 1px solid var(--test-rule); }
+  .home-test .home-start-list a, .home-test .home-start-list a:first-child { grid-template-columns: 32px minmax(0, 1fr) 28px; grid-template-rows: auto; align-items: start; gap: 14px; padding: 22px 0; border: 0; border-top: 1px solid var(--test-rule); }
   .home-test .home-start-list em { font-size: 16px; }
   .home-test .home-start-list small { font-size: 29px; }
   .home-test .home-start-list b { margin-top: 3px; }

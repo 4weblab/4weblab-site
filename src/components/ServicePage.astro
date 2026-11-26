@@ -77,7 +77,7 @@ const successMessages = {
           {googleDesign && service === 'google' && <figure class="google-contact-photo" data-visual-caption><ResponsiveImage src="/images/google-ads-direction-1/confronto-google.webp" width={1000} height={563} sizes="(max-width: 900px) calc(100vw - 40px), 34vw" alt="Scena illustrativa pubblicata da Google: una persona al computer e una consulente in conversazione." /><figcaption>Immagine illustrativa · <a href="https://business.google.com/it/ad-tools/google-ads-app/">Fonte: Google</a></figcaption></figure>}
         </div>
         <form id={`${settings.form}-form`} method="post" action="https://api.web3forms.com/submit" data-success-message={successMessages[service]}>
-          <input type="hidden" name="access_key" value="2afa7184-7e7d-4881-9472-d10ca4e3c6c3" />
+          <input type="hidden" name="access_key" value={SITE.web3FormsFormId} />
           <input type="hidden" name="subject" value={settings.subject} />
           <input type="hidden" name="source_page" value={content.slug} />
           {service === 'perizia' && <input type="hidden" name="from_name" value="4 Web Lab – Verifica sito web" />}

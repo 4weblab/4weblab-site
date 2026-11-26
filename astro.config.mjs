@@ -5,8 +5,7 @@ import { readFileSync } from 'node:fs';
 import { blogArticles } from './src/config/blog.ts';
 import { getForcedRedirectPaths } from './scripts/forced-redirect-paths.mjs';
 
-const novemberUpdatedPages = new Set([
-  '/',
+const november23UpdatedPages = new Set([
   '/blog/',
   '/contatti/',
   '/faq-realizzazione-siti-web/',
@@ -26,10 +25,14 @@ const novemberUpdatedPages = new Set([
   '/realizzazioni/',
   '/realizzazioni/realizzazione-sito-web-edilizia-rb-snc-veneto/',
   '/realizzazioni/realizzazione-sito-web-personal-trainer-elisa-piovan/',
-  '/sito-web-aziendale/',
   '/sito-web-per-negozio/',
   '/sito-web-per-professionisti/',
   '/zone-servite/',
+]);
+const pageDates = new Map([
+  ['/', '2026-11-26'],
+  ['/applicazioni-web-su-misura/', '2026-11-26'],
+  ['/sito-web-aziendale/', '2026-11-26'],
 ]);
 const excludedPages = new Set(['/promo-elitrainer/', '/black-friday-2026-completa/']);
 const forcedRedirectPaths = getForcedRedirectPaths(readFileSync(new URL('./public/_redirects', import.meta.url), 'utf8'));
@@ -47,7 +50,8 @@ export default defineConfig({
     lastmod: new Date('2026-10-12T00:00:00.000Z'),
     serialize(item) {
       const pathname = new URL(item.url).pathname;
-      const date = articleDates.get(pathname) ?? (novemberUpdatedPages.has(pathname) ? '2026-11-23' : undefined);
+      const date = articleDates.get(pathname) ?? pageDates.get(pathname)
+        ?? (november23UpdatedPages.has(pathname) ? '2026-11-23' : undefined);
       if (date) item.lastmod = `${date}T00:00:00.000Z`;
       return item;
     },

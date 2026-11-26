@@ -5,12 +5,13 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
   structuredData?: Record<string, unknown>[];
 }
 
-const { title, description, image, type = 'website', noindex = false, structuredData = [] } = Astro.props;
+const { title, description, image, imageAlt, type = 'website', noindex = false, structuredData = [] } = Astro.props;
 const canonicalPath = Astro.url.pathname;
 const canonical = sitePath(canonicalPath);
 const socialImage = image ? new URL(image, SITE.url).toString() : undefined;
@@ -35,10 +36,12 @@ const jsonLd = [...baseStructuredData, ...structuredData];
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 {socialImage && <meta property="og:image" content={socialImage} />}
+{socialImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {socialImage && <meta name="twitter:image" content={socialImage} />}
+{socialImage && imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
 <title>{title}</title>
 {jsonLd.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
 

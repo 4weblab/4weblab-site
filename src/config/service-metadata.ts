@@ -1,6 +1,9 @@
 /** Copy definitivo: appendice G del piano del 9 novembre 2026. */
 export const pageMetadata = {
-  home: { title: 'Siti web a Padova: analisi, creazione e Google Ads | 4 Web Lab', description: 'Siti web per negozi, professionisti e PMI. Verifiche tecniche e Google Ads. Base a Legnaro, Padova: lavoriamo anche da remoto in tutta Italia.' },
+  home: {
+    title: 'Siti web e applicazioni su misura a Padova | 4 Web Lab',
+    description: 'Realizziamo siti web e applicazioni su misura, progettiamo landing page e gestiamo campagne pubblicitarie. Verifiche tecniche sui siti esistenti. Base a Legnaro, Padova.',
+  },
   negozi: { title: 'Siti web per negozi a Padova | 4 Web Lab', description: 'Siti web per negozi e attività locali. Una pagina personalizzata, dominio e hosting gestito per i primi sei mesi. Da Padova, anche da remoto in tutta Italia.' },
   professionisti: { title: 'Siti web per professionisti e studi a Padova | 4 Web Lab', description: 'Siti web per professionisti fino a 5 pagine, con preparazione dei testi e design personalizzato. Padova e tutta Italia, anche da remoto.' },
   aziende: { title: 'Realizzazione siti web aziendali per PMI | 4 Web Lab', description: 'Siti web aziendali fino a 10 pagine, con preparazione dei testi e confronto con tre concorrenti. Per PMI a Padova e in tutta Italia.' },

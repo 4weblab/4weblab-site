@@ -46,10 +46,12 @@ const checks = [
       <section class="hero laboratory-hero">
         <div class="wrap hero-layout">
           <div class="hero-copy">
-            <p class="hero-location">Siti web e Google Ads · Padova e tutta Italia</p>
-            <h1>Il sito web giusto<br /><em>per la tua attività.</em></h1>
-            </div><div class="test-hero-description"><p class="lead">Realizziamo siti web su misura per negozi, professionisti e PMI. Se hai già un sito, ne verifichiamo il codice, le configurazioni tecniche e le prestazioni per individuare eventuali anomalie.</p>
-            <p class="lead">Da Legnaro, in provincia di Padova, lavoriamo con clienti in tutta Italia, anche da remoto.</p>
+            <p class="hero-location">Studio web a Legnaro, Padova</p>
+            <h1>Siti web e applicazioni <em>su misura</em> per la tua attività</h1>
+          </div>
+          <div class="test-hero-description">
+            <p class="lead">Realizziamo siti per negozi, professionisti e PMI e sviluppiamo applicazioni per semplificare la gestione di richieste, interventi e commesse. Se hai già un sito, possiamo verificarne il codice, le configurazioni tecniche e le prestazioni.</p>
+            <p class="lead">Per i siti web lavoriamo anche da remoto in tutta Italia.</p>
             <div class="actions"><a class="button" href="#soluzioni">Scopri i servizi</a><a class="plain" href="/realizzazioni/">Guarda i nostri lavori <span aria-hidden="true">↗</span></a></div>
           </div>
         </div>
@@ -61,11 +63,22 @@ const checks = [
       </section>
       <section id="partenza" class="home-start" aria-labelledby="home-start-title">
         <div class="wrap home-start-layout">
-          <div><h2 id="home-start-title">Da dove<br /><em>parti?</em></h2><p>Hai già un sito, ne vuoi uno nuovo o vuoi promuovere i tuoi servizi?</p></div>
+          <div>
+            <h2 id="home-start-title">Da dove<br /><em>parti?</em></h2>
+            <p>Hai già un sito, ne vuoi uno nuovo, vuoi promuovere i tuoi servizi o semplificare un lavoro che fai ogni giorno?</p>
+          </div>
           <div class="home-start-list">
             <a href="/perizia-sito-web/"><small>01</small><span><strong>Ho già un sito</strong><em>Hai dubbi sul funzionamento o sulla configurazione tecnica e vuoi una verifica documentata.</em></span><b aria-hidden="true">→</b></a>
             <a href="#soluzioni"><small>02</small><span><strong>Devo creare un sito</strong><em>Vuoi spiegare cosa fai e dare ai clienti un modo semplice per contattarti.</em></span><b aria-hidden="true">→</b></a>
             <a href="/pubblicita-su-google/"><small>03</small><span><strong>Voglio più richieste</strong><em>Vuoi capire se Google Ads può intercettare persone interessate ai tuoi servizi.</em></span><b aria-hidden="true">→</b></a>
+            <a href="/applicazioni-web-su-misura/">
+              <small>04</small>
+              <span>
+                <strong>Mi serve un’app</strong>
+                <em>Vuoi ridurre il lavoro manuale e gestire richieste, interventi o commesse in un unico posto.</em>
+              </span>
+              <b aria-hidden="true">→</b>
+            </a>
           </div>
         </div>
       </section>
@@ -98,7 +111,30 @@ const checks = [
       <section id="contatti" class="contact">
         <div class="wrap contact-grid">
           <div><p class="eyebrow light">Il prossimo passo</p><h2>Parliamo del<br /><em>tuo progetto.</em></h2><p>Scrivici cosa vuoi ottenere. Se hai già un sito, mandaci anche il link e indicaci la pagina o il problema da cui vuoi partire.</p><a class="plain lime" href={whatsApp} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp ↗</a></div>
-          <form id="home-contact-form" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="2afa7184-7e7d-4881-9472-d10ca4e3c6c3" /><input type="hidden" name="subject" value="Nuovo contatto dal sito 4 Web Lab" /><input type="hidden" name="source_page" value={preview ? "home-test" : "home"} /><label class="honeypot" aria-hidden="true">Non compilare questo campo<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label><label>Nome<input name="name" required autocomplete="name" /></label><label>Email<input name="email" type="email" required autocomplete="email" /></label><label>Di cosa hai bisogno?<select name="esigenza"><option>Ho già un sito e voglio capire cosa non funziona</option><option>Devo creare un sito web</option><option>Mi serve una landing page per una campagna</option><option>Voglio valutare Google Ads</option><option>Non so ancora quale servizio mi serve</option></select></label><label>Raccontaci il progetto in due righe<textarea name="message" rows="3" required></textarea></label><button class="button" type="submit">Raccontaci il progetto ↗</button><p class="privacy">I dati sono usati solo per rispondere alla richiesta. <a href="/privacy/">Privacy policy</a>.</p><p id="home-contact-status" class="form-status" aria-live="polite"></p></form>
+          <form id="home-contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="2afa7184-7e7d-4881-9472-d10ca4e3c6c3" />
+            <input type="hidden" name="subject" value="Nuovo contatto dal sito 4 Web Lab" />
+            <input type="hidden" name="source_page" value={preview ? "home-test" : "home"} />
+            <label class="honeypot" aria-hidden="true">Non compilare questo campo<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+            <label>Nome<input name="name" required autocomplete="name" /></label>
+            <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+            <label>
+              Di cosa hai bisogno?
+              <select name="esigenza" required>
+                <option value="" selected disabled>Seleziona un servizio</option>
+                <option>Ho già un sito e voglio capire cosa non funziona</option>
+                <option>Devo creare un sito web</option>
+                <option>Mi serve una landing page per una campagna</option>
+                <option>Voglio valutare Google Ads</option>
+                <option>Mi serve un’applicazione web su misura</option>
+                <option>Non so ancora quale servizio mi serve</option>
+              </select>
+            </label>
+            <label>Raccontaci il progetto in due righe (facoltativo)<textarea name="message" rows="3"></textarea></label>
+            <button class="button" type="submit">Raccontaci il progetto ↗</button>
+            <p class="privacy">I dati sono usati solo per rispondere alla richiesta. <a href="/privacy/">Privacy policy</a>.</p>
+            <p id="home-contact-status" class="form-status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>
