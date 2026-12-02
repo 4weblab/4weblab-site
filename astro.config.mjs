@@ -31,7 +31,7 @@ const november23UpdatedPages = new Set([
 ]);
 const pageDates = new Map([
   ['/', '2026-11-26'],
-  ['/applicazioni-web-su-misura/', '2026-11-26'],
+  ['/software-su-misura/', '2026-12-02'],
   ['/sito-web-aziendale/', '2026-11-26'],
 ]);
 const excludedPages = new Set(['/promo-elitrainer/', '/black-friday-2026-completa/']);
