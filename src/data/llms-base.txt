@@ -1,6 +1,6 @@
 # 4 Web Lab
 
-> 4 Web Lab è lo studio web di Carlo Fullin, con base a Legnaro (Padova). Realizza siti web, landing page e applicazioni web su misura, esegue perizie tecniche sui siti esistenti e si occupa di pubblicità digitale.
+> 4 Web Lab è lo studio web di Carlo Fullin, con base a Legnaro (Padova). Realizza siti web, landing page e software su misura, esegue perizie tecniche sui siti esistenti e si occupa di pubblicità digitale.
 
 Lo studio lavora con aziende, professionisti e attività locali. Le pagine dei singoli servizi descrivono la copertura geografica, le modalità di lavoro e le condizioni applicabili.
 
@@ -10,7 +10,7 @@ Lo studio lavora con aziende, professionisti e attività locali. Le pagine dei s
 - [Siti web aziendali](https://4weblab.it/sito-web-aziendale/): Siti per PMI e imprese che devono presentare servizi, competenze e contatti in modo chiaro.
 - [Siti web per professionisti](https://4weblab.it/sito-web-per-professionisti/): Siti per professionisti e studi che devono costruire fiducia prima del contatto.
 - [Siti web per negozi](https://4weblab.it/sito-web-per-negozio/): Siti per negozi e attività locali, con informazioni, SEO locale e percorsi di contatto immediati.
-- [Applicazioni web su misura per aziende](https://4weblab.it/applicazioni-web-su-misura/): Sviluppo di applicazioni per aziende, studi e attività di Padova e provincia. Esempi di utilizzo includono richieste, interventi e commesse. Le integrazioni con i programmi già in uso vengono valutate caso per caso. La pagina mostra come Clarity coordina il lavoro tra ufficio e reparto, con schermate dell’app e dati dimostrativi.
+- [Software su misura per aziende](https://4weblab.it/applicazioni-web-su-misura/): Sviluppo di software per aziende, studi e attività di Padova e provincia. Esempi di utilizzo includono richieste, interventi e commesse. Le integrazioni con i programmi già in uso vengono valutate caso per caso. La pagina mostra come Clarity coordina il lavoro tra ufficio e reparto, con schermate del software e dati dimostrativi.
 - [Realizzazione landing page](https://4weblab.it/realizzazione-landing-page/): Struttura, testi, design e sviluppo di pagine per campagne, offerte e lanci di prodotto. Disponibile anche da remoto in tutta Italia.
 - [Gestione Google Ads](https://4weblab.it/pubblicita-su-google/): Analisi, impostazione e gestione delle campagne sulla rete di ricerca, con valutazione della pagina di destinazione, del budget e delle azioni da misurare.
 - [Pubblicità su ChatGPT](https://4weblab.it/pubblicita-su-chatgpt/): Valutazione, impostazione e gestione di campagne pubblicitarie su ChatGPT. L’avvio dipende dai requisiti dell’account, dalle opzioni disponibili e dall’idoneità dell’offerta e degli annunci.

@@ -8,28 +8,28 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { SITE, sitePath } from '../config/site';
 
-const name = 'Applicazioni web su misura per aziende';
-const title = `${name} a Padova | ${SITE.name}`;
-const description = 'Sviluppo app web su misura per aziende di Padova e provincia. Riduci il lavoro manuale, organizza richieste e commesse e collega i programmi che usi già.';
+const name = 'Software su misura per aziende';
+const title = `Sviluppo software su misura per aziende a Padova | ${SITE.name}`;
+const description = 'Sviluppo software su misura per aziende di Padova e provincia. Gestisci commesse, interventi e preventivi con un programma costruito sul tuo modo di lavorare.';
 const pageUrl = sitePath('/applicazioni-web-su-misura/');
 const images = '/images/applicazioni-web-su-misura';
 const whatsapp = `https://wa.me/${SITE.telephone.slice(1)}`;
 const faqs = [
   {
-    question: 'Quando conviene sviluppare un’app su misura?',
-    answer: 'Quando un’attività ricorrente richiede ancora molto lavoro manuale oppure quando i programmi disponibili lasciano fuori un passaggio importante. Durante il primo confronto valuto anche se puoi risolverlo configurando meglio uno strumento che hai già.',
+    question: 'Quando conviene sviluppare un software su misura?',
+    answer: 'Quando un’attività ricorrente richiede ancora molto lavoro manuale o quando i programmi che usi lasciano scoperto un passaggio importante. Durante il primo confronto valuto anche se il problema si può risolvere configurando meglio uno strumento che hai già.',
   },
   {
-    question: 'Quanto costa e quanto tempo serve?',
-    answer: 'Il preventivo dipende dalle funzioni, da chi userà l’app, dai dati da recuperare e dai programmi da collegare. Una volta definito il primo lavoro da gestire, posso dirti quanto costa e quando il team potrà iniziare a usare l’app.',
+    question: 'Quanto costa un gestionale su misura e quanto tempo serve?',
+    answer: 'Dipende dalle funzioni, da chi userà il software, dai dati da recuperare e dai programmi da collegare. Una volta definito il primo lavoro da gestire, posso dirti quanto costa e quando il team potrà iniziare a usare l’app.',
   },
   {
-    question: 'Si può usare anche dal telefono? Chi può vedere i dati?',
-    answer: 'L’app si apre dal browser su computer, tablet o smartphone. Gli accessi si definiscono in base al ruolo di ciascuno. Per esempio, un tecnico può vedere i propri interventi, l’ufficio il calendario completo e un cliente i documenti della sua pratica.',
+    question: 'Posso usarlo anche dal telefono? Chi può vedere i dati?',
+    answer: 'Il software si apre dal browser su computer, tablet e smartphone. Gli accessi si definiscono in base al ruolo. Per esempio, un tecnico può vedere i propri interventi, l’ufficio il calendario completo e un cliente i documenti della sua pratica.',
   },
   {
     question: 'Come funziona l’assistenza dopo la consegna?',
-    answer: 'Nel preventivo trovi le condizioni di hosting e assistenza, le modalità per esportare i dati e come richiedere modifiche. Se in seguito cambia una procedura o vuoi coinvolgere un altro reparto, possiamo valutare come estendere l’app.',
+    answer: 'Nel preventivo trovi le condizioni di hosting e assistenza, come esportare i dati e come richiedere modifiche. Se in seguito cambia una procedura o vuoi coinvolgere un altro reparto, possiamo valutare come estendere il software.',
   },
 ];
 const structuredData = [{
@@ -58,7 +58,7 @@ const structuredData = [{
       name,
       description,
       url: pageUrl,
-      serviceType: 'Sviluppo di applicazioni web su misura',
+      serviceType: 'Sviluppo software su misura',
       provider: { '@id': `${SITE.url}/#business` },
       areaServed: [{ '@type': 'City', name: 'Padova' }, { '@type': 'AdministrativeArea', name: 'Provincia di Padova' }],
     },
@@ -85,9 +85,9 @@ const structuredData = [{
       <section class="apps-hero" aria-labelledby="titolo-pagina">
         <div class="wrap apps-hero-grid">
           <div class="apps-hero-copy">
-            <h1 id="titolo-pagina">Applicazioni web <span>su misura</span> per aziende</h1>
-            <p>Sviluppo applicazioni per semplificare il lavoro che oggi passa tra fogli Excel, email, telefonate e programmi diversi. Se ogni mattina qualcuno deve ricopiare gli ordini, se un preventivo resta fermo in attesa di approvazione o se per sapere a che punto è un lavoro bisogna chiamare un collega, possiamo costruire un’app che si occupi proprio di quel passaggio.</p>
-            <p>Sono Carlo Fullin, titolare di 4 Web Lab. Da Legnaro sviluppo applicazioni per aziende, studi professionali e attività di Padova e provincia.</p>
+            <h1 id="titolo-pagina">Software <span>su misura</span> per aziende</h1>
+            <p>Sviluppo gestionali su misura per organizzare il lavoro che oggi passa tra fogli Excel, email, telefonate e programmi diversi. Se qualcuno deve ricopiare gli ordini ogni mattina, se un preventivo resta in attesa di approvazione o se per avere un aggiornamento su una commessa devi chiamare in reparto, possiamo costruire un software che semplifichi proprio quel passaggio.</p>
+            <p>Sono Carlo Fullin, titolare di 4 Web Lab. Lavoro da Legnaro con aziende, studi professionali e attività di Padova e provincia.</p>
             <div class="actions">
               <a class="button" href="#parliamo">Raccontami come lavorate</a>
               <a class="apps-text-link" href="#clarity">Guarda Clarity <span aria-hidden="true">↓</span></a>
@@ -102,7 +102,7 @@ const structuredData = [{
                 <img src={`${images}/commesse-mobile-480.webp`} srcset={`${images}/commesse-mobile-240.webp 240w, ${images}/commesse-mobile-480.webp 480w`} sizes="(max-width: 760px) 28vw, 145px" width="480" height="800" alt="Clarity su smartphone, elenco delle commesse e stato dei lavori" decoding="async" />
               </div>
             </div>
-            <figcaption>Clarity su computer e smartphone · schermate con dati dimostrativi</figcaption>
+            <figcaption>Clarity su computer e smartphone, con dati dimostrativi.</figcaption>
           </figure>
         </div>
       </section>
@@ -110,45 +110,45 @@ const structuredData = [{
       <section class="apps-band apps-dark" aria-labelledby="dato-unico">
         <div class="wrap apps-split apps-data">
           <div>
-            <h2 id="dato-unico">Il dato si inserisce una volta, nel momento in cui serve</h2>
-            <p>Un tecnico finisce un intervento, scrive il rapportino e manda le foto all’ufficio. Il giorno dopo qualcuno riapre il messaggio, cerca la scheda del cliente e trascrive tutto nel gestionale. L’intervento è finito, ma per l’azienda resta ancora lavoro da fare.</p>
-            <p>Lo stesso vale per ordini, richieste e pratiche. L’informazione si registra dove nasce e chi deve usarla dopo la trova già disponibile.</p>
+            <h2 id="dato-unico">Inserisci i dati una volta sola</h2>
+            <p>Un tecnico finisce un intervento, compila il rapportino e manda le foto all’ufficio. Il giorno dopo qualcuno riapre il messaggio, cerca la scheda del cliente e trascrive tutto nel gestionale. L’intervento è già concluso, ma resta da riportare informazioni che qualcuno ha già scritto.</p>
+            <p>Un software su misura può raccogliere quei dati nel momento in cui vengono registrati e renderli subito disponibili a chi deve usarli. Lo stesso vale per un ordine, una richiesta o una pratica che passa da una persona all’altra.</p>
           </div>
           <ol class="apps-workflow" data-apps-reveal>
-            <li><h3>Sul posto</h3><p>Con un’app su misura, il tecnico può compilare il rapportino dal telefono e allegare le foto alla scheda dell’intervento.</p></li>
-            <li><h3>In ufficio</h3><p>In ufficio si trovano già l’esito, le ore e il materiale usato.</p></li>
-            <li><h3>Nel gestionale</h3><p>Se il gestionale può ricevere quei dati, possiamo farli arrivare anche lì in automatico.</p></li>
+            <li><h3>Sul posto</h3><p>Il tecnico compila il rapportino dal telefono e allega le foto direttamente alla scheda dell’intervento.</p></li>
+            <li><h3>In ufficio</h3><p>Chi segue il lavoro trova nella scheda l’esito dell’intervento, le ore impiegate e il materiale usato.</p></li>
+            <li><h3>Nel gestionale che usi già</h3><p>Se il gestionale può ricevere quei dati, possiamo trasferirli in automatico.</p></li>
           </ol>
         </div>
       </section>
 
       <section class="apps-band apps-white" aria-labelledby="passaggio-lavoro">
         <div class="wrap">
-          <h2 id="passaggio-lavoro" class="apps-wide-heading">Il lavoro resta visibile quando passa da una persona all’altra</h2>
+          <h2 id="passaggio-lavoro" class="apps-wide-heading">Richieste e preventivi, anche quando il lavoro passa di mano</h2>
           <div class="apps-reading-pair">
-            <article><h3>Richieste condivise</h3><p>Una richiesta arriva nella casella condivisa. Qualcuno risponde, poi tocca a un collega occuparsi del passaggio successivo. Se le decisioni restano nella posta di chi ha risposto, per capire a che punto si è arrivati bisogna rileggere i messaggi. In una scheda condivisa si vede chi segue la richiesta, che cosa è già stato fatto e qual è la scadenza. Se una persona è assente, un collega può riprendere il lavoro dall’ultimo aggiornamento.</p></article>
-            <article><h3>Approvazione dei preventivi</h3><p>Per un preventivo, il lavoro può fermarsi in attesa di un’approvazione. L’app può preparare l’offerta con il tuo listino e inviare una richiesta a chi deve autorizzare uno sconto. Chi ha preparato il preventivo vede quando può inviarlo al cliente.</p></article>
+            <article><h3>Richieste condivise</h3><p>Una richiesta arriva nella casella condivisa. Una persona risponde e un collega deve occuparsi del passaggio successivo. Se gli aggiornamenti restano sparsi tra le email, per capire che cosa manca bisogna ricostruire la conversazione.</p><p>In una scheda condivisa si vede chi segue la richiesta, che cosa è già stato fatto e quando va chiusa. Se una persona è assente, un collega può riprendere il lavoro dall’ultimo aggiornamento.</p></article>
+            <article><h3>Approvazione dei preventivi</h3><p>Il software può preparare l’offerta usando il tuo listino. Se serve autorizzare uno sconto, invia la richiesta a chi può approvarlo. La persona che ha preparato il preventivo vede quando può inviarlo al cliente.</p></article>
           </div>
         </div>
       </section>
 
       <section class="apps-band apps-tint" aria-labelledby="lavoro-quotidiano">
         <div class="wrap">
-          <h2 id="lavoro-quotidiano" class="apps-wide-heading">App per il lavoro quotidiano, in ufficio e fuori sede</h2>
+          <h2 id="lavoro-quotidiano" class="apps-wide-heading">Un gestionale su misura per il lavoro di tutti i giorni</h2>
           <ul class="apps-use-cases">
-            <li><h3>Appuntamenti</h3><p>Per fissare un appuntamento può servire verificare che siano libere sia la persona che svolge il servizio sia la sala o l’attrezzatura. L’app può incrociare le disponibilità, mostrare gli orari prenotabili e aggiornare il calendario quando un appuntamento cambia.</p></li>
-            <li><h3>Pratiche e scadenze</h3><p>In uno studio professionale può servire soprattutto tenere in ordine pratiche, documenti e rinnovi. Prima della scadenza, l’app può avvisare chi deve occuparsene. Il cliente può trovare nella sua area riservata i documenti che lo riguardano e vedere a che punto è la pratica.</p></li>
-            <li><h3>Commesse e ore</h3><p>In un’azienda che lavora su commessa, l’app può registrare le fasi completate, segnalare un materiale mancante o raccogliere le ore per attività. Chi deve aggiornare il cliente sa dove si è fermato il lavoro e chi prepara il consuntivo trova le ore già associate alla commessa.</p></li>
+            <li><h3>Appuntamenti e disponibilità</h3><p>Per fissare un appuntamento può servire verificare che siano libere la persona che svolge il servizio e la sala o l’attrezzatura necessaria. Il software può incrociare le disponibilità, mostrare gli orari prenotabili e aggiornare il calendario quando cambia un appuntamento.</p></li>
+            <li><h3>Pratiche e scadenze</h3><p>In uno studio professionale il gestionale può tenere insieme pratiche, documenti e rinnovi, con un promemoria prima della scadenza per chi deve occuparsene. Il cliente può accedere alla propria area riservata per consultare i documenti che lo riguardano e vedere a che punto è la pratica.</p></li>
+            <li><h3>Commesse e ore lavorate</h3><p>Chi lavora su una commessa può aggiornare le fasi completate, segnalare un materiale mancante e registrare le ore per attività. Chi deve rispondere al cliente vede a che punto è il lavoro. Chi prepara il consuntivo trova le ore già associate alla commessa.</p></li>
           </ul>
         </div>
       </section>
 
       <section class="apps-band apps-white" aria-labelledby="programmi-esistenti">
         <div class="wrap apps-split">
-          <h2 id="programmi-esistenti">Un’app che parte dai tuoi fogli e si collega ai programmi che usi</h2>
+          <h2 id="programmi-esistenti">Dai fogli Excel al software, con i programmi che usi già</h2>
           <ul class="apps-integration">
-            <li><h3>Fogli Excel e dati da recuperare</h3><p>Il foglio Excel che apri tutti i giorni racconta già buona parte di come lavori. Dentro ci sono i dati che raccogli, i calcoli che ripeti e magari una colonna che hai aggiunto perché il gestionale non prevedeva quel passaggio. Parto da quel foglio per capire quali informazioni, regole e controlli servono anche nell’app. Se ci sono più versioni dello stesso archivio, verifichiamo quale usare, quanto storico recuperare e come trattare i duplicati.</p></li>
-            <li><h3>Programmi da collegare</h3><p>L’app può convivere con il software che usi già. Puoi continuare a fatturare con il tuo gestionale e usare l’app per assegnare gli interventi, approvare i preventivi o raccogliere le ore. Prima di proporti un collegamento, verifico quali dati i due strumenti possono scambiarsi e quali operazioni si possono automatizzare.</p></li>
+            <li><h3>Recuperare i dati dai fogli Excel</h3><p>Il foglio che apri tutti i giorni racconta già buona parte di come lavora la tua azienda. Ci sono i dati che raccogli, i calcoli che ripeti e magari una colonna che hai aggiunto per gestire un passaggio rimasto fuori dal gestionale. Parto da quel foglio per capire quali informazioni, regole e controlli servono nel nuovo software. Se l’archivio ha più versioni, verifichiamo quale usare, quanto storico recuperare e come trattare i duplicati.</p></li>
+            <li><h3>Collegare il software al gestionale esistente</h3><p>Puoi continuare a fatturare con il programma che usi oggi e affidare al nuovo software un compito preciso, come assegnare gli interventi, approvare i preventivi o raccogliere le ore. Prima di proporti un collegamento verifico quali dati i due programmi possono scambiarsi e quali operazioni si possono automatizzare.</p></li>
           </ul>
         </div>
       </section>
@@ -156,21 +156,20 @@ const structuredData = [{
       <section id="clarity" class="apps-band apps-dark apps-clarity" aria-labelledby="esempio-clarity">
         <div class="wrap">
           <div class="apps-split apps-clarity-intro">
-            <h2 id="esempio-clarity"><span>Clarity</span>, un esempio di come cambia un passaggio tra ufficio e reparto</h2>
+            <h2 id="esempio-clarity"><span>Clarity</span>, un esempio di gestione delle commesse tra ufficio e reparto</h2>
             <div>
               <p>Un cliente chiama per sapere quando sarà pronto il suo ordine. Se gli aggiornamenti si danno a voce, chi risponde deve cercare in reparto qualcuno che sappia a che punto è il lavoro.</p>
-              <p>Ho progettato <strong>Clarity</strong> per quel momento. La commessa compare nell’app quando viene presa in carico. Chi lavora in reparto aggiorna le fasi e può aggiungere una nota se qualcosa si ferma. Dall’ufficio si vede l’ultima fase completata, quale lavorazione è in corso e se c’è un problema da risolvere prima di proseguire.</p>
-              <a class="apps-text-link" href="#parliamo">Chiedimi di mostrarti Clarity <span aria-hidden="true">↓</span></a>
+              <p>Ho progettato <strong>Clarity</strong> per quel passaggio. Quando una commessa viene presa in carico, compare nel programma. Chi lavora in reparto aggiorna le fasi e può lasciare una nota se la lavorazione si ferma. Dall’ufficio si vede l’ultima fase completata, quale lavorazione è in corso e se c’è un problema da risolvere prima di proseguire.</p>
             </div>
           </div>
           <div class="apps-clarity-gallery">
             <figure>
               <img src={`${images}/commesse-desktop-1200.webp`} srcset={`${images}/commesse-desktop-600.webp 600w, ${images}/commesse-desktop-1200.webp 1200w`} sizes="(max-width: 760px) 90vw, (max-width: 1228px) 67vw, 850px" width="1200" height="475" alt="Elenco commesse in Clarity su desktop, con referente, venditore e stato di ogni lavoro" loading="lazy" decoding="async" />
-              <figcaption><strong>In ufficio</strong> · Elenco e stato delle commesse</figcaption>
+              <figcaption><strong>In ufficio</strong> · Elenco delle commesse e stato dei lavori</figcaption>
             </figure>
             <figure>
               <img src={`${images}/dettaglio-mobile-520.webp`} srcset={`${images}/dettaglio-mobile-260.webp 260w, ${images}/dettaglio-mobile-520.webp 520w`} sizes="(max-width: 760px) 245px, 185px" width="520" height="1565" alt="Dettaglio di una commessa in Clarity su smartphone, con avanzamento di ciascuna lavorazione e cronologia" loading="lazy" decoding="async" />
-              <figcaption><strong>In reparto</strong> · Fasi di lavorazione</figcaption>
+              <figcaption><strong>In reparto</strong> · Dettaglio delle fasi di lavorazione</figcaption>
             </figure>
           </div>
           <p class="apps-gallery-note">Schermate di Clarity con dati dimostrativi.</p>
@@ -179,11 +178,11 @@ const structuredData = [{
 
       <section class="apps-band apps-tint" aria-labelledby="prima-versione">
         <div class="wrap">
-          <h2 id="prima-versione" class="apps-wide-heading">La prima versione parte dall’attività che ti porta via più tempo</h2>
+          <h2 id="prima-versione" class="apps-wide-heading">La prima versione parte dal lavoro che ti porta via più tempo</h2>
           <ol class="apps-process">
-            <li><h3>Seguiamo il lavoro</h3><p>Mi fai vedere come gestite un ordine, una pratica, un intervento o un altro lavoro che si ripete spesso. Lo seguiamo dall’inizio alla fine per capire dove qualcuno aspetta un’informazione, ripete un’operazione o deve chiedere una conferma.</p></li>
-            <li><h3>Definiamo la prima versione</h3><p>Poi decidiamo che cosa deve fare la prima versione. Nel preventivo trovi le funzioni concordate, i tempi e gli eventuali collegamenti con i programmi che usi già.</p></li>
-            <li><h3>La proviamo su un caso reale</h3><p>Prima di introdurre l’app nel lavoro quotidiano, chi la userà la prova su un caso che conosce. È il momento per vedere se fa risparmiare un passaggio e se gestisce anche le eccezioni che capitano in azienda.</p></li>
+            <li><h3>Vediamo come lavorate oggi</h3><p>Mi fai vedere come gestite un ordine, una pratica, un intervento o un’altra attività che si ripete spesso. La seguiamo dall’inizio alla fine per capire dove si aspetta un’informazione, dove si rifà un lavoro già fatto e quali passaggi richiedono una conferma.</p></li>
+            <li><h3>Decidiamo che cosa deve fare il software</h3><p>Mettiamo a fuoco le funzioni che servono per gestire quel lavoro. Nel preventivo trovi le funzioni concordate, i tempi e gli eventuali collegamenti con i programmi che usi già.</p></li>
+            <li><h3>Lo proviamo su un caso reale</h3><p>Prima di introdurre il software nel lavoro quotidiano, chi lo userà lo prova su un caso che conosce. Così vediamo se fa risparmiare un passaggio e se gestisce anche le eccezioni che capitano in azienda.</p></li>
           </ol>
         </div>
       </section>
@@ -205,13 +204,13 @@ const structuredData = [{
       <section id="parliamo" class="apps-band apps-dark apps-contact" aria-labelledby="contatto-app">
         <div class="wrap apps-split">
           <div>
-            <h2 id="contatto-app">Partiamo da un lavoro che fate ogni settimana</h2>
-            <p>Può essere un foglio che aggiornate in tre, un ordine che ricopiate a mano o una pratica che si ferma sempre sulla stessa scrivania. Raccontami come funziona oggi e vediamo quale passaggio si può semplificare.</p>
-            <a class="apps-text-link apps-contact-alternative" href={`${whatsapp}?text=${encodeURIComponent('Ciao Carlo, vorrei parlarti di un’app web su misura per la mia attività.')}`}>Preferisci WhatsApp? Scrivimi lì</a>
+            <h2 id="contatto-app">Quale lavoro vorresti semplificare?</h2>
+            <p>Può essere un foglio che aggiornate in tre, un ordine che ricopiate a mano o una pratica che resta sempre in attesa della stessa approvazione. Raccontami come funziona oggi e vediamo quale passaggio si può semplificare.</p>
+            <a class="apps-text-link apps-contact-alternative" href={`${whatsapp}?text=${encodeURIComponent('Ciao Carlo, vorrei parlarti di un software su misura per la mia attività.')}`}>Preferisci WhatsApp? Scrivimi lì</a>
           </div>
           <form id="apps-contact-form" method="post" action="https://api.web3forms.com/submit">
             <input type="hidden" name="access_key" value={SITE.web3FormsFormId} />
-            <input type="hidden" name="subject" value="Nuova richiesta applicazione web su misura" />
+            <input type="hidden" name="subject" value="Nuova richiesta software su misura" />
             <input type="hidden" name="source_page" value="applicazioni-web-su-misura" />
             <div hidden><label>Lascia vuoto questo campo <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
             <div class="apps-form-pair">
