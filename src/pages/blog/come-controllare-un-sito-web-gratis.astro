@@ -1,4 +1,6 @@
 ---
+import ArticleServiceBlock from '../../components/ArticleServiceBlock.astro';
+import { articleServiceBlocks } from '../../config/blog-service-blocks';
 import '../../styles/global.css';
 import SeoHead from '../../components/SeoHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -62,6 +64,7 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
           <p>Inserisci ciascuna pagina in <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights</a> e guarda separatamente i risultati mobile e desktop. Lo strumento mostra dati di laboratorio e, quando ce ne sono abbastanza, dati raccolti da utenti reali. Se questi ultimi mancano, non significa automaticamente che il sito non abbia visitatori o che funzioni male: <a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener noreferrer">Google spiega che servono campioni sufficienti</a>.</p>
           <p>Non fermarti al voto. Leggi quali elementi rallentano la pagina, poi aprila su uno smartphone vero. Un’immagine troppo pesante, uno script o un componente che si sposta mentre tocchi lo schermo richiedono interventi diversi. E una pagina che supera un test di prestazioni può comunque avere testi illeggibili, pulsanti scomodi o un modulo che non invia nulla.</p>
 
+          <ArticleServiceBlock block={articleServiceBlocks['come-controllare-un-sito-web-gratis']} />
           <h2>HTTPS, title e file per i motori: controlli a mano</h2>
           <p>Apri una pagina importante usando sia <code>https://</code> sia <code>http://</code>. La versione non sicura dovrebbe portarti a quella HTTPS, senza avvisi del browser. Fai la prova anche su una pagina interna: controllare solo la homepage non basta. È un primo controllo, non una verifica completa della sicurezza del sito. Google consiglia di <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" target="_blank" rel="noopener noreferrer">indirizzare le varianti dell’URL verso quella scelta</a>.</p>
           <p>Per ogni pagina che hai selezionato, apri il sorgente dal browser e cerca <code>&lt;title&gt;</code> e <code>&lt;meta name="description"&gt;</code>. Dovrebbero descrivere quella pagina, non ripetere lo stesso testo ovunque. Se non li trovi, chiedi a chi gestisce il sito di verificare anche l’HTML effettivamente generato. Ricorda che <a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noopener noreferrer">Google può mostrare un titolo diverso</a> e <a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener noreferrer">scegliere autonomamente il testo dell’anteprima</a>: il risultato di ricerca non è una copia fedele dei metadati.</p>
@@ -77,12 +80,6 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
           <p>Una pagina esclusa dall’indice può dipendere da un <code>noindex</code>, da una versione canonica diversa, da un reindirizzamento o da altri motivi. Toccare <code>robots.txt</code>, sitemap, redirect o impostazioni SEO senza aver individuato la causa può peggiorare la visibilità. Google distingue chiaramente, per esempio, tra <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener noreferrer">bloccare la scansione con robots.txt</a> ed escludere una pagina dall’indice con <code>noindex</code>. Anche le correzioni alla velocità — cache, immagini, script, plugin — vanno provate sul sito e controllate dopo la pubblicazione.</p>
           <p>Qui entra in gioco un’analisi tecnica del sito web: non per sostituire i tool gratuiti, ma per leggere insieme i risultati, capire quali problemi sono reali e ordinare gli interventi. Se non gestisci personalmente codice, hosting e pubblicazione, affidare le modifiche a uno studio web permette di lavorare con backup, verifiche e un piano di ripristino, senza tentare correzioni alla cieca sul sito online.</p>
 
-          <section class="audit-cta" aria-labelledby="audit-cta-title">
-            <p class="eyebrow">Dai segnali alle priorità</p>
-            <h2 id="audit-cta-title">Vuoi capire da quale correzione partire?</h2>
-            <p>Con la Perizia Sito Web di 4 Web Lab ricevi una verifica professionale e un report scritto con le priorità.</p>
-            <a class="button" href="/perizia-sito-web/">Richiedi la perizia del sito →</a>
-          </section>
 
           <p class="article-sources">Per costruire questa guida abbiamo confrontato <a href="https://raffaelenocera.com/audit-seo-tecnico-fai-da-te-checklist-50-punti/" target="_blank" rel="noopener noreferrer">la checklist di Raffaele Nocera</a>, <a href="https://www.audioeye.com/it/post/free-website-audit-tools/" target="_blank" rel="noopener noreferrer">la guida di AudioEye</a>, <a href="https://it.semrush.com/blog/seo-audit/" target="_blank" rel="noopener noreferrer">la guida SEO audit di Semrush</a> e <a href="https://ahrefs.com/blog/website-audit/" target="_blank" rel="noopener noreferrer">la guida di Ahrefs</a>. Funzioni e limiti dei tool sono stati verificati sulle pagine ufficiali collegate nei paragrafi; consulta sempre le condizioni aggiornate prima di usare un servizio.</p>
         </div>
@@ -94,10 +91,4 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
 
 <style>
   .article-linear-header h1 { max-width: none; }
-  .audit-cta { margin: 75px 0 0; padding: clamp(24px, 5vw, 42px); background: var(--ink); color: #fff; }
-  .audit-cta .eyebrow { margin-bottom: 16px; color: var(--lime); }
-  .audit-cta h2 { margin: 0 0 22px; color: #fff; }
-  .audit-cta p:not(.eyebrow) { color: #dbe4ef; }
-  .audit-cta .button { display: inline-flex; color: var(--ink); text-decoration: none; }
-  @media (max-width: 680px) { .audit-cta { margin-top: 55px; } }
 </style>

@@ -6,7 +6,6 @@ import { blogArticles } from './src/config/blog.ts';
 import { getForcedRedirectPaths } from './scripts/forced-redirect-paths.mjs';
 
 const november23UpdatedPages = new Set([
-  '/blog/',
   '/contatti/',
   '/faq-realizzazione-siti-web/',
   '/perizia-sito-web/',
@@ -30,6 +29,7 @@ const november23UpdatedPages = new Set([
   '/zone-servite/',
 ]);
 const pageDates = new Map([
+  ['/blog/', '2026-12-02'],
   ['/', '2026-11-26'],
   ['/software-su-misura/', '2026-12-02'],
   ['/sito-web-aziendale/', '2026-11-26'],

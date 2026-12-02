@@ -1,4 +1,6 @@
 ---
+import ArticleServiceBlock from '../../components/ArticleServiceBlock.astro';
+import { articleServiceBlocks } from '../../config/blog-service-blocks';
 import '../../styles/global.css';
 import SeoHead from '../../components/SeoHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -85,11 +87,11 @@ const structuredData = [{
           <p>Anche con un sito di cinque pagine puoi avere un problema più comune. «Soluzioni su misura, qualità e professionalità» suona bene, ma vale per qualunque impresa. Se devo sostituire le finestre di casa mi serve sapere se ti occupi anche dello smontaggio, se lavori nel mio comune e cosa devo preparare per chiederti un preventivo. Se devo chiamarti solo per scoprire se fai al caso mio, quella pagina ha ancora del lavoro da fare.</p>
           <p>Lo stesso vale per la configurazione. Una pagina può avere un’istruzione <code>noindex</code> lasciata dalla fase di prova o essere difficile da raggiungere perché nessuna pagina importante la collega. Una grafica curata può convivere con entrambi i problemi. <a href="/blog/siti-web-fatti-con-ia-limiti-tecnici-seo/">Guida ai limiti tecnici dei siti fatti con l’IA</a></p>
 
+          <ArticleServiceBlock block={articleServiceBlocks['google-penalizza-testi-ia']} />
           <h2>Da dove partire se hai già pubblicato</h2>
           <p>Apri la pagina del servizio che ti interessa vendere di più e controlla se risponde alle domande che ricevi prima di un preventivo. Poi confrontala con le pagine simili. Se cambia solo il nome del comune, valuta se una pagina sulle zone servite chiarirebbe meglio dove lavori e come ti organizzi.</p>
           <p>Per capire se la pagina è nell’indice di Google, incolla il suo indirizzo in <strong>Controllo URL</strong> di Search Console. Se sospetti un intervento manuale, cerca il report <strong>Azioni manuali</strong>. Un calo di clic può avere più cause. Per orientarti, guarda quali pagine e ricerche hanno perso visibilità e da quando. <a href="https://support.google.com/webmasters/answer/9012289?hl=it">Guida al Controllo URL</a> · <a href="/blog/come-controllare-un-sito-web-gratis/">Come controllare un sito web gratis</a></p>
 
-          <p class="article-interlink">Se il sito è già online e vuoi capire quali problemi affrontare per primi, puoi partire da una <a href={article.serviceHref}>{article.serviceLabel}</a>.</p>
         </div>
       </article>
     </main>
