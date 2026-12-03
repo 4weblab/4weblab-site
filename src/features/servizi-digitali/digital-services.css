@@ -115,6 +115,7 @@ html:has(.digital-services-page) { scroll-padding-top: 84px; }
   list-style: none;
 }
 .digital-services-towns a {
+  color: var(--ink);
   display: flex;
   align-items: center;
   min-height: 48px;
