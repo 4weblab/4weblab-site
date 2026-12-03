@@ -18,7 +18,6 @@ const services = [
 ].map(link => ({ ...link, current: isCurrent(link.href) ? 'page' : undefined }));
 
 const resources = [
-  { href: '/zone-servite/', label: 'Zone servite', includes: pathname.startsWith('/realizzazione-siti-web-') },
   { href: '/blog/', label: 'Blog', includes: pathname.startsWith('/blog/') },
   { href: '/faq-realizzazione-siti-web/', label: 'FAQ' },
 ].map(link => ({ ...link, current: isCurrent(link.href) ? 'page' : link.includes ? 'location' : undefined }));

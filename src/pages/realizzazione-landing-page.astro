@@ -8,7 +8,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { SITE, sitePath } from '../config/site';
 
 const title = 'Realizzazione landing page per campagne e offerte | 4 Web Lab';
-const description = 'Progettiamo landing page per promuovere offerte, lanciare prodotti e raccogliere richieste. Struttura, testi, design e sviluppo da Padova, in tutta Italia.';
+const description = 'Progettiamo landing page per promuovere offerte, lanciare prodotti e raccogliere richieste. Curiamo struttura, testi, design e sviluppo.';
 const pageUrl = sitePath('/realizzazione-landing-page/');
 const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Landing page' }];
 const imageRoot = '/images/landing-page';
@@ -29,7 +29,7 @@ const steps = [
 const faqs = [
   { question: 'Posso chiedervi solo la landing page?', answer: 'Sì. Se segui già le campagne in autonomia o con un’altra persona, possiamo partire dagli annunci e dai materiali che usi per costruire una pagina coerente.' },
   { question: 'Devo avere già tutti i testi pronti?', answer: 'Puoi partire dai dettagli dell’offerta, dalle condizioni e dai materiali che hai. Li usiamo per scrivere la pagina e rispondere alle domande di chi la visiterà.' },
-  { question: 'Ho già una pagina. Ha senso rifarla?', answer: 'La guardiamo prima di proporti un nuovo sviluppo. Se presenta già bene l’offerta, può bastare intervenire sui contenuti, sul modulo o sul percorso da smartphone.' },
+  { question: 'Ho già una pagina. Ha senso rifarla?', answer: 'Prima guardiamo cosa promette l’annuncio e cosa trova chi apre la pagina da telefono. Se l’offerta è già chiara e il problema è arrivare al modulo o capire come inviarlo, può bastare un intervento sulla pagina esistente.' },
   { question: 'Quanto costa una landing page?', answer: 'Il preventivo dipende dal lavoro sui contenuti, da dove va pubblicata la pagina e da cosa deve succedere quando una persona risponde all’offerta. Un modulo, una prenotazione e un preordine richiedono configurazioni diverse.' },
 ];
 
@@ -89,7 +89,7 @@ const structuredData = [{
         <div class="wrap launch-process-grid">
           <div class="launch-copy">
             <h2 id="landing-process">Come realizziamo la tua landing.</h2>
-            <p>Da Legnaro, in provincia di Padova, lavoriamo anche da remoto in tutta Italia. Possiamo progettare la pagina per la campagna che stai già preparando o affiancarti con la <a href="/pubblicita-su-google/">gestione Google Ads</a>.</p>
+            <p>Possiamo seguire il progetto da remoto. Possiamo progettare la pagina per la campagna che stai già preparando o affiancarti con la <a href="/pubblicita-su-google/">gestione Google Ads</a>.</p>
           </div>
           <ol class="launch-steps">
             {steps.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}

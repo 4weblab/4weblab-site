@@ -7,32 +7,34 @@ import { getForcedRedirectPaths } from './scripts/forced-redirect-paths.mjs';
 
 const november23UpdatedPages = new Set([
   '/contatti/',
-  '/faq-realizzazione-siti-web/',
-  '/perizia-sito-web/',
   '/privacy/',
-  '/pubblicita-su-chatgpt/',
-  '/pubblicita-su-google/',
-  '/realizzazione-landing-page/',
-  '/realizzazione-siti-web-abano-terme/',
-  '/realizzazione-siti-web-albignasego/',
-  '/realizzazione-siti-web-cittadella/',
-  '/realizzazione-siti-web-legnaro/',
-  '/realizzazione-siti-web-padova/',
-  '/realizzazione-siti-web-piove-di-sacco/',
-  '/realizzazione-siti-web-ponte-san-nicolo/',
-  '/realizzazione-siti-web-vigonza/',
   '/realizzazioni/',
   '/realizzazioni/realizzazione-sito-web-edilizia-rb-snc-veneto/',
   '/realizzazioni/realizzazione-sito-web-personal-trainer-elisa-piovan/',
-  '/sito-web-per-negozio/',
-  '/sito-web-per-professionisti/',
-  '/zone-servite/',
 ]);
 const pageDates = new Map([
   ['/blog/', '2026-12-02'],
-  ['/', '2026-11-26'],
-  ['/software-su-misura/', '2026-12-02'],
-  ['/sito-web-aziendale/', '2026-11-26'],
+  ['/cookie/', '2026-10-02'],
+  ...[
+    '/',
+    '/faq-realizzazione-siti-web/',
+    '/perizia-sito-web/',
+    '/pubblicita-su-chatgpt/',
+    '/pubblicita-su-google/',
+    '/realizzazione-landing-page/',
+    '/sito-web-aziendale/',
+    '/sito-web-per-negozio/',
+    '/sito-web-per-professionisti/',
+    '/software-su-misura/',
+    '/servizi-digitali/abano-terme/',
+    '/servizi-digitali/albignasego/',
+    '/servizi-digitali/cittadella/',
+    '/servizi-digitali/legnaro/',
+    '/servizi-digitali/padova/',
+    '/servizi-digitali/piove-di-sacco/',
+    '/servizi-digitali/ponte-san-nicolo/',
+    '/servizi-digitali/vigonza/',
+  ].map(path => /** @type {const} */ ([path, '2026-12-03'])),
 ]);
 const excludedPages = new Set(['/promo-elitrainer/', '/black-friday-2026-completa/']);
 const forcedRedirectPaths = getForcedRedirectPaths(readFileSync(new URL('./public/_redirects', import.meta.url), 'utf8'));
@@ -42,12 +44,23 @@ const articleDates = new Map(blogArticles.map(({ slug, modified }) => [`/blog/${
 export default defineConfig({
   site: 'https://4weblab.it',
   trailingSlash: 'always',
+  redirects: {
+    '/zone-servite': { status: 301, destination: '/' },
+    '/zoneservite': { status: 301, destination: '/' },
+    '/realizzazione-siti-web-abano-terme': { status: 301, destination: '/servizi-digitali/abano-terme/' },
+    '/realizzazione-siti-web-albignasego': { status: 301, destination: '/servizi-digitali/albignasego/' },
+    '/realizzazione-siti-web-cittadella': { status: 301, destination: '/servizi-digitali/cittadella/' },
+    '/realizzazione-siti-web-legnaro': { status: 301, destination: '/servizi-digitali/legnaro/' },
+    '/realizzazione-siti-web-padova': { status: 301, destination: '/servizi-digitali/padova/' },
+    '/realizzazione-siti-web-piove-di-sacco': { status: 301, destination: '/servizi-digitali/piove-di-sacco/' },
+    '/realizzazione-siti-web-ponte-san-nicolo': { status: 301, destination: '/servizi-digitali/ponte-san-nicolo/' },
+    '/realizzazione-siti-web-vigonza': { status: 301, destination: '/servizi-digitali/vigonza/' },
+  },
   integrations: [sitemap({
     filter(page) {
       const pathname = new URL(page).pathname;
       return !excludedPages.has(pathname) && !forcedRedirectPaths.has(pathname);
     },
-    lastmod: new Date('2026-10-12T00:00:00.000Z'),
     serialize(item) {
       const pathname = new URL(item.url).pathname;
       const date = articleDates.get(pathname) ?? pageDates.get(pathname)

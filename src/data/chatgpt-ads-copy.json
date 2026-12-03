@@ -1,7 +1,7 @@
 {
-  "eyebrow": "CHATGPT ADS · PADOVA E TUTTA ITALIA",
+  "eyebrow": "PUBBLICITÀ SU CHATGPT",
   "h1": "Pubblicità su ChatGPT",
-  "heroHtml": "<p>Ti aiutiamo a promuovere i tuoi servizi con annunci sponsorizzati su ChatGPT. Prepariamo gli annunci, configuriamo la campagna in OpenAI Ads Manager e ne seguiamo l’andamento.</p>\n<p>Prima di partire valutiamo la tua offerta, la pagina di destinazione e il pubblico da raggiungere. Da Legnaro, in provincia di Padova, lavoriamo anche da remoto con attività e professionisti in tutta Italia.</p>",
+  "heroHtml": "<p>Ti aiutiamo a promuovere i tuoi servizi con annunci sponsorizzati su ChatGPT. Prepariamo gli annunci, configuriamo la campagna in OpenAI Ads Manager e ne seguiamo l’andamento.</p>\n<p>Prima di partire valutiamo la tua offerta, la pagina di destinazione e il pubblico da raggiungere. Possiamo seguire il progetto da remoto.</p>",
   "primary": "Parliamo della tua campagna",
   "secondary": "Scopri cosa comprende",
   "sections": [
@@ -80,8 +80,8 @@
     },
     {
       "question": "Posso promuovere un’attività che lavora solo in una zona?",
-      "answer": "Verifichiamo le località selezionabili nell’account e per il tipo di campagna. Le opzioni disponibili possono variare: prima di proporre l’attivazione controlliamo che siano compatibili con la zona che servi.",
-      "html": "<p>Verifichiamo le località selezionabili nell’account e per il tipo di campagna. Le opzioni disponibili possono variare: prima di proporre l’attivazione controlliamo che siano compatibili con la zona che servi.</p>"
+      "answer": "Prima di proporti una campagna controlliamo se nell’account puoi selezionare una zona compatibile con il tuo servizio. È una delle prime verifiche se lavori in un’area circoscritta o se i clienti devono raggiungere la tua sede.",
+      "html": "<p>Prima di proporti una campagna controlliamo se nell’account puoi selezionare una zona compatibile con il tuo servizio. È una delle prime verifiche se lavori in un’area circoscritta o se i clienti devono raggiungere la tua sede.</p>"
     }
   ],
   "contactTitle": "Raccontaci cosa vuoi promuovere",
@@ -90,5 +90,5 @@
   "submit": "Richiedi una valutazione",
   "privacy": "L’invio del modulo non attiva una campagna. I dati saranno utilizzati per rispondere alla richiesta. Leggi l’informativa privacy.",
   "title": "Pubblicità su ChatGPT: avvio e gestione campagne | 4 Web Lab",
-  "description": "Pubblicità su ChatGPT per aziende e professionisti. Valutiamo il progetto, prepariamo gli annunci e gestiamo le campagne da Padova e in tutta Italia."
+  "description": "Pubblicità su ChatGPT per aziende e professionisti. Valutiamo il progetto, prepariamo gli annunci e gestiamo le campagne."
 }

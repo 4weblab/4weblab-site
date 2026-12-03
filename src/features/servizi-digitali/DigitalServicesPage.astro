@@ -1,0 +1,283 @@
+---
+import '../../styles/global.css';
+import './digital-services.css';
+import SeoHead from '../../components/SeoHead.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import CookieBanner from '../../components/CookieBanner.astro';
+import FormFeedback from '../../components/FormFeedback.astro';
+import { SITE, sitePath } from '../../config/site';
+import { digitalServiceAreas } from './digital-service-areas';
+
+interface Props {
+  slug: string;
+  city: string;
+  locality: string;
+  example?: string;
+}
+const { slug, city, locality, example } = Astro.props;
+const sourcePage = `servizi-digitali/${slug}`;
+const pageUrl = sitePath(`/${sourcePage}/`);
+const title = `Siti web, Google Ads e gestionali ${locality} | 4 Web Lab`;
+const description = `4 Web Lab realizza siti web, gestisce campagne Google Ads e sviluppa gestionali su misura ${locality}. Scopri i servizi e raccontaci il tuo progetto.`;
+const hero = `/servizi-digitali/assets/${slug}/hero-editoriale.jpg`;
+const adsPhoto = `/servizi-digitali/assets/${slug}/google-ads-editoriale.jpg`;
+const services = [
+  {
+    id: 'siti-web', name: 'Siti web', title: `Creazione siti web ${locality}`,
+    question: 'Ti serve un sito che spieghi bene cosa fai?',
+    description: 'Realizziamo siti nuovi e riprogettiamo quelli esistenti. Diamo a chi ti cerca le informazioni che gli servono per scegliere e un modo semplice per contattarti.',
+    link: 'Scopri come realizziamo i siti web', option: 'Creare o rifare un sito web',
+    icon: 'M3 4h18v13H3z M1 21h22 M8 21l1-4 M16 21l-1-4',
+    faq: [
+      ['Da cosa dipendono costo e tempi per creare un sito web?', 'Dal numero di pagine, dai testi e dalle immagini da preparare e dalle funzioni che ti servono. Prima di iniziare concordiamo cosa entra nel preventivo, quali materiali ci devi passare e quando rivedremo insieme le bozze.'],
+      ['Posso rifare il sito mantenendo dominio ed email?', 'In molti casi sì. Prima di intervenire verifichiamo dove sono gestiti il dominio, il sito e le caselle email. Così possiamo capire come pubblicare il nuovo sito preservando gli indirizzi che usi già.'],
+      ['Che cosa fate perché il nuovo sito possa comparire su Google?', 'Curiamo la struttura delle pagine, i titoli, i collegamenti interni e le impostazioni tecniche che aiutano Google a scoprire e leggere i contenuti. La posizione per una ricerca dipende anche dalla pertinenza della pagina e dalla concorrenza.'],
+    ],
+  },
+  {
+    id: 'google-ads', name: 'Pubblicità su Google', title: `Gestione campagne Google Ads ${locality}`,
+    question: 'Vuoi promuovere un servizio su Google?',
+    description: 'Gestiamo campagne Google Ads per intercettare chi sta già cercando quello che offri. Seguiamo anche la pagina su cui arriva dopo il clic e la misurazione delle richieste.',
+    link: 'Scopri come gestiamo Google Ads', option: 'Avviare o migliorare una campagna Google Ads',
+    icon: 'M3 21h18 M5 17v-4 M10 17v-7 M15 17v-9 M20 17V4 M3 9l6-4 5 1 6-4',
+    faq: [
+      [`Quanto budget serve per iniziare una campagna Google Ads ${locality}?`, 'Lo stimiamo in base al servizio, alle ricerche disponibili e all’area da coprire. Prima di attivare gli annunci concordiamo la spesa iniziale e quali dati useremo per decidere se mantenerla o modificarla.'],
+      ['Serve una landing page nuova per fare pubblicità su Google?', 'Può bastare una pagina esistente se presenta il servizio dell’annuncio e consente di contattarti facilmente, anche da telefono. La controlliamo prima del lancio per capire se usarla così com’è, migliorarla o crearne una dedicata.'],
+      ['Come faccio a capire se la pubblicità sta portando richieste?', 'Impostiamo la misurazione delle azioni utili, come l’invio di un modulo, e controlliamo quali ricerche generano quei contatti. Nel resoconto distinguiamo le azioni misurate dai semplici clic. Il tuo riscontro ci aiuta a capire se le richieste riguardano il servizio che vuoi vendere.'],
+    ],
+  },
+  {
+    id: 'software-gestionale', name: 'Gestionali su misura', title: `Sviluppo di gestionali su misura ${locality}`,
+    question: 'Vuoi smettere di rincorrere fogli e messaggi?',
+    description: 'Sviluppiamo gestionali per seguire richieste, interventi o commesse. Chi lavora può vedere che cosa c’è da fare, chi se ne occupa e a che punto è.',
+    link: 'Scopri come sviluppiamo i gestionali', option: 'Sviluppare un gestionale su misura',
+    icon: 'M12 2l10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5',
+    faq: [
+      ['Possiamo partire da un solo lavoro, come seguire lo stato delle commesse?', 'Sì. Definiamo il percorso dalla presa in carico alla chiusura e lo facciamo provare a chi lo userà. Da lì puoi decidere se aggiungere altri reparti, riepiloghi o collegamenti con i programmi esistenti.'],
+      ['Possiamo recuperare i dati dei fogli Excel che usiamo già?', 'Prima vediamo quali fogli fanno fede, come sono organizzati e quali dati servono per partire. Possiamo importare, per esempio, le commesse aperte e conservare il resto come archivio, se lo storico completo non serve nel nuovo programma.'],
+      ['Si può usare il gestionale anche da telefono?', 'Sì. Possiamo svilupparlo come applicazione web da aprire nel browser. Su telefono diamo priorità alle operazioni da fare sul posto, come cambiare lo stato di un lavoro o aggiungere una nota. Su computer possiamo prevedere viste più ampie per chi segue più lavori insieme.'],
+    ],
+  },
+];
+const website = { '@id': sitePath('/#website') };
+const studio = { '@id': sitePath('/#business') };
+const structuredData = [{
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: 'it-IT',
+      isPartOf: website,
+      publisher: studio,
+      about: studio,
+      mainEntity: services.map(({ id }) => ({ '@id': `${pageUrl}#${id}` })),
+      hasPart: { '@id': `${pageUrl}#faq` },
+    },
+    ...services.map(service => ({
+      '@type': 'Service',
+      '@id': `${pageUrl}#${service.id}`,
+      url: `${pageUrl}#${service.id}`,
+      name: service.title,
+      serviceType: service.name,
+      description: service.description,
+      provider: studio,
+      areaServed: [
+        { '@type': 'City', name: city },
+        { '@type': 'AdministrativeArea', name: 'Provincia di Padova' },
+      ],
+    })),
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      url: `${pageUrl}#faq`,
+      isPartOf: { '@id': `${pageUrl}#webpage` },
+      inLanguage: 'it-IT',
+      mainEntity: services.flatMap(service => service.faq.map(([name, text]) => ({
+        '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+      }))),
+    },
+  ],
+}];
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <SeoHead title={title} description={description} image={hero} structuredData={structuredData} />
+  </head>
+  <body class="digital-services-page">
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <header class="digital-services-header">
+      <div class="wrap digital-services-header-row">
+        <a href="/" aria-label="4 Web Lab, home"><img src={SITE.logo} alt="4 Web Lab" width="112" height="41" /></a>
+        <nav aria-label="In questa pagina">
+          <a href="#servizi">Servizi</a>
+          <a href="#chi-siamo">Chi siamo</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="button" href="#contatti">Parliamo del progetto</a>
+      </div>
+    </header>
+
+    <main id="contenuto">
+      <section class="digital-services-hero" aria-labelledby="titolo">
+        <img src={hero} alt="" width="762" height="506" fetchpriority="high" decoding="async" />
+        <div class="wrap">
+          <h1 id="titolo">Siti web, Google Ads e gestionali su misura {locality}</h1>
+          <p>4 Web Lab progetta e realizza siti web, gestisce campagne pubblicitarie su Google e sviluppa software per semplificare il lavoro di tutti i giorni. Puoi rivolgerti a noi per un singolo progetto o per capire da dove conviene cominciare.</p>
+          <div class="digital-services-actions">
+            <a class="button" href="#contatti">Parliamo del progetto</a>
+            <a href="#servizi">Scopri i servizi</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="servizi" class="digital-services-section" aria-labelledby="titolo-servizi">
+        <div class="wrap">
+          <h2 id="titolo-servizi">In cosa possiamo aiutarti</h2>
+          <div class="digital-services-offer">
+            {services.map(service => (
+              <article>
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={service.icon} /></svg>
+                <h3>{service.name}</h3>
+                <p><strong>{service.question}</strong></p>
+                <p>{service.description}</p>
+                <a href={`#${service.id}`}>{service.link} <span aria-hidden="true">↓</span></a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="chi-siamo" class="digital-services-section digital-services-paper" aria-labelledby="titolo-studio">
+        <div class="wrap digital-services-about">
+          <h2 id="titolo-studio">Chi siamo</h2>
+          <div>
+            <p class="digital-services-lead">4 Web Lab è lo studio web indipendente di soluzioni digitali, con sede a Legnaro.</p>
+            <p>Lavoriamo con attività, professionisti e piccole imprese di Padova e provincia. Dal primo confronto alla consegna con un solo referente.</p>
+            <p>Per capire che lavoro serve, partiamo da ciò che hai già. Guardiamo il sito se è online, lo storico se hai già fatto pubblicità, oppure i fogli e i programmi che usi per organizzare il lavoro. Da lì ti proponiamo un intervento e mettiamo per iscritto cosa comprende, quali materiali servono e come verificheremo il risultato.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="siti-web" class="digital-services-section" aria-labelledby="titolo-siti">
+        <div class="wrap digital-services-web">
+          <div>
+            <h2 id="titolo-siti">{services[0].title}</h2>
+            <p>Quando qualcuno apre il tuo sito, deve capire che cosa offri, se fa al caso suo e come fare il passo successivo. Prima di disegnare la prima schermata, raccogliamo le domande che ti fanno i clienti. Ci aiutano a decidere quali pagine servono, che cosa scrivere e dove dare spazio ai contatti.</p>
+            <p>Una pagina può bastare quando hai un’offerta semplice. Se proponi servizi diversi, possiamo dare a ciascuno una pagina con le informazioni utili per valutarlo. Prepariamo i testi concordati, sviluppiamo il sito e proviamo da telefono i passaggi che contano, come chiamarti o mandarti una richiesta.</p>
+            <p>Se hai già un sito, controlliamo quali contenuti vale la pena recuperare, come sono gestiti dominio e posta e quali pagine ricevono visite o compaiono su Google. Quando un indirizzo cambia, predisponiamo il reindirizzamento verso la pagina corrispondente.</p>
+          </div>
+          <aside class="digital-services-includes">
+            <h3>Cosa comprende il progetto</h3>
+            <ul>
+              <li>Struttura delle pagine, design e testi concordati.</li>
+              <li>Sviluppo per computer e smartphone, moduli e collegamenti ai recapiti.</li>
+              <li>Impostazioni tecniche di base per Google, verifiche e pubblicazione.</li>
+              <li>Pannello per aggiornare i contenuti, se ti serve e lo includiamo nel progetto.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="google-ads" class="digital-services-section digital-services-sage" aria-labelledby="titolo-ads">
+        <div class="wrap digital-services-ads">
+          <div>
+            <h2 id="titolo-ads">{services[1].title}</h2>
+            <p>Partiamo dal servizio che vuoi promuovere e dalla zona in cui puoi offrirlo. Scegliamo le ricerche pertinenti, scriviamo gli annunci e controlliamo dove arriva chi clicca. Se la pagina che hai già spiega bene il servizio e permette di contattarti facilmente, possiamo usare quella. Quando serve una landing dedicata, la valutiamo prima di attivare la campagna.</p>
+            <p>Durante la gestione guardiamo quali ricerche fanno comparire gli annunci, da dove arrivano i clic e quali azioni si riescono a misurare, come l’invio di un modulo. Un clic su WhatsApp indica che qualcuno ha aperto il contatto. Per sapere se ti ha scritto e se la richiesta era pertinente, conta anche il tuo riscontro.</p>
+            <p>Il budget pubblicitario viene speso nel tuo account Google Ads. Nel preventivo trovi il costo di configurazione e gestione, oltre all’eventuale lavoro sulla pagina di arrivo. Se hai una campagna attiva, possiamo esaminare lo storico prima di decidere cosa modificare.</p>
+          </div>
+          <img src={adsPhoto} width="762" height="506" alt="" loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <section id="software-gestionale" class="digital-services-section digital-services-paper" aria-labelledby="titolo-software">
+        <div class="wrap digital-services-software">
+          <div>
+            <h2 id="titolo-software">{services[2].title}</h2>
+            <p>Un gestionale su misura può servire anche per sistemare un solo passaggio che oggi ti fa perdere tempo. Se una richiesta entra per email, viene ricopiata in un foglio e poi qualcuno deve telefonare per sapere a che punto è, possiamo partire proprio da lì.</p>
+            <p>Prima di sviluppare il software, ricostruiamo il flusso con chi lo usa. Vediamo quali informazioni servono, chi deve aggiornarle e quali programmi sono già coinvolti. Poi concordiamo una prima versione da provare sul lavoro di tutti i giorni. Se usi già un programma per fatture o contabilità, verifichiamo se è possibile scambiare i dati tramite file o API.</p>
+          </div>
+          <aside class="digital-services-example">
+            <h3>{example ? 'Come potrebbe funzionare nella pratica' : 'Come potrebbe funzionare per una commessa'}</h3>
+            <p>{example ?? 'L’ufficio registra il lavoro una volta e lo assegna. Chi lo prende in carico aggiorna lo stato da telefono e può lasciare una nota se mancano materiali o informazioni. Quando qualcuno chiede a che punto è il lavoro, l’ufficio può consultare la scheda e rispondere.'}</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="digital-services-all" aria-labelledby="titolo-tutti">
+        <div class="wrap">
+          <div>
+            <h2 id="titolo-tutti">Scopri tutti i servizi di 4 Web Lab</h2>
+            <p>Se ti serve una verifica tecnica del sito, una landing page o vuoi esplorare le altre soluzioni dello studio, trovi l’offerta completa nella griglia dei servizi in home.</p>
+          </div>
+          <a class="button" href="/#soluzioni">Vedi tutti i servizi</a>
+        </div>
+      </section>
+
+      <section id="faq" class="digital-services-section" aria-labelledby="titolo-faq">
+        <div class="wrap">
+          <h2 id="titolo-faq">Domande frequenti</h2>
+          <div class="digital-services-faq">
+            {services.map(service => (
+              <div>
+                <h3>{service.id === 'google-ads' ? 'Google Ads' : service.name}</h3>
+                {service.faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {slug === 'padova' && (
+        <nav class="digital-services-section digital-services-paper" aria-labelledby="titolo-comuni">
+          <div class="wrap">
+            <h2 id="titolo-comuni">Servizi digitali negli altri comuni</h2>
+            <ul class="digital-services-towns">
+              {Object.entries(digitalServiceAreas).filter(([area]) => area !== slug).map(([area, { city }]) => (
+                <li><a href={`/servizi-digitali/${area}/`}>{city}</a></li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      )}
+
+      <section id="contatti" class="contact digital-services-section" aria-labelledby="titolo-contatti">
+        <div class="wrap digital-services-contact">
+          <div>
+            <h2 id="titolo-contatti">Parliamo del tuo progetto</h2>
+            <p>Scrivici che cosa vuoi realizzare o che cosa ti sta facendo perdere tempo. Se hai già un sito, puoi mettere il link nel messaggio. Se ti interessa un gestionale, raccontaci come svolgi oggi il lavoro che vorresti semplificare.</p>
+            <p>Ti risponde Carlo. Il primo confronto serve a capire che cosa ti serve e quali informazioni mancano per proporti un intervento.</p>
+          </div>
+          <form id={`province-contact-${slug}`} action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value={SITE.web3FormsFormId} />
+            <input type="hidden" name="subject" value={`Nuova richiesta da ${city} | 4 Web Lab`} />
+            <input type="hidden" name="source_page" value={sourcePage} />
+            <label class="honeypot" aria-hidden="true">Non compilare questo campo<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+            <label>Nome<input name="name" autocomplete="name" required /></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+            <label>Di cosa hai bisogno?
+              <select name="esigenza" required>
+                <option value="" selected disabled>Seleziona un servizio</option>
+                {services.map(service => <option>{service.option}</option>)}
+                <option>Sto ancora valutando</option>
+              </select>
+            </label>
+            <label>Raccontaci il progetto <span>(facoltativo)</span><textarea name="message" rows="4"></textarea></label>
+            <button type="submit" class="button">Invia la richiesta</button>
+            <p class="privacy">Leggi come trattiamo i dati nella <a href="/privacy/">privacy policy</a>.</p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+    <CookieBanner />
+    <FormFeedback />
+  </body>
+</html>

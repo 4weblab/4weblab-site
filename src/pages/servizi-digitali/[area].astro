@@ -1,0 +1,13 @@
+---
+import DigitalServicesPage from '../../features/servizi-digitali/DigitalServicesPage.astro';
+import { digitalServiceAreas } from '../../features/servizi-digitali/digital-service-areas';
+
+export function getStaticPaths() {
+  return Object.entries(digitalServiceAreas).map(([slug, area]) => ({
+    params: { area: slug },
+    props: { slug, ...area },
+  }));
+}
+---
+
+<DigitalServicesPage {...Astro.props} />

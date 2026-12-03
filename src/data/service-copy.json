@@ -2,9 +2,9 @@
   "negozi": {
     "slug": "sito-web-per-negozio",
     "contactId": "contatti-negozi",
-    "eyebrow": "Siti web per negozi · Padova e tutta Italia",
+    "eyebrow": "Siti web per negozi",
     "h1": "Un sito web per far conoscere il tuo negozio.",
-    "heroHtml": "<p>Prima di passare in negozio, i clienti vogliono sapere cosa vendi, quando sei aperto e come arrivare. Prepariamo una pagina su misura dove possano trovare queste informazioni e contattarti.</p>\n<p>Seguiamo i negozi di <a href=\"/realizzazione-siti-web-padova/\">Padova e provincia</a> dalla nostra base a Legnaro. Lavoriamo anche da remoto in tutta Italia.</p>\n<p><strong>Dominio e hosting gestito inclusi per sei mesi.</strong></p>",
+    "heroHtml": "<p>Prima di passare in negozio, i clienti vogliono sapere cosa vendi, quando sei aperto e come arrivare. Prepariamo una pagina su misura dove possano trovare queste informazioni e contattarti.</p>\n<p><strong>Dominio e hosting gestito inclusi per sei mesi.</strong></p>",
     "primary": "Raccontaci del tuo negozio →",
     "secondary": "Scopri cosa comprende ↓",
     "sections": [
@@ -18,7 +18,7 @@
         "title": "Una pagina, con la possibilità di ampliarla",
         "id": "dettagli-2",
         "price": false,
-        "html": "<p>Il piano di partenza comprende una pagina unica. Scorrendola, il visitatore trova presentazione, offerta, fotografie e contatti.</p>\n<p>Scegliamo le sezioni in base al negozio. Per una fioreria possiamo valorizzare composizioni e occasioni; per una bottega, prodotti e lavorazioni; per un negozio di abbigliamento, collezioni e marchi.</p>\n<p>Se in seguito servono pagine dedicate, un catalogo più ampio o altre funzioni, il sito può essere esteso con un progetto concordato.</p>"
+        "html": "<p>Se chi ti cerca vuole capire cosa vendi, quando sei aperto e come raggiungerti, può bastare una pagina. Nel piano di partenza trovi presentazione, offerta, fotografie e contatti.</p>\n<p>Scegliamo le sezioni in base al negozio. Per una fioreria possiamo valorizzare composizioni e occasioni; per una bottega, prodotti e lavorazioni; per un negozio di abbigliamento, collezioni e marchi.</p>\n<p>Se in seguito servono pagine dedicate, un catalogo più ampio o altre funzioni, il sito può essere esteso con un progetto concordato.</p>"
       },
       {
         "title": "Come lavoriamo insieme.",
@@ -51,7 +51,7 @@
       },
       {
         "question": "Posso aggiungere pagine o vendere online?",
-        "answer": "Sì. Pagine aggiuntive, cataloghi, prenotazioni e vendita online vengono progettati e preventivati in base alle funzioni necessarie."
+        "answer": "Sì. Una pagina può bastare per mostrare cosa vendi, dove sei, gli orari e i contatti. Se vuoi aggiungere un catalogo, accettare prenotazioni o vendere online, definiamo insieme le funzioni e il relativo preventivo."
       },
       {
         "question": "Come funziona la revisione?",
@@ -91,9 +91,9 @@
   "professionisti": {
     "slug": "sito-web-per-professionisti",
     "contactId": "contatti-professionisti",
-    "eyebrow": "Siti web per professionisti · Padova e tutta Italia",
+    "eyebrow": "Siti web per professionisti",
     "h1": "Un sito web che racconta il tuo lavoro.",
-    "heroHtml": "<p>Chi cerca un professionista vuole capire se puoi aiutarlo e come si svolge il lavoro. Per il tuo sito ci occupiamo della struttura, del design e dei testi che rispondono a queste domande.</p>\n<p>Lavoriamo con professionisti di <a href=\"/realizzazione-siti-web-padova/\">Padova e provincia</a>. Seguiamo progetti anche da remoto in tutta Italia.</p>\n<p><strong>Fino a cinque pagine, organizzate sulle esigenze della tua attività.</strong></p>",
+    "heroHtml": "<p>Chi cerca un professionista vuole capire se puoi aiutarlo e come si svolge il lavoro. Per il tuo sito ci occupiamo della struttura, del design e dei testi che rispondono a queste domande.</p>\n<p><strong>Fino a cinque pagine, organizzate sulle esigenze della tua attività.</strong></p>",
     "primary": "Parliamo del tuo progetto →",
     "secondary": "Scopri cosa comprende ↓",
     "sections": [
@@ -113,7 +113,7 @@
         "title": "Come organizziamo fino a cinque pagine",
         "id": "dettagli-3",
         "price": false,
-        "html": "<p>Una possibile struttura comprende home, presentazione del professionista o dello studio, due pagine di servizio e contatti.</p>\n<p>È un esempio: scegliamo insieme la distribuzione più utile. Un servizio può richiedere una spiegazione dedicata, mentre altre informazioni possono stare nella stessa pagina.</p>\n<p>Se in seguito vuoi aggiungere servizi, lingue o funzioni, il sito può essere ampliato con un preventivo concordato.</p>"
+        "html": "<p>Una possibile struttura comprende home, presentazione del professionista o dello studio, due pagine di servizio e contatti.</p>\n<p>Dedichiamo una pagina a un servizio quando chi lo cerca ha domande specifiche. Nel sito di Elisa Piovan, per esempio, il quiz aiuta a orientarsi nell’offerta e il contatto via WhatsApp permette di scriverle direttamente.</p>\n<p>Se in seguito vuoi aggiungere servizi, lingue o funzioni, il sito può essere ampliato con un preventivo concordato.</p>"
       },
       {
         "title": "Come nasce il sito.",
@@ -154,7 +154,7 @@
       },
       {
         "question": "Posso aggiungere pagine o funzioni?",
-        "answer": "Sì. Altre pagine di servizio, blog, lingue e strumenti per gli appuntamenti vengono valutati nel preventivo, insieme alle modalità di gestione."
+        "answer": "Sì. Se offri consulenze diverse, possiamo dedicare una pagina a ciascuna delle principali e spiegare a chi si rivolge e come si svolge. Blog, altre lingue e strumenti per gli appuntamenti si valutano nel preventivo, insieme a chi li gestirà."
       },
       {
         "question": "Cosa succede dopo i sei mesi inclusi?",
@@ -190,9 +190,9 @@
   "aziende": {
     "slug": "sito-web-aziendale",
     "contactId": "contatti-aziendali",
-    "eyebrow": "Siti web aziendali · Padova e tutta Italia",
+    "eyebrow": "Siti web aziendali",
     "h1": "Un sito aziendale che spiega cosa fate e come lavorate.",
-    "heroHtml": "<p>Realizziamo siti web per PMI e imprese. Organizziamo servizi, competenze e informazioni tecniche per aiutare potenziali clienti a valutare la vostra offerta e inviare richieste più complete.</p>\n<p>Da Legnaro seguiamo le aziende di <a href=\"/realizzazione-siti-web-padova/\">Padova e provincia</a> e lavoriamo anche da remoto in tutta Italia.</p>\n<p><strong>Fino a dieci pagine, con analisi iniziale, preparazione dei testi e design personalizzato.</strong></p>",
+    "heroHtml": "<p>Realizziamo siti web per PMI e imprese. Organizziamo servizi, competenze e informazioni tecniche per aiutare potenziali clienti a valutare la vostra offerta e inviare richieste più complete.</p>\n<p><strong>Fino a dieci pagine, con analisi iniziale, preparazione dei testi e design personalizzato.</strong></p>",
     "primary": "Parliamo del progetto →",
     "secondary": "Scoprite cosa comprende ↓",
     "sections": [
@@ -218,7 +218,7 @@
         "title": "Fino a dieci pagine per presentare l’azienda",
         "id": "struttura-aziendale",
         "price": false,
-        "html": "<p>La struttura viene scelta in base all'offerta. Può comprendere presentazione dell'azienda, panoramica dei servizi, pagine dedicate alle singole attività, settori serviti, lavori realizzati e contatti.</p>\n<p>Ogni pagina approfondisce un argomento utile alla valutazione. Cataloghi articolati, più lingue, aree riservate, gestione autonoma dei contenuti e collegamenti con altri sistemi vengono definiti nel preventivo quando necessari. Se ti serve anche uno strumento interno per gestire richieste, interventi o commesse, possiamo sviluppare un <a href=\"/software-su-misura/\">software su misura</a>.</p>"
+        "html": "<p>Per R.B. s.n.c. di Cittadella abbiamo dedicato pagine distinte ai servizi e reso più diretto il passaggio al preventivo. Ha senso fare lo stesso quando chi cerca una lavorazione ha bisogno di informazioni diverse da chi cerca un altro servizio. In base all’offerta, il sito può includere anche settori serviti, lavori realizzati e contatti.</p>\n<p>Ogni pagina approfondisce un argomento utile alla valutazione. Cataloghi articolati, più lingue, aree riservate, gestione autonoma dei contenuti e collegamenti con altri sistemi vengono definiti nel preventivo quando necessari. Se ti serve anche uno strumento interno per gestire richieste, interventi o commesse, possiamo sviluppare un <a href=\"/software-su-misura/\">software su misura</a>.</p>"
       },
       {
         "title": "Cosa chiedere nel modulo di preventivo",
@@ -247,7 +247,7 @@
       },
       {
         "question": "Cosa dobbiamo fornire?",
-        "answer": "Le informazioni sull'azienda e sui servizi, il logo e i materiali disponibili. Un referente ci aiuta a chiarire gli aspetti tecnici e verifica i contenuti prima dell'approvazione."
+        "answer": "Le informazioni sull'azienda e sui servizi, il logo e i materiali disponibili. Se una lavorazione richiede tempi, misure o materiali particolari, un vostro referente ci aiuta a capire quali dettagli servono al cliente per fare una richiesta utile. Lo stesso referente verifica i contenuti prima dell’approvazione."
       },
       {
         "question": "La scrittura dei testi è inclusa?",
@@ -295,9 +295,9 @@
   "google": {
     "slug": "pubblicita-su-google",
     "contactId": "contatti-google-ads",
-    "eyebrow": "GOOGLE ADS · PADOVA E TUTTA ITALIA",
-    "h1": "Gestione campagne Google Ads a Padova",
-    "heroHtml": "<p>Fai trovare i tuoi servizi a chi li cerca su Google. Studiamo le ricerche dei potenziali clienti, prepariamo gli annunci e seguiamo la campagna per capire quali visite diventano richieste.</p>\n<p>Prima di partire valutiamo la tua offerta, il sito e il budget disponibile.</p>\n<p>Seguiamo da remoto le campagne di attività e professionisti a Padova, in Veneto e in tutta Italia.</p>",
+    "eyebrow": "PUBBLICITÀ SU GOOGLE",
+    "h1": "Gestione campagne Google Ads",
+    "heroHtml": "<p>Fai trovare i tuoi servizi a chi li cerca su Google. Studiamo le ricerche dei potenziali clienti, prepariamo gli annunci e seguiamo la campagna per capire quali visite diventano richieste.</p>\n<p>Prima di partire valutiamo la tua offerta, il sito e il budget disponibile.</p>",
     "primary": "Parliamo della tua campagna",
     "secondary": "Scopri cosa comprende",
     "sections": [
@@ -314,10 +314,10 @@
         "html": "<p>Prepariamo la campagna e la seguiamo nelle prime settimane di attività. Il primo mese di gestione parte dalla pubblicazione degli annunci.</p>\n<p>La configurazione comprende:</p>\n<ul><li><strong>Analisi iniziale:</strong> attività, servizi da promuovere, zona servita, concorrenti e obiettivo della campagna.</li><li><strong>Ricerca delle parole chiave:</strong> prima selezione delle ricerche pertinenti e delle esclusioni utili a limitare le visite fuori tema.</li><li><strong>Configurazione dell’account:</strong> creazione, se necessaria, oppure verifica dell’account esistente, con impostazione della campagna e del budget concordato.</li><li><strong>Scrittura degli annunci:</strong> testi coerenti con il servizio promosso e con la pagina di destinazione.</li><li><strong>Configurazione dei tracciamenti sul sito:</strong> impostazione e verifica delle azioni concordate, come l’invio di un modulo, in base al sito e alle scelte di consenso dei visitatori.</li><li><strong>Primo mese di gestione:</strong> controllo dell’andamento, primi interventi e resoconto dei dati disponibili.</li></ul>\n<p>Prima di confermare il lavoro verifichiamo gli accessi e la configurazione del sito. Così possiamo indicarti gli interventi necessari per avviare la campagna.</p>\n<p>Il pacchetto riguarda la configurazione pubblicitaria e dei tracciamenti sul sito esistente. La creazione di una nuova pagina dedicata è un servizio aggiuntivo.</p>\n<p><a class=\"button\" href=\"#contatti-google-ads\">Valutiamo la tua campagna</a></p>"
       },
       {
-        "title": "Dal secondo mese",
+        "title": "Cosa comprende la gestione mensile di Google Ads",
         "id": "gestione-google-ads",
         "price": false,
-        "html": "<p>Dopo l’avvio usiamo i dati raccolti per rivedere le scelte iniziali. Controlliamo quali ricerche attivano gli annunci e quali azioni vengono registrate sul sito.</p>\n<p>Durante la gestione:</p>\n<ul><li>aggiorniamo le parole chiave e le esclusioni in base alle ricerche effettive;</li><li>rivediamo i testi degli annunci e valutiamo le varianti da provare;</li><li>controlliamo offerte, aree geografiche e distribuzione del budget;</li><li>verifichiamo la raccolta dei dati e analizziamo le richieste misurabili.</li></ul>\n<p>Ogni mese ricevi un resoconto con i risultati registrati e gli interventi proposti. Il tuo riscontro sulle richieste ricevute ci aiuta a valutarne anche la pertinenza.</p>\n<p><strong>Il budget per gli annunci si imposta e si gestisce direttamente nel tuo account Google Ads.</strong></p>"
+        "html": "<p>Se gli annunci attirano richieste per servizi che non offri o per zone che non servi, partiamo dalle ricerche effettive e dalle impostazioni della campagna. Se invece arrivano clic ma poche richieste, controlliamo anche la pagina di destinazione e il tracciamento dei contatti.</p>\n<p>Durante la gestione:</p>\n<ul><li>aggiorniamo le parole chiave e le esclusioni in base alle ricerche effettive;</li><li>rivediamo i testi degli annunci e valutiamo le varianti da provare;</li><li>controlliamo offerte, aree geografiche e distribuzione del budget;</li><li>verifichiamo la raccolta dei dati e analizziamo le richieste misurabili.</li></ul>\n<p>Ogni mese ricevi un resoconto con i risultati registrati e gli interventi proposti. Il tuo riscontro sulle richieste ricevute ci aiuta a valutarne anche la pertinenza.</p>\n<p><strong>Il budget per gli annunci si imposta e si gestisce direttamente nel tuo account Google Ads.</strong></p>"
       },
       {
         "title": "Una pagina dedicata alla tua campagna",
@@ -342,7 +342,7 @@
       },
       {
         "question": "Ho già un account Google Ads: potete utilizzarlo?",
-        "answer": "Sì. Verifichiamo la configurazione e, se ci sono campagne precedenti, analizziamo lo storico disponibile. L’account resta tuo e ci autorizzi a gestirlo."
+        "answer": "Sì. L’account resta tuo e ci autorizzi a gestirlo. Prima di cambiare le campagne guardiamo lo storico disponibile, quali ricerche hanno attivato gli annunci e quali azioni sono state registrate sul sito. Da lì decidiamo cosa tenere e dove intervenire."
       },
       {
         "question": "Quando posso valutare i risultati?",
@@ -353,7 +353,7 @@
         "answer": "Configuriamo le azioni misurabili concordate e le riportiamo nel resoconto. Un modulo inviato e un clic sul pulsante WhatsApp sono eventi diversi: il clic, da solo, non conferma che sia stato inviato un messaggio. Il confronto con le richieste che ricevi ci aiuta a leggere correttamente i dati."
       },
       {
-        "question": "La campagna funziona anche solo su Padova e provincia?",
+        "question": "Posso mostrare gli annunci solo nelle zone in cui lavoro?",
         "answer": "Possiamo impostare le aree geografiche in base alle zone che servi. La scelta viene valutata insieme alle parole chiave e alle esclusioni, per limitare le visite poco pertinenti."
       },
       {
@@ -386,13 +386,13 @@
         "title": "Cosa verifichiamo",
         "id": "cosa-controlliamo",
         "price": false,
-        "html": "<p>Apriamo le pagine pubbliche e analizziamo il codice HTML, CSS e JavaScript che il browser riceve.</p>\n<p><strong>Codice e caricamento delle risorse</strong><br />Controlliamo anomalie rilevabili nelle pagine, risorse mancanti ed errori visibili durante il caricamento o l’utilizzo.</p>\n<p><strong>Collegamenti e configurazioni di base</strong><br />Verifichiamo HTTPS, link interrotti, reindirizzamenti e risposte di errore nelle pagine analizzate.</p>\n<p><strong>Scansione e indicizzabilità</strong><br />Esaminiamo sitemap, robots.txt e indicazioni presenti nel codice che possono consentire o ostacolare l’indicizzazione. Se sono disponibili i dati di Search Console, li utilizziamo per approfondire lo stato delle pagine.</p>\n<p><strong>SEO tecnica delle pagine</strong><br />Controlliamo titoli, meta description, struttura delle intestazioni e indicazioni canonical, cercando omissioni o incoerenze tecniche rilevanti.</p>\n<p><strong>Prestazioni</strong><br />Analizziamo il caricamento con strumenti come PageSpeed Insights, le immagini e le risorse che possono rallentarlo. Consideriamo i Core Web Vitals quando sono disponibili dati reali.</p>\n<p><strong>Visualizzazione e uso da mobile</strong><br />Verifichiamo problemi di adattamento allo schermo, elementi sovrapposti o fuori pagina e anomalie di funzionamento dei menu e dei comandi visibili.</p>\n<p>L’analisi riguarda gli aspetti tecnici verificabili dall’esterno. Non richiede l’accesso al pannello di gestione per iniziare.</p>"
+        "html": "<p>Apriamo le pagine pubbliche e analizziamo il codice HTML, CSS e JavaScript che il browser riceve.</p>\n<p><strong>Codice e caricamento delle risorse</strong><br />Controlliamo anomalie rilevabili nelle pagine, risorse mancanti ed errori visibili durante il caricamento o l’utilizzo.</p>\n<p><strong>Collegamenti e configurazioni di base</strong><br />Verifichiamo HTTPS, link interrotti, reindirizzamenti e risposte di errore nelle pagine analizzate.</p>\n<p><strong>Scansione e indicizzabilità</strong><br />Se una pagina non compare su Google, controlliamo prima che sia raggiungibile e che il sito non dia istruzioni per escluderla dall’indice. Verifichiamo anche sitemap e robots.txt. Con i dati di Search Console possiamo approfondire se Google conosce già l’indirizzo e quale stato gli attribuisce.</p>\n<p><strong>SEO tecnica delle pagine</strong><br />Controlliamo titoli, meta description, struttura delle intestazioni e indicazioni canonical, cercando omissioni o incoerenze tecniche rilevanti.</p>\n<p><strong>Prestazioni</strong><br />Analizziamo il caricamento con strumenti come PageSpeed Insights, le immagini e le risorse che possono rallentarlo. Consideriamo i Core Web Vitals quando sono disponibili dati reali.</p>\n<p><strong>Visualizzazione e uso da mobile</strong><br />Verifichiamo problemi di adattamento allo schermo, elementi sovrapposti o fuori pagina e anomalie di funzionamento dei menu e dei comandi visibili.</p>\n<p>L’analisi riguarda gli aspetti tecnici verificabili dall’esterno. Non richiede l’accesso al pannello di gestione per iniziare.</p>"
       },
       {
         "title": "Cosa trovi nel report",
         "id": "dettagli-3",
         "price": false,
-        "html": "<p>Ricevi una valutazione scritta riferita alle pagine controllate. Per le anomalie segnalate trovi:</p>\n<ul><li><strong>La pagina interessata</strong>, con l’elemento o la risorsa coinvolta.</li><li><strong>Il riscontro</strong>, attraverso dati del test, indirizzi, messaggi di errore o schermate pertinenti.</li><li><strong>La conseguenza tecnica</strong>, spiegata in modo comprensibile.</li><li><strong>La priorità e l’indicazione di correzione</strong>, da condividere con chi interverrà.</li></ul>\n<p>I problemi vengono distinti in <strong>Critico, Importante e Migliorabile</strong>, in base alla loro natura e all’effetto riscontrato. Gli aspetti che richiedono altri dati vengono indicati come da approfondire.</p>"
+        "html": "<p>Ricevi un report che ti aiuta a decidere da dove partire. Per ogni problema trovi le informazioni da passare a chi dovrà correggerlo.</p>\n<ul><li><strong>La pagina interessata</strong>, con l’elemento o la risorsa coinvolta.</li><li><strong>Il riscontro</strong>, attraverso dati del test, indirizzi, messaggi di errore o schermate pertinenti.</li><li><strong>La conseguenza tecnica</strong>, spiegata in modo comprensibile.</li><li><strong>La priorità e l’indicazione di correzione</strong>, da condividere con chi interverrà.</li></ul>\n<p>I problemi vengono distinti in <strong>Critico, Importante e Migliorabile</strong>, in base alla loro natura e all’effetto riscontrato. Gli aspetti che richiedono altri dati vengono indicati come da approfondire.</p>"
       },
       {
         "title": "Come viene descritta un’anomalia",

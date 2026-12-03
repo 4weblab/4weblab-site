@@ -9,8 +9,8 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { SITE, sitePath } from '../config/site';
 
 const name = 'Software su misura per aziende';
-const title = `Sviluppo software su misura per aziende a Padova | ${SITE.name}`;
-const description = 'Sviluppo software su misura per aziende di Padova e provincia. Gestisci commesse, interventi e preventivi con un programma costruito sul tuo modo di lavorare.';
+const title = `Sviluppo software su misura per aziende | ${SITE.name}`;
+const description = 'Sviluppo software su misura per aziende. Gestisci commesse, interventi e preventivi con un programma costruito sul tuo modo di lavorare.';
 const pageUrl = sitePath('/software-su-misura/');
 const images = '/images/applicazioni-web-su-misura';
 const whatsapp = `https://wa.me/${SITE.telephone.slice(1)}`;
@@ -60,7 +60,7 @@ const structuredData = [{
       url: pageUrl,
       serviceType: 'Sviluppo software su misura',
       provider: { '@id': `${SITE.url}/#business` },
-      areaServed: [{ '@type': 'City', name: 'Padova' }, { '@type': 'AdministrativeArea', name: 'Provincia di Padova' }],
+      areaServed: { '@type': 'Country', name: 'Italia' },
     },
   ],
 }];
@@ -87,7 +87,7 @@ const structuredData = [{
           <div class="apps-hero-copy">
             <h1 id="titolo-pagina">Software <span>su misura</span> per aziende</h1>
             <p>Sviluppo gestionali su misura per organizzare il lavoro che oggi passa tra fogli Excel, email, telefonate e programmi diversi. Se qualcuno deve ricopiare gli ordini ogni mattina, se un preventivo resta in attesa di approvazione o se per avere un aggiornamento su una commessa devi chiamare in reparto, possiamo costruire un software che semplifichi proprio quel passaggio.</p>
-            <p>Sono Carlo Fullin, titolare di 4 Web Lab. Lavoro da Legnaro con aziende, studi professionali e attività di Padova e provincia.</p>
+            <p>Sono Carlo Fullin, titolare di 4 Web Lab. Seguo aziende, studi professionali e altre attività, anche da remoto.</p>
             <div class="actions">
               <a class="button" href="#parliamo">Raccontami come lavorate</a>
               <a class="apps-text-link" href="#clarity">Guarda Clarity <span aria-hidden="true">↓</span></a>
@@ -147,8 +147,8 @@ const structuredData = [{
         <div class="wrap apps-split">
           <h2 id="programmi-esistenti">Dai fogli Excel al software, con i programmi che usi già</h2>
           <ul class="apps-integration">
-            <li><h3>Recuperare i dati dai fogli Excel</h3><p>Il foglio che apri tutti i giorni racconta già buona parte di come lavora la tua azienda. Ci sono i dati che raccogli, i calcoli che ripeti e magari una colonna che hai aggiunto per gestire un passaggio rimasto fuori dal gestionale. Parto da quel foglio per capire quali informazioni, regole e controlli servono nel nuovo software. Se l’archivio ha più versioni, verifichiamo quale usare, quanto storico recuperare e come trattare i duplicati.</p></li>
-            <li><h3>Collegare il software al gestionale esistente</h3><p>Puoi continuare a fatturare con il programma che usi oggi e affidare al nuovo software un compito preciso, come assegnare gli interventi, approvare i preventivi o raccogliere le ore. Prima di proporti un collegamento verifico quali dati i due programmi possono scambiarsi e quali operazioni si possono automatizzare.</p></li>
+            <li><h3>Recuperare i dati dai fogli Excel</h3><p>Parto dai fogli che usi per capire quali dati tenere e quali formule riprodurre. Se hai tre copie dello stesso elenco clienti, scegliamo insieme quale fa fede prima di importarlo. Possiamo recuperare anche lo storico utile, dopo aver verificato come sono organizzati i dati e come riconoscere i duplicati.</p></li>
+            <li><h3>Collegare il software al gestionale esistente</h3><p>Puoi continuare a fatturare con il programma che usi oggi e affidare al nuovo software un compito preciso, come raccogliere le ore. Prima verifico se il gestionale offre un collegamento diretto o consente di importare ed esportare file. Se può esportare le anagrafiche, per esempio, valutiamo se riusarle nell’app per evitare di riscriverle. Se lo scambio di dati non è possibile, definiamo insieme quali passaggi restano manuali.</p></li>
           </ul>
         </div>
       </section>

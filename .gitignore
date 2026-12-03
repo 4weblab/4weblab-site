@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local previews, Netlify metadata and archived project materials
+/.tmp-*/
+/.netlify/
+/.site-archive/

@@ -1,4 +1,5 @@
 ---
+import { SITE } from "../config/site";
 import "../styles/global.css";
 import "../styles/home-test2.css";
 import SeoHead from "../components/SeoHead.astro";
@@ -46,7 +47,7 @@ const checks = [
       <section class="hero laboratory-hero">
         <div class="wrap hero-layout">
           <div class="hero-copy">
-            <p class="hero-location">Studio web a Legnaro, Padova</p>
+            <p class="hero-location">Studio web indipendente</p>
             <h1>Siti web e applicazioni <em>su misura</em> per la tua attività</h1>
           </div>
           <div class="test-hero-description">
@@ -84,7 +85,7 @@ const checks = [
       </section>
       <section id="perizia" class="test-perizia-block">
         <div class="wrap test-perizia-layout">
-          <aside class="local-strip"><div><span>SITI WEB A PADOVA</span><p>Progettiamo il sito a partire da ciò che offri e dalle domande che ti fanno i clienti.</p><a href="/realizzazione-siti-web-padova/">Siti web a Padova ↗</a></div></aside>
+          <aside class="local-strip"><div><span>SITI WEB, GOOGLE ADS E GESTIONALI</span><p>Scopri come possiamo aiutarti con un sito, una campagna su Google o un gestionale su misura.</p><a href="/servizi-digitali/padova/">Servizi digitali a Padova e provincia ↗</a></div></aside>
           <div class="test-perizia-copy">
             <p class="eyebrow">Se il sito esiste già</p><h2>Prima di rifarlo,<br />verifichiamo gli <em>aspetti tecnici.</em></h2>
             <p class="statement">Con la Perizia Sito Web controlliamo le pagine pubbliche, il codice visibile dal browser, le impostazioni SEO e le prestazioni. Nel report trovi i problemi rilevati e quali conviene correggere per primi. Puoi condividerlo con il tuo tecnico.</p><a class="plain" href="/perizia-sito-web/">Scopri la verifica tecnica →</a>
@@ -112,7 +113,7 @@ const checks = [
         <div class="wrap contact-grid">
           <div><p class="eyebrow light">Il prossimo passo</p><h2>Parliamo del<br /><em>tuo progetto.</em></h2><p>Scrivici cosa vuoi ottenere. Se hai già un sito, mandaci anche il link e indicaci la pagina o il problema da cui vuoi partire.</p><a class="plain lime" href={whatsApp} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp ↗</a></div>
           <form id="home-contact-form" action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="2afa7184-7e7d-4881-9472-d10ca4e3c6c3" />
+            <input type="hidden" name="access_key" value={SITE.web3FormsFormId} />
             <input type="hidden" name="subject" value="Nuovo contatto dal sito 4 Web Lab" />
             <input type="hidden" name="source_page" value={preview ? "home-test" : "home"} />
             <label class="honeypot" aria-hidden="true">Non compilare questo campo<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>

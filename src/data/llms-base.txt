@@ -2,7 +2,7 @@
 
 > 4 Web Lab è lo studio web di Carlo Fullin, con base a Legnaro (Padova). Realizza siti web, landing page e software su misura, esegue perizie tecniche sui siti esistenti e si occupa di pubblicità digitale.
 
-Lo studio lavora con aziende, professionisti e attività locali. Le pagine dei singoli servizi descrivono la copertura geografica, le modalità di lavoro e le condizioni applicabili.
+Lo studio lavora con aziende, professionisti e attività locali a Padova e provincia e segue progetti da remoto in tutta Italia. Le pagine dei singoli servizi descrivono le modalità di lavoro e le condizioni applicabili.
 
 ## Servizi principali
 
@@ -10,22 +10,23 @@ Lo studio lavora con aziende, professionisti e attività locali. Le pagine dei s
 - [Siti web aziendali](https://4weblab.it/sito-web-aziendale/): Siti per PMI e imprese che devono presentare servizi, competenze e contatti in modo chiaro.
 - [Siti web per professionisti](https://4weblab.it/sito-web-per-professionisti/): Siti per professionisti e studi che devono costruire fiducia prima del contatto.
 - [Siti web per negozi](https://4weblab.it/sito-web-per-negozio/): Siti per negozi e attività locali, con informazioni, SEO locale e percorsi di contatto immediati.
-- [Software su misura per aziende](https://4weblab.it/software-su-misura/): Sviluppo di software per aziende, studi e attività di Padova e provincia. Esempi di utilizzo includono richieste, interventi e commesse. Le integrazioni con i programmi già in uso vengono valutate caso per caso. La pagina mostra come Clarity coordina il lavoro tra ufficio e reparto, con schermate del software e dati dimostrativi.
+- [Software su misura per aziende](https://4weblab.it/software-su-misura/): Sviluppo di software per aziende, studi e attività. Esempi di utilizzo includono richieste, interventi e commesse. Le integrazioni con i programmi già in uso vengono valutate caso per caso. La pagina mostra come Clarity coordina il lavoro tra ufficio e reparto, con schermate del software e dati dimostrativi.
 - [Realizzazione landing page](https://4weblab.it/realizzazione-landing-page/): Struttura, testi, design e sviluppo di pagine per campagne, offerte e lanci di prodotto. Disponibile anche da remoto in tutta Italia.
 - [Gestione Google Ads](https://4weblab.it/pubblicita-su-google/): Analisi, impostazione e gestione delle campagne sulla rete di ricerca, con valutazione della pagina di destinazione, del budget e delle azioni da misurare.
 - [Pubblicità su ChatGPT](https://4weblab.it/pubblicita-su-chatgpt/): Valutazione, impostazione e gestione di campagne pubblicitarie su ChatGPT. L’avvio dipende dai requisiti dell’account, dalle opzioni disponibili e dall’idoneità dell’offerta e degli annunci.
 
-## Aree servite
+## Servizi digitali a Padova e provincia
 
-- [Zone servite](https://4weblab.it/zone-servite/): Panoramica delle aree locali coperte.
-- [Siti web a Padova](https://4weblab.it/realizzazione-siti-web-padova/): Pagina di riferimento per Padova e provincia.
-- [Siti web a Legnaro](https://4weblab.it/realizzazione-siti-web-legnaro/): Pagina locale per Legnaro e Saccisica.
-- [Siti web a Piove di Sacco](https://4weblab.it/realizzazione-siti-web-piove-di-sacco/): Pagina locale per Piove di Sacco e Saccisica.
-- [Siti web a Ponte San Nicolò](https://4weblab.it/realizzazione-siti-web-ponte-san-nicolo/): Pagina locale per Ponte San Nicolò e Piovese.
-- [Siti web ad Albignasego](https://4weblab.it/realizzazione-siti-web-albignasego/): Pagina locale per Albignasego e cintura sud di Padova.
-- [Siti web a Vigonza](https://4weblab.it/realizzazione-siti-web-vigonza/): Pagina locale per Vigonza e Padova nord-est.
-- [Siti web ad Abano Terme](https://4weblab.it/realizzazione-siti-web-abano-terme/): Pagina locale per Abano Terme e l’area termale euganea.
-- [Siti web a Cittadella](https://4weblab.it/realizzazione-siti-web-cittadella/): Pagina locale per Cittadella e Alta Padovana.
+Le pagine locali presentano la creazione di siti web, la gestione di Google Ads e lo sviluppo di gestionali su misura. La pagina di Padova collega le altre sette località.
+
+- [Servizi digitali a Padova](https://4weblab.it/servizi-digitali/padova/): Pagina di riferimento per Padova e provincia.
+- [Servizi digitali a Legnaro](https://4weblab.it/servizi-digitali/legnaro/): Pagina locale per Legnaro e Saccisica.
+- [Servizi digitali a Piove di Sacco](https://4weblab.it/servizi-digitali/piove-di-sacco/): Pagina locale per Piove di Sacco e Saccisica.
+- [Servizi digitali a Ponte San Nicolò](https://4weblab.it/servizi-digitali/ponte-san-nicolo/): Pagina locale per Ponte San Nicolò e Piovese.
+- [Servizi digitali ad Albignasego](https://4weblab.it/servizi-digitali/albignasego/): Pagina locale per Albignasego e cintura sud di Padova.
+- [Servizi digitali a Vigonza](https://4weblab.it/servizi-digitali/vigonza/): Pagina locale per Vigonza e Padova nord-est.
+- [Servizi digitali ad Abano Terme](https://4weblab.it/servizi-digitali/abano-terme/): Pagina locale per Abano Terme e l’area termale euganea.
+- [Servizi digitali a Cittadella](https://4weblab.it/servizi-digitali/cittadella/): Pagina locale per Cittadella e Alta Padovana.
 
 ## Progetti e approfondimenti
 

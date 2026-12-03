@@ -1,0 +1,158 @@
+.digital-services-page {
+  --digital-services-navy: #101a2d;
+  --digital-services-cream: #f7f5ef;
+  --digital-services-sage: #e7eddc;
+  --digital-services-rule: #a4a99e;
+  background: var(--digital-services-cream);
+  color: var(--digital-services-navy);
+  overflow-wrap: break-word;
+}
+
+html:has(.digital-services-page) { scroll-padding-top: 84px; }
+.digital-services-page main p { max-width: 67ch; }
+.digital-services-page main p + p { margin-block-start: 1em; }
+.digital-services-page main h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.03; margin: 0 0 24px; }
+.digital-services-page main h3 { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.15; margin: 0 0 12px; }
+.digital-services-page :is(a, summary, button):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.digital-services-header {
+  position: sticky;
+  inset: 0 0 auto;
+  display: block;
+  height: auto;
+  padding: 0;
+  z-index: 20;
+  background: var(--digital-services-navy);
+  color: white;
+}
+.digital-services-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  min-height: 72px;
+  padding-block: 8px;
+}
+.digital-services-header img { display: block; width: 112px; height: auto; }
+.digital-services-header nav {
+  display: flex;
+  gap: clamp(12px, 2vw, 30px);
+  margin-inline-start: auto;
+  align-items: center;
+}
+.digital-services-header nav a { display: flex; align-items: center; min-height: 44px; color: white; font-weight: 700; }
+.digital-services-page .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 750; text-align: center; }
+
+.digital-services-hero {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 540px;
+  padding-block: clamp(64px, 8vw, 118px);
+  background: var(--digital-services-navy);
+  color: white;
+}
+.digital-services-hero > img,
+.digital-services-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.digital-services-hero > img { z-index: -2; object-fit: cover; object-position: center 45%; }
+.digital-services-hero::after { z-index: -1; content: ''; background: linear-gradient(90deg, #0b1423f7 0%, #0b1423ee 31%, #0b1423ad 57%, #0b14231f 95%); }
+.digital-services-page .digital-services-hero h1 {
+  max-width: 720px;
+  margin: 0 0 22px;
+  font-size: clamp(37px, 5.3vw, 76px);
+  line-height: 1.04;
+  color: inherit;
+}
+.digital-services-hero p { width: min(100%, 56ch); font-size: clamp(17px, 1.7vw, 21px); color: #f3f5fa; }
+.digital-services-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; margin-top: 25px; }
+.digital-services-actions > a:not(.button) { color: white; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+.digital-services-section { padding-block: clamp(44px, 6vw, 86px); }
+.digital-services-paper { background: white; }
+.digital-services-sage { background: var(--digital-services-sage); }
+.digital-services-offer, .digital-services-faq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
+.digital-services-offer article, .digital-services-faq > div { min-width: 0; }
+.digital-services-offer article + article, .digital-services-faq > div + div { border-inline-start: 1px solid var(--digital-services-rule); padding-inline-start: clamp(18px, 3vw, 40px); }
+.digital-services-offer svg { display: block; margin-bottom: 14px; }
+.digital-services-offer a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 12px; font-weight: 750; }
+.digital-services-about, .digital-services-web, .digital-services-ads, .digital-services-software, .digital-services-contact {
+  display: grid;
+  gap: clamp(26px, 5vw, 68px);
+  align-items: start;
+}
+.digital-services-about { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+.digital-services-about > div { border-inline-start: 1px solid var(--digital-services-rule); padding-inline-start: clamp(24px, 4vw, 52px); }
+.digital-services-lead { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.2; font-weight: 750; }
+.digital-services-web { grid-template-columns: minmax(0, 1.6fr) minmax(0, .85fr); }
+.digital-services-includes { border-inline-start: 1px solid var(--digital-services-rule); padding-inline-start: 24px; }
+.digital-services-includes ul { margin: 0; padding: 0; list-style: none; }
+.digital-services-includes li { padding-block: 10px; border-bottom: 1px solid var(--digital-services-rule); }
+.digital-services-ads { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; }
+.digital-services-ads img { display: block; width: 100%; height: auto; }
+.digital-services-software { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; }
+.digital-services-example { padding: clamp(24px, 4vw, 46px); background: var(--digital-services-navy); color: white; }
+
+.digital-services-all { background: var(--lime); padding-block: clamp(30px, 4vw, 56px); }
+.digital-services-all .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px 36px; flex-wrap: wrap; }
+.digital-services-page .digital-services-all h2 { margin-bottom: 10px; font-size: clamp(29px, 3.5vw, 46px); }
+.digital-services-all .button { background: var(--digital-services-navy); border-color: var(--digital-services-navy); color: white; }
+
+.digital-services-faq details { border-bottom: 1px solid var(--digital-services-rule); }
+.digital-services-faq summary { min-height: 48px; display: flex; gap: 12px; justify-content: space-between; align-items: center; padding-block: 12px; cursor: pointer; font-weight: 700; list-style: none; }
+.digital-services-faq summary::-webkit-details-marker { display: none; }
+.digital-services-faq summary::after { content: '+' / ''; flex: none; font-size: 1.3em; line-height: 1; }
+.digital-services-faq details[open] summary::after { content: '−' / ''; }
+.digital-services-faq details p { margin: 0 0 16px; }
+
+.digital-services-towns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.digital-services-towns a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--digital-services-rule);
+  font-weight: 700;
+}
+
+.digital-services-contact { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.digital-services-contact form { display: grid; gap: 14px; padding: 0; border: 0; }
+.digital-services-contact form label { display: grid; gap: 6px; }
+.digital-services-contact form label span { display: inline; }
+.digital-services-contact :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #c9cdd5;
+  background: var(--digital-services-cream);
+  color: var(--digital-services-navy);
+}
+.digital-services-contact textarea { resize: vertical; }
+.digital-services-contact .button { width: 100%; }
+.digital-services-contact .privacy a { color: white; }
+.digital-services-contact .field-error, .digital-services-contact .form-status[role="alert"] { color: #ffcabd; }
+.digital-services-contact .honeypot { display: none; }
+
+@media (max-width: 760px) {
+  .digital-services-header-row { min-height: 64px; }
+  .digital-services-header-row nav { order: 1; flex-basis: 100%; justify-content: space-between; gap: 12px; border-top: 1px solid #ffffff36; }
+  .digital-services-header-row nav a { font-size: 14px; }
+  .digital-services-page .digital-services-header-row .button { padding-inline: 10px; font-size: 13px; }
+  html:has(.digital-services-page) { scroll-padding-top: 128px; }
+  .digital-services-hero { min-height: 435px; }
+  .digital-services-hero > img { object-position: 64% center; }
+  .digital-services-hero::after { background: linear-gradient(90deg, #0b1423f4, #0b1423ba); }
+  .digital-services-offer, .digital-services-faq, .digital-services-about, .digital-services-web, .digital-services-ads, .digital-services-software, .digital-services-contact { grid-template-columns: minmax(0, 1fr); }
+  .digital-services-offer article + article, .digital-services-faq > div + div { border-inline-start: 0; border-top: 1px solid var(--digital-services-rule); padding: 20px 0 0; }
+  .digital-services-about > div, .digital-services-includes { border-inline-start: 0; padding-inline-start: 0; }
+  .digital-services-about h2 { margin-bottom: 0; }
+}
