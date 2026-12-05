@@ -36,7 +36,7 @@ const pageDates = new Map([
     '/servizi-digitali/vigonza/',
   ].map(path => /** @type {const} */ ([path, '2026-12-03'])),
 ]);
-const excludedPages = new Set(['/promo-elitrainer/', '/black-friday-2026-completa/']);
+const excludedPages = new Set(['/promo-elitrainer/', '/black-friday-2026-completa/', '/privacy/', '/cookie/']);
 const forcedRedirectPaths = getForcedRedirectPaths(readFileSync(new URL('./public/_redirects', import.meta.url), 'utf8'));
 const articleDates = new Map(blogArticles.map(({ slug, modified }) => [`/blog/${slug}/`, modified]));
 
