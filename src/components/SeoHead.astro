@@ -1,5 +1,7 @@
 ---
 import { SITE, organizationStructuredData, sitePath, websiteStructuredData } from '../config/site';
+import { pages, local } from '../../search/manifest.mjs';
+import { documentationPath, instructions, searchPath } from '../../search/protocol.mjs';
 
 interface Props {
   title: string;
@@ -14,6 +16,11 @@ interface Props {
 const { title, description, image, imageAlt, type = 'website', noindex = false, structuredData = [] } = Astro.props;
 const canonicalPath = Astro.url.pathname;
 const canonical = sitePath(canonicalPath);
+const exposeAgentSearch = !noindex && (pages.some(({ path }) => path === canonicalPath) ||
+  canonicalPath.startsWith(local.path));
+const searchOrigin = process.env.CONTEXT && process.env.CONTEXT !== 'production'
+  ? process.env.DEPLOY_PRIME_URL || process.env.DEPLOY_URL || SITE.url
+  : SITE.url;
 const socialImage = image ? new URL(image, SITE.url).toString() : undefined;
 const baseStructuredData = noindex ? [] : [organizationStructuredData, websiteStructuredData];
 const jsonLd = [...baseStructuredData, ...structuredData];
@@ -29,6 +36,12 @@ const jsonLd = [...baseStructuredData, ...structuredData];
 <link rel="canonical" href={canonical} />
 <link rel="sitemap" href="/sitemap.xml" />
 <link rel="describedby" href="/llms.txt" />
+{exposeAgentSearch && <>
+  <meta name="agent:instructions" content={instructions} />
+  <meta name="agent:endpoint" content={new URL(searchPath, searchOrigin).href + '?q={query}'} />
+  <meta name="agent:method" content="GET" />
+  <meta name="agent:documentation" content={new URL(documentationPath, searchOrigin).href} />
+</>}
 <meta property="og:type" content={type} />
 <meta property="og:locale" content="it_IT" />
 <meta property="og:site_name" content={SITE.name} />

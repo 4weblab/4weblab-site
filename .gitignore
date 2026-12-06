@@ -27,3 +27,4 @@ pnpm-debug.log*
 /.tmp-*/
 /.netlify/
 /.site-archive/
+/search/generated/
