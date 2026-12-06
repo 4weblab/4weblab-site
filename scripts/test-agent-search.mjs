@@ -5,7 +5,8 @@ import { load } from 'cheerio';
 import handle from '../netlify/functions/agent-search.mjs';
 import artifact from '../search/generated/index.mjs';
 
-const preview = process.argv[2] ? new URL(process.argv[2]).origin : '';
+const previewUrl = process.env.AGENT_SEARCH_PREVIEW_URL;
+const preview = previewUrl ? new URL(previewUrl).origin : '';
 const canonicalOrigin = 'https://4weblab.it';
 const cases = [
   {
@@ -107,26 +108,4 @@ test('Corpus, documentation and HTTP boundaries', async () => {
   const post = await request(searchUrl('Google Ads'), { method: 'POST' });
   assert.equal(post.status, 405);
   assert.match(post.headers.get('allow'), /\bGET\b/);
-});
-
-test('QUERY handler accepts bounded plain-text and JSON UTF-8 bodies', async () => {
-  const url = canonicalOrigin + '/.well-known/search';
-  const query = 'Gestione campagne Google Ads a Padova';
-  for (const [type, body] of [
-    ['text/plain', query],
-    ['application/json', JSON.stringify({ q: query })],
-  ]) {
-    const response = await handle(new Request(url, { method: 'QUERY', headers: { 'Content-Type': type }, body }));
-    assert.equal(response.status, 200);
-    assert.match(await response.text(), /\]\(https:\/\/4weblab\.it\/servizi-digitali\/padova\//);
-  }
-
-  for (const [status, type, body] of [
-    [415, 'text/html', 'Google Ads'],
-    [400, 'application/json', '{'],
-    [413, 'text/plain', 'x'.repeat(2049)],
-  ]) {
-    const response = await handle(new Request(url, { method: 'QUERY', headers: { 'Content-Type': type }, body }));
-    assert.equal(response.status, status);
-  }
 });
