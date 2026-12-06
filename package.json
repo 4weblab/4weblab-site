@@ -7,18 +7,21 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/format-public-html.mjs && node scripts/create-sitemap-alias.mjs && node scripts/validate-url-consistency.mjs",
+    "build": "astro build && node scripts/format-public-html.mjs && node scripts/create-sitemap-alias.mjs && node scripts/validate-url-consistency.mjs && node scripts/build-agent-search.mjs",
+    "test:agent-search": "node --test scripts/test-agent-search.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "minisearch": "7.2.0"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
+    "cheerio": "1.2.0",
     "prettier": "3.10.1"
   }
 }
