@@ -109,3 +109,12 @@ test('Corpus, documentation and HTTP boundaries', async () => {
   assert.equal(post.status, 405);
   assert.match(post.headers.get('allow'), /\bGET\b/);
 });
+
+test('The shared website service ranks first for each customer type', async () => {
+  for (const query of ['siti web aziendali', 'sito web per negozi', 'sito web per professionisti']) {
+    const response = await request(searchUrl(query));
+    assert.equal(response.status, 200);
+    const firstResult = (await response.text()).split(/^## /m)[1] ?? '';
+    assert.match(firstResult, /\]\(https:\/\/4weblab\.it\/realizzazione-siti-web\/(?:#[^)]+)?\)/, query);
+  }
+});
