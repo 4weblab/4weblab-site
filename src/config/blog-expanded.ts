@@ -1,14 +1,53 @@
-export type ExpandedSection = { title: string; paragraphs: string[] };
+export type ExpandedSection = {
+  title: string;
+  paragraphs: string[];
+  comparison?: { caption: string; columns: string[]; rows: string[][]; note: string };
+  steps?: string[];
+  link?: { href: string; label: string };
+};
 
-export const expandedBlogContent: Record<string, { kicker: string; sections: ExpandedSection[]; secondaryHref: string; secondaryLabel: string }> = {
+export const expandedBlogContent: Record<string, { kicker: string; sections: ExpandedSection[]; closing?: ExpandedSection; secondaryHref: string; secondaryLabel: string }> = {
   'aruba-supersite-conviene-davvero-limiti-e-cosa-sapere': {
     kicker: 'Aruba SuperSite semplifica la messa online di un sito. Prima di scegliere il piano, fai un elenco di ciò che ti serve davvero, dalle pagine ai moduli di contatto.',
     secondaryHref: '/sito-web-aziendale/', secondaryLabel: 'sito web aziendale',
+    closing: {
+      title: 'Stai pensando di rifare il sito della tua azienda?',
+      paragraphs: ['Mandaci l’indirizzo del sito attuale e raccontaci che cosa dovrebbe fare meglio. Possiamo partire da una pagina che oggi spiega male un servizio, da una linea di prodotto che vuoi valorizzare o dal tipo di richieste che vorresti ricevere.'],
+      link: { href: '/contatti/', label: 'Parliamo del tuo sito aziendale' },
+    },
     sections: [
-      { title: 'SuperSite Easy e Professional: cosa confrontare', paragraphs: ['Aruba propone SuperSite in versione Easy e Professional. Se stai valutando il suo sitebuilder, parti dalle funzioni che servono al progetto: un sito di presentazione, un blog o un negozio online richiedono strumenti diversi. Per la vendita online verifica il modulo e-commerce previsto dal piano Professional, insieme alle opzioni per prodotti, pagamenti e gestione degli ordini.', 'Prima di scegliere, confronta anche lingue, moduli di contatto, strumenti inclusi e condizioni di rinnovo nelle schede aggiornate di Aruba. Il prezzo della piattaforma non comprende il tempo che dedicherai a testi, fotografie e organizzazione delle pagine: sono attività da considerare anche quando la pubblicazione è guidata.'] },
-      { title: 'Cosa puoi pubblicare senza scrivere codice', paragraphs: ['Aruba SuperSite riunisce dominio, hosting, template e un editor visuale. Per chi deve pubblicare una pagina provvisoria, presentare un’attività appena avviata o aggiornare autonomamente orari e recapiti, questa semplicità è concreta. Non va liquidata come una soluzione sbagliata solo perché usa blocchi pronti.', 'Il vantaggio funziona quando il perimetro è piccolo: poche pagine, offerta chiara, contenuti già disponibili e nessuna funzione insolita. In questo scenario la piattaforma riduce il lavoro tecnico; non elimina il lavoro editoriale, ma rende più rapido trasformarlo in una presenza online.'] },
-      { title: 'Dove un template inizia a porre dei limiti', paragraphs: ['Il template nasce per essere riutilizzato. Può quindi rendere più difficile costruire una gerarchia precisa, far emergere una specializzazione o adattare le pagine a un percorso commerciale specifico. Non è un problema estetico: se i servizi, le prove e il contatto sono tutti sullo stesso piano, il visitatore fatica a capire da dove iniziare.', 'Prima di scegliere, prova a disegnare le pagine che servono davvero: home, servizi, casi, domande frequenti, contatti e, se rilevante, pagine locali. Se questa struttura deve essere forzata dentro un modello rigido, il risparmio iniziale rischia di diventare lavoro di adattamento continuo.'] },
-      { title: 'Quanto tempo richiede gestire il sito da soli', paragraphs: ['Un servizio fai-da-te abbassa il costo di ingresso ma sposta molte decisioni sul titolare: scegliere immagini, scrivere testi, collegare analytics, configurare cookie, verificare i moduli e mantenere aggiornate informazioni e offerte. Il punto non è se queste attività siano difficili; è se esiste tempo sufficiente per farle bene e con continuità.', 'Conta anche la proprietà: dominio, account, contenuti e strumenti collegati devono restare sotto controllo dell’attività. Prima di attivare un abbonamento, verifica come si rinnova, cosa si esporta e quali funzioni dipendono dal piano scelto. È un controllo semplice che evita sorprese quando il sito deve crescere.'] },
+      {
+        title: 'SuperSite Easy e Professional: cosa confrontare',
+        comparison: {
+          caption: 'Prezzi e utilizzi dei piani SuperSite',
+          columns: ['Piano', 'Per cosa valutarlo', 'Primo anno', 'Rinnovo annuale'],
+          rows: [
+            ['Easy', 'Sito di presentazione o blog', 'da 17,90 € + IVA', 'da 54 € + IVA'],
+            ['Professional', 'Vendita online o sito multilingue', 'da 19,90 € + IVA', 'da 109 € + IVA'],
+          ],
+          note: 'Prezzi «a partire da», IVA esclusa, rilevati sul sito ufficiale Aruba l’8 dicembre 2026. Le promozioni e le condizioni di rinnovo possono cambiare. Prima di acquistare, verifica direttamente il prezzo del primo anno e quello del rinnovo.',
+        },
+        paragraphs: ['Se vuoi vendere online, controlla come il piano gestisce il tuo catalogo, i pagamenti e le spedizioni. Se ti serve un sito aziendale senza vendita diretta, parti dalle pagine e dalle funzioni che userai davvero.'],
+        link: { href: 'https://hosting.aruba.it/supersite/', label: 'Prezzi e piani Aruba SuperSite' },
+      },
+      { title: 'Cosa puoi pubblicare senza scrivere codice', paragraphs: ['Aruba SuperSite riunisce dominio, hosting, template e un editor visuale. Con poche pagine, contenuti già pronti e funzioni standard, puoi pubblicare in autonomia una prima versione del sito.'] },
+      {
+        title: 'Dove un template inizia a porre dei limiti',
+        paragraphs: [
+          'Immagina un’azienda che esegue lavorazioni meccaniche su commessa. Può pubblicare una pagina con l’elenco dei macchinari, una galleria e un modulo di contatto. Chi deve affidarle una produzione cerca risposte più precise. Quali materiali lavora? Gestisce prototipi, piccole serie o entrambi? Ha già realizzato componenti simili? Che cosa bisogna inviare per ricevere un’offerta?',
+          'Per rispondere bene bisogna decidere quali lavorazioni meritano una pagina propria, dove mostrare i pezzi realizzati e quali informazioni raccogliere nel modulo. Sono decisioni che un buon progetto prende prima di aprire l’editor.',
+        ],
+      },
+      { title: 'Quanto tempo richiede gestire il sito da soli', paragraphs: ['Un servizio fai-da-te abbassa il costo di ingresso e sposta molte decisioni sul titolare. Occorre scegliere immagini, scrivere testi, configurare gli strumenti di misurazione e i cookie, verificare i moduli e tenere aggiornate le informazioni. Prima di scegliere il piano, valuta quanto tempo puoi dedicare a queste attività e verifica rinnovo, accessi ed esportazione.'] },
+      {
+        title: 'Se lasci SuperSite, puoi tenerti il dominio. Il sito va ricostruito.',
+        paragraphs: [
+          'Se il dominio è intestato alla tua azienda, puoi continuare a usarlo per il nuovo sito e riutilizzare i testi e le immagini di cui disponi. SuperSite permette di esportare i contenuti delle singole pagine in CSV, con i riferimenti alle immagini. Il sito completo resta legato alla piattaforma. Quel CSV non contiene un sito funzionante da installare su un altro hosting.',
+          'Per cambiare piattaforma devi mettere in conto di ricostruire le pagine e il layout, recuperare le immagini e rifare le funzioni che usi, come i moduli di richiesta. Se alcuni indirizzi cambiano, predisponi i reindirizzamenti dalle vecchie pagine, così chi arriva da Google o da un link già condiviso trova la pagina giusta.',
+          'Per un’azienda, questo incide sul costo della scelta iniziale. Se negli anni aggiungi schede prodotto, referenze e pagine in più lingue, il passaggio diventa un progetto a sé. Prima di scegliere come realizzare il sito, chiedi che cosa riceveresti se un domani volessi affidarlo a un altro fornitore. Con 4 Web Lab il dominio viene intestato alla tua azienda e, se cambi fornitore, ti consegniamo i sorgenti e i materiali necessari per trasferire il sito.',
+        ],
+        link: { href: 'https://guide.aruba.it/faq/hosting-e-domini/esportazione-sitoweb-database-email', label: 'Come funziona l’esportazione da SuperSite secondo Aruba' },
+      },
       { title: 'Quando SuperSite può bastare', paragraphs: ['Se il sito deve soltanto rendere trovabili recapiti, una breve presentazione e una mappa, un builder può essere una strada ragionevole. Se invece deve sostenere una proposta B2B, un catalogo articolato o una ricerca organica locale, serve valutare prima contenuti, architettura e manutenzione.', 'La domanda utile è questa: fra dodici mesi il sito dovrà limitarsi a esistere o dovrà aiutare qualcuno a scegliere? Nel secondo caso, investire in una base progettuale evita di rincorrere correttivi dopo la pubblicazione.'] },
     ],
   },
@@ -113,7 +152,16 @@ export const expandedBlogContent: Record<string, { kicker: string; sections: Exp
 };
 
 export const blogSupplements: Record<string, ExpandedSection> = {
-  'aruba-supersite-conviene-davvero-limiti-e-cosa-sapere': { title: 'Checklist prima di aprire un builder', paragraphs: ['Prima di scegliere il piano, scrivi i cinque contenuti che un cliente deve trovare senza cercare: servizio, destinatario, prova, area servita e contatto. Se non sono chiari su un foglio, il builder non li renderà più chiari dopo. Prepara anche logo, fotografie utilizzabili, testi di partenza e accessi al dominio: sono materiali che incidono più del tema scelto.', 'Verifica poi la parte meno visibile: impostazioni SEO modificabili, collegamento con Search Console, gestione dei redirect, esportazione dei dati, cookie e moduli. Non tutte le funzioni servono subito, ma sapere che esistono evita di scegliere una piattaforma che obbliga a cambiare strada al primo requisito non standard.', 'Infine pubblica una prima versione piccola ma completa, controllala su smartphone e chiedi a una persona esterna di trovare servizio e telefono. Il test più utile non è “mi piace il template?”, ma “si capisce cosa facciamo e come contattarci senza spiegazioni?”.', 'Se questa prova supera il controllo, un builder può essere una scelta efficiente. Se invece emergono dubbi sulla struttura o sulla crescita, è il momento giusto per progettare prima, non dopo avere accumulato pagine difficili da riorganizzare.'] },
+  'aruba-supersite-conviene-davvero-limiti-e-cosa-sapere': {
+    title: 'Fai una prova prima di scegliere come realizzare il sito',
+    steps: [
+      'Prendi una richiesta di preventivo tipica e scrivi che cosa il cliente deve sapere prima di inviartela.',
+      'Scegli una referenza, una foto di lavorazione o un progetto che dimostri la tua capacità di gestire quella richiesta.',
+      'Disegna il percorso dalla pagina del servizio al contatto. Segna quali informazioni ti servono per dare una prima risposta.',
+      'Mostra il percorso da smartphone a una persona che conosce il settore. Chiedile di trovare il servizio, una prova del tuo lavoro e il modo di chiedere un’offerta.',
+    ],
+    paragraphs: ['Se per completare il percorso devi spiegare a voce dove guardare o aggiungere informazioni che sulla pagina mancano, hai già individuato il primo lavoro da fare sul sito.'],
+  },
   'creare-sito-web-da-soli-conviene': { title: 'Una checklist per non pubblicare per tentativi', paragraphs: ['Prima di scegliere colori e animazioni, definisci una frase semplice: cosa fai, per chi e con quale risultato. Da questa frase derivano le pagine. Una home presenta il quadro generale; ogni servizio importante merita spazio per spiegare problema, metodo, prove e contatto. Questa preparazione rende più veloce anche il lavoro dentro un builder.', 'Raccogli in anticipo materiali verificati: logo, recapiti, area servita, fotografie autorizzate, recensioni utilizzabili, listino se pertinente e risposte alle domande frequenti. Non inventare promesse per riempire un blocco: un contenuto breve e specifico genera più fiducia di un testo lungo ma intercambiabile.', 'Prima della pubblicazione fai un giro completo da telefono: apri menu, link, form, mail e chiamata; verifica contrasto, leggibilità e messaggio di conferma. Controlla inoltre titolo della pagina, descrizione, immagine di condivisione e indicazioni privacy. Sono controlli semplici che spesso vengono dimenticati quando si lavora da soli.', 'Se questi passaggi richiedono più energia del previsto, non è un fallimento. È un’informazione sul valore del progetto: forse conviene mantenere internamente i contenuti e chiedere supporto per struttura, SEO e controllo finale.'] },
   'siti-web-piattaforme-preventivi-online-conviene': { title: 'Le domande che rendono utile un confronto', paragraphs: ['Quando ricevi un’offerta, chiedi quale problema è stato compreso. Una risposta che ripete genericamente “sito moderno e SEO” non dice come verranno ordinate le informazioni o quali pagine serviranno a un cliente. Una buona proposta restituisce obiettivo, priorità, confini e passaggi di lavoro prima di parlare soltanto di grafica.', 'Chiedi un elenco di consegne: file o accessi, dominio, hosting, CMS, testi, immagini, analytics, cookie, sitemap e istruzioni minime. Poi separa le attività una tantum da quelle ricorrenti. Anche se non vuoi gestirle in prima persona, devi sapere chi le può gestire e in che modo.', 'Verifica come vengono gestite le revisioni. Il numero non basta: serve capire quando si discutono struttura e contenuti, perché cambiare una pagina dopo lo sviluppo ha un costo diverso dal chiarirla nella fase iniziale. Questo rende il dialogo più efficiente per entrambe le parti.', 'Una scelta solida lascia una traccia: sai cosa è stato fatto, perché, con quali account e quale prossimo passo. È questa chiarezza, più della quantità di mockup o del prezzo promozionale, a ridurre il rischio del progetto.'] },
   'quanto-costa-un-sito-web-nel-2026': { title: 'Come preparare un budget utile', paragraphs: ['Prima di richiedere preventivi, definisci il valore del risultato atteso: più chiamate, richieste qualificate, presentazione B2B, prenotazioni, candidature o riduzione delle domande ripetitive. Senza un obiettivo, il budget diventa una cifra da abbassare; con un obiettivo, diventa una scelta fra attività che contribuiscono o meno al risultato.', 'Prepara una lista dei contenuti disponibili e di quelli da produrre. Foto, descrizioni, casi reali, documenti e testimonianze sono spesso il vero collo di bottiglia. Se mancano, il preventivo deve dichiarare se include supporto editoriale oppure se il lancio dipenderà da materiali forniti dal cliente.', 'Considera anche il costo di non decidere: una presenza datata, form non controllati o pagine confuse possono lasciare richieste senza risposta. Non significa che ogni sito debba avere un budget elevato; significa che la soluzione minima va commisurata al danno che un sito poco utile può causare.', 'Il budget più sano è quello che distingue ciò che è necessario ora da ciò che può essere evoluto dopo. Una base chiara e misurabile permette di aggiungere funzioni con criterio, invece di comprare tutto all’inizio per paura di restare indietro.'] },

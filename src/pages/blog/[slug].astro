@@ -24,8 +24,8 @@ const modified = getArticleModified(article.slug, article.modified);
 const serviceBlock = articleServiceBlocks[article.slug as keyof typeof articleServiceBlocks];
 const interlinks = articleInterlinks[article.slug].filter((link) => link.href !== serviceBlock?.href);
 const pageUrl = `${SITE.url}/blog/${article.slug}/`;
-const allSections = [...expanded.sections, blogSupplements[article.slug]];
-const wordCount = [article.intro, expanded.kicker, ...(serviceBlock ? [serviceBlock.title, serviceBlock.body, serviceBlock.label] : []), ...allSections.map((section) => section.paragraphs), ...article.faqs.map((faq) => faq[1])].flat().join(' ').trim().split(/\s+/).length;
+const allSections = [...expanded.sections, blogSupplements[article.slug], ...(expanded.closing ? [expanded.closing] : [])];
+const wordCount = [article.intro, expanded.kicker, ...(serviceBlock ? [serviceBlock.title, serviceBlock.body, ...('detail' in serviceBlock ? [serviceBlock.detail] : []), serviceBlock.label] : []), ...allSections.map((section) => [...section.paragraphs, ...(section.steps ?? [])]), ...article.faqs.map((faq) => faq[1])].flat().join(' ').trim().split(/\s+/).length;
 const readingTime = Math.max(1, Math.ceil(wordCount / 180));
 const structuredData = [{ '@context': 'https://schema.org', '@graph': [
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` }, { '@type': 'ListItem', position: 3, name: h1Title, item: pageUrl }] },
@@ -60,7 +60,26 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
           {article.intro.map((paragraph) => <p>{paragraph}</p>)}
           {allSections.map((section) => (
             <>
-              <section><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</section>
+              <section>
+                <h2>{section.title}</h2>
+                {section.comparison && (
+                  <div class="article-comparison">
+                    <table>
+                      <caption>{section.comparison.caption}</caption>
+                      <thead><tr>{section.comparison.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+                      <tbody>
+                        {section.comparison.rows.map(([heading, ...values]) => (
+                          <tr><th scope="row">{heading}</th>{values.map((value) => <td>{value}</td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p>{section.comparison.note}</p>
+                  </div>
+                )}
+                {section.steps && <ol>{section.steps.map((step) => <li>{step}</li>)}</ol>}
+                {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                {section.link && <p><a href={section.link.href}>{section.link.label}</a></p>}
+              </section>
               {serviceBlock && section.title === serviceBlock.after && <ArticleServiceBlock block={serviceBlock} />}
             </>
           ))}
@@ -73,3 +92,9 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
     <SiteFooter />
   </body>
 </html>
+<style>
+  .article-comparison table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  .article-comparison caption { text-align: left; font-weight: 700; margin-block-end: 0.5rem; }
+  .article-comparison :is(th, td) { padding: clamp(0.25rem, 1.5vw, 0.75rem); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .article-comparison p { margin-block-start: 0.75rem; font-size: 0.9em; }
+</style>

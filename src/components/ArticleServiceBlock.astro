@@ -1,12 +1,13 @@
 ---
 interface Props {
-  block: { title: string; body: string; href: string; label: string };
+  block: { title: string; body: string; detail?: string; href: string; label: string };
 }
 const { block } = Astro.props;
 ---
 <section class="article-service-block" aria-labelledby="article-service-title">
   <h2 id="article-service-title">{block.title}</h2>
   <p>{block.body}</p>
+  {block.detail && <p>{block.detail}</p>}
   <p><a href={block.href}>{block.label}</a></p>
 </section>
 <style>

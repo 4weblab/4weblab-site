@@ -8,10 +8,11 @@ export const articleServiceBlocks = {
   },
   "aruba-supersite-conviene-davvero-limiti-e-cosa-sapere": {
     after: "Dove un template inizia a porre dei limiti",
-    title: "Se il template ti sta stretto",
-    body: "Se devi mostrare orari, servizi e contatti, SuperSite può bastare. Se invece hai più servizi da spiegare o il modello ti costringe a mettere tutto nella stessa pagina, possiamo progettare il sito a partire dalle domande che fanno i tuoi clienti. Decidiamo quali informazioni meritano una pagina propria e come rendere semplice chiederti un preventivo o contattarti dal telefono.",
-    href: "/sito-web-per-negozio/",
-    label: "Guarda come realizziamo i siti per attività locali",
+    title: "Pubblicare un sito è facile. Far capire perché scegliere la tua azienda richiede mestiere.",
+    body: "Con SuperSite puoi mettere online pagine, foto e contatti anche da solo. Il lavoro più difficile arriva quando un potenziale cliente apre il tuo sito insieme a quelli di altri fornitori. In pochi minuti deve capire se hai le competenze per il suo progetto, vedere dove le hai già dimostrate e trovare il modo di chiederti un’offerta.",
+    detail: "È il lavoro che facciamo in 4 Web Lab. Progettiamo la struttura del sito a partire dalle domande che fanno i tuoi clienti. Organizziamo i contenuti tecnici, diamo spazio alle lavorazioni e alle referenze che dimostrano cosa sai fare e rendiamo semplice inviare una richiesta con le informazioni che servono al tuo commerciale per rispondere.",
+    href: "/sito-web-aziendale/",
+    label: "Scopri come progettiamo i siti web aziendali",
   },
   "creare-sito-web-da-soli-conviene": {
     after: "Quando farlo da soli è una buona scelta",
