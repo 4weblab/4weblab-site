@@ -24,7 +24,7 @@ const priceDetails = priceBlocks.slice(priceListIndex).join('');
       <p class="hero-location">{content.eyebrow}</p>
       <h1>{content.h1}</h1>
       <div class="company-hero-text" set:html={content.heroHtml} />
-      <div class="actions"><a class="button" href={`#${content.contactId}`}>{content.primary}</a><a class="plain" href="#cosa-include">{content.secondary}</a></div>
+      <div class="actions"><a class="button" href={`#${content.contactId}`}>{content.primary}</a><a class="plain" href={`#${process.id}`}>{content.secondary}</a></div>
     </div>
     <div class="company-hero-art" aria-hidden="true">
       <ResponsiveImage src="/images/aziende-direction-3/architettura-pagine.webp" width={1200} height={1200} sizes="(max-width: 900px) calc(100vw - 40px), 46vw" alt="" loading="eager" fetchpriority="high" />

@@ -3,7 +3,7 @@ export const articleServiceBlocks = {
     after: "",
     title: "Se vuoi affidare la realizzazione del sito",
     body: "Se ti serve un sito per presentare l’azienda e ricevere richieste, con 4 Web Lab puoi affidare il progetto a chi si occupa di struttura, pagine e sviluppo. Prima di scegliere la tecnologia capiamo che cosa vuoi poter aggiornare in autonomia, quanto spesso lo farai e quali funzioni servono davvero. Nel preventivo trovi anche come viene gestito il sito dopo la pubblicazione, così sai di che cosa dovrai occuparti tu.",
-    href: "/sito-web-aziendale/",
+    href: "/realizzazione-siti-web/",
     label: "Scopri come realizziamo i siti aziendali",
   },
   "aruba-supersite-conviene-davvero-limiti-e-cosa-sapere": {
@@ -11,14 +11,14 @@ export const articleServiceBlocks = {
     title: "Pubblicare un sito è facile. Far capire perché scegliere la tua azienda richiede mestiere.",
     body: "Con SuperSite puoi mettere online pagine, foto e contatti anche da solo. Il lavoro più difficile arriva quando un potenziale cliente apre il tuo sito insieme a quelli di altri fornitori. In pochi minuti deve capire se hai le competenze per il suo progetto, vedere dove le hai già dimostrate e trovare il modo di chiederti un’offerta.",
     detail: "È il lavoro che facciamo in 4 Web Lab. Progettiamo la struttura del sito a partire dalle domande che fanno i tuoi clienti. Organizziamo i contenuti tecnici, diamo spazio alle lavorazioni e alle referenze che dimostrano cosa sai fare e rendiamo semplice inviare una richiesta con le informazioni che servono al tuo commerciale per rispondere.",
-    href: "/sito-web-aziendale/",
+    href: "/realizzazione-siti-web/",
     label: "Scopri come progettiamo i siti web aziendali",
   },
   "creare-sito-web-da-soli-conviene": {
     after: "Quando farlo da soli è una buona scelta",
     title: "Se il sito continua a slittare",
     body: "Puoi conoscere benissimo il tuo lavoro e avere comunque poco tempo per trasformarlo in un sito. Se sei un professionista, possiamo partire da quello che spieghi già ai clienti durante il primo incontro. Lo usiamo per organizzare le pagine, chiarire a chi ti rivolgi e rendere semplice contattarti. Ti occupi di verificare che il sito rappresenti bene il tuo lavoro. Alla struttura e allo sviluppo pensiamo noi.",
-    href: "/sito-web-per-professionisti/",
+    href: "/realizzazione-siti-web/",
     label: "Scopri i siti per professionisti",
   },
   "siti-web-piattaforme-preventivi-online-conviene": {
@@ -39,7 +39,7 @@ export const articleServiceBlocks = {
     after: "Dove tenere le informazioni che devono restare facili da trovare",
     title: "Una pagina a cui mandare chi ti segue sui social",
     body: "Se i clienti ti scrivono spesso per chiederti orari, prezzi o come prenotare, possiamo costruire un sito che raccolga le risposte che dai ogni settimana. Da un post puoi mandare le persone direttamente alla pagina del servizio, dove trovano le informazioni e il contatto. Continui a usare i social per mostrare il tuo lavoro e dai a chi è interessato un posto dove approfondire.",
-    href: "/sito-web-per-negozio/",
+    href: "/realizzazione-siti-web/",
     label: "Scopri i siti per negozi e attività locali",
   },
   "come-controllare-un-sito-web-gratis": {
@@ -74,7 +74,7 @@ export const articleServiceBlocks = {
     after: "Come controllare i fatti in un testo generato",
     title: "Hai già una bozza del sito? Possiamo partire da lì",
     body: "Una bozza generata con l’IA può essere utile per mostrare quali servizi vuoi presentare e come li immagini. Se ci affidi il progetto, partiamo da quel materiale per capire che cosa tenere, quali pagine servono davvero e quali informazioni mancano a chi deve decidere se contattarti. Su quella base progettiamo e sviluppiamo il sito.",
-    href: "/sito-web-aziendale/",
+    href: "/realizzazione-siti-web/",
     label: "Scopri come realizziamo i siti aziendali",
   },
   "siti-web-fatti-con-ia-limiti-tecnici-seo": {

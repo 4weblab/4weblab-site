@@ -7,9 +7,7 @@ Lo studio lavora con aziende, professionisti e attività locali a Padova e provi
 ## Servizi principali
 
 - [Perizia sito web](https://4weblab.it/perizia-sito-web/): Verifica tecnica delle pagine pubbliche di un sito esistente, con report scritto e priorità di intervento. Le eventuali correzioni si concordano a parte.
-- [Siti web aziendali](https://4weblab.it/sito-web-aziendale/): Siti per PMI e imprese che devono presentare servizi, competenze e contatti in modo chiaro.
-- [Siti web per professionisti](https://4weblab.it/sito-web-per-professionisti/): Siti per professionisti e studi che devono costruire fiducia prima del contatto.
-- [Siti web per negozi](https://4weblab.it/sito-web-per-negozio/): Siti per negozi e attività locali, con informazioni, SEO locale e percorsi di contatto immediati.
+- [Realizzazione siti web su misura](https://4weblab.it/realizzazione-siti-web/): Progettazione e sviluppo di siti per aziende, studi professionali e attività locali.
 - [Software su misura per aziende](https://4weblab.it/software-su-misura/): Sviluppo di software per aziende, studi e attività. Esempi di utilizzo includono richieste, interventi e commesse. Le integrazioni con i programmi già in uso vengono valutate caso per caso. La pagina mostra come Clarity coordina il lavoro tra ufficio e reparto, con schermate del software e dati dimostrativi.
 - [Realizzazione landing page](https://4weblab.it/realizzazione-landing-page/): Struttura, testi, design e sviluppo di pagine per campagne, offerte e lanci di prodotto. Disponibile anche da remoto in tutta Italia.
 - [Gestione Google Ads](https://4weblab.it/pubblicita-su-google/): Analisi, impostazione e gestione delle campagne sulla rete di ricerca, con valutazione della pagina di destinazione, del budget e delle azioni da misurare.

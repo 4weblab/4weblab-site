@@ -13,18 +13,16 @@ const november23UpdatedPages = new Set([
   '/realizzazioni/realizzazione-sito-web-personal-trainer-elisa-piovan/',
 ]);
 const pageDates = new Map([
+  ['/', '2026-12-09'],
+  ['/realizzazione-siti-web/', '2026-12-09'],
   ['/blog/', '2026-12-02'],
   ['/cookie/', '2026-10-02'],
   ...[
-    '/',
     '/faq-realizzazione-siti-web/',
     '/perizia-sito-web/',
     '/pubblicita-su-chatgpt/',
     '/pubblicita-su-google/',
     '/realizzazione-landing-page/',
-    '/sito-web-aziendale/',
-    '/sito-web-per-negozio/',
-    '/sito-web-per-professionisti/',
     '/software-su-misura/',
     '/servizi-digitali/abano-terme/',
     '/servizi-digitali/albignasego/',
@@ -45,6 +43,12 @@ export default defineConfig({
   site: 'https://4weblab.it',
   trailingSlash: 'always',
   redirects: {
+    '/sito-web-aziendale': { status: 301, destination: '/realizzazione-siti-web/' },
+    '/sito-web-per-negozio': { status: 301, destination: '/realizzazione-siti-web/' },
+    '/sito-web-per-professionisti': { status: 301, destination: '/realizzazione-siti-web/' },
+    '/siti-web-aziendali': { status: 301, destination: '/realizzazione-siti-web/' },
+    '/siti-web-per-negozi': { status: 301, destination: '/realizzazione-siti-web/' },
+    '/siti-web-per-professionisti': { status: 301, destination: '/realizzazione-siti-web/' },
     '/zone-servite': { status: 301, destination: '/' },
     '/zoneservite': { status: 301, destination: '/' },
     '/realizzazione-siti-web-abano-terme': { status: 301, destination: '/servizi-digitali/abano-terme/' },

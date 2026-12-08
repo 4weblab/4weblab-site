@@ -188,108 +188,88 @@
     "privacy": "I dati vengono utilizzati per rispondere alla richiesta. Leggi la privacy policy."
   },
   "aziende": {
-    "slug": "sito-web-aziendale",
+    "slug": "realizzazione-siti-web",
     "contactId": "contatti-aziendali",
-    "eyebrow": "Siti web aziendali",
-    "h1": "Un sito aziendale che spiega cosa fate e come lavorate.",
-    "heroHtml": "<p>Realizziamo siti web per PMI e imprese. Organizziamo servizi, competenze e informazioni tecniche per aiutare potenziali clienti a valutare la vostra offerta e inviare richieste più complete.</p>\n<p><strong>Fino a dieci pagine, con analisi iniziale, preparazione dei testi e design personalizzato.</strong></p>",
-    "primary": "Parliamo del progetto →",
-    "secondary": "Scoprite cosa comprende ↓",
+    "eyebrow": "Progettazione e sviluppo web",
+    "h1": "Realizzazione siti web su misura",
+    "heroHtml": "<p>Progettiamo siti web per aziende, studi professionali e attività locali. Organizziamo servizi, competenze e progetti perché chi visita il sito capisca cosa offrite, trovi le informazioni che gli servono e possa contattarvi.</p>\n<p>Dalla prima conversazione all’assistenza dopo la pubblicazione, avete come riferimento chi conosce il vostro progetto.</p>\n<p>Dal nostro studio in provincia di Padova seguiamo clienti in tutta Italia.</p>",
+    "primary": "Parliamo del vostro progetto →",
+    "secondary": "Scoprite come lavoriamo ↓",
     "sections": [
       {
-        "title": "Chi valuta un fornitore cerca informazioni precise.",
+        "title": "Chi valuta un fornitore cerca informazioni precise",
         "id": "dettagli-1",
         "price": false,
-        "html": "<p>Quali servizi offrite? Per quali settori lavorate? Avete le competenze e le capacità adatte alla richiesta?</p>\n<p>Il sito deve permettere di trovare queste risposte. Scegliamo con voi quali informazioni servono per presentare l'azienda: attività, lavorazioni, attrezzature, qualifiche e progetti, secondo ciò che è pertinente e disponibile.</p>\n<p>Le pagine dedicate ai servizi approfondiscono cosa fate, per chi e con quali modalità. Chi è interessato trova un modulo per descrivere il lavoro e chiedere un preventivo.</p>"
+        "html": "<p>Quando un potenziale cliente apre il vostro sito insieme a quelli di altri fornitori, cerca risposte concrete.</p>\n<p>Vuole capire quali lavorazioni potete eseguire, per quali settori lavorate e se avete già affrontato un progetto simile al suo.</p>\n<p>Da qui progettiamo le pagine e scegliamo dove mostrare servizi, lavorazioni, referenze e progetti.</p>"
       },
       {
-        "title": "Partiamo dall'offerta e dalle domande dei clienti.",
+        "title": "Come prende forma il sito",
         "id": "dettagli-2",
         "price": false,
-        "html": "<p>Il confronto con il referente aziendale ci serve a capire cosa vendete, a chi vi rivolgete e quali informazioni vengono richieste prima di una trattativa.</p>\n<p>Esaminiamo anche tre concorrenti: come presentano i servizi, quali dettagli forniscono e come invitano al contatto. Da questo confronto ricaviamo indicazioni su cosa chiarire e quali differenze della vostra offerta meritano spazio.</p>\n<p>Ricerchiamo le parole e le domande pertinenti ai servizi principali. Le usiamo per organizzare le pagine e sviluppare contenuti coerenti con ciò che l'azienda offre.</p>"
+        "html": "<p><strong>Un’azienda che lavora su commessa</strong> può dedicare spazio a lavorazioni, materiali e settori serviti. Le schede e le immagini dei progetti aiutano chi acquista a capire se avete esperienza con richieste simili.</p>\n<p><strong>Uno studio professionale</strong> può spiegare in quali situazioni interviene, chi segue l’incarico e come si svolge il primo incontro.</p>\n<p><strong>Un’attività locale</strong> può dare risalto a prodotti e servizi e facilitare i gesti che contano da smartphone, come chiamare, scrivere o trovare le indicazioni per arrivare.</p>"
       },
       {
-        "title": "Dai materiali aziendali ai testi del sito.",
+        "title": "Dai vostri materiali ai testi del sito",
         "id": "dettagli-3",
         "price": false,
-        "html": "<p>Brochure, presentazioni, schede tecniche e appunti contengono spesso informazioni utili, ma distribuite tra documenti diversi.</p>\n<p>Le raccogliamo e prepariamo i testi delle pagine concordate. Descriviamo servizi e lavorazioni con un linguaggio adatto a chi deve valutarli, conservando i dettagli tecnici necessari.</p>\n<p>Il referente aziendale chiarisce gli aspetti specialistici e verifica dati, termini e affermazioni prima dell'approvazione.</p>"
+        "html": "<p>Spesso le risposte che cercano i clienti sono già nelle vostre brochure, nelle schede tecniche o nelle conversazioni con chi risponde alle richieste. Raccogliamo questi materiali e decidiamo quali informazioni servono sul sito.</p>\n<p>Prepariamo i testi delle pagine concordate. Il vostro referente verifica i dettagli tecnici e approva i contenuti.</p>"
       },
       {
-        "title": "Fino a dieci pagine per presentare l’azienda",
+        "title": "Le pagine seguono le domande dei vostri clienti",
         "id": "struttura-aziendale",
         "price": false,
-        "html": "<p>Per R.B. s.n.c. di Cittadella abbiamo dedicato pagine distinte ai servizi e reso più diretto il passaggio al preventivo. Ha senso fare lo stesso quando chi cerca una lavorazione ha bisogno di informazioni diverse da chi cerca un altro servizio. In base all’offerta, il sito può includere anche settori serviti, lavori realizzati e contatti.</p>\n<p>Ogni pagina approfondisce un argomento utile alla valutazione. Cataloghi articolati, più lingue, aree riservate, gestione autonoma dei contenuti e collegamenti con altri sistemi vengono definiti nel preventivo quando necessari. Se ti serve anche uno strumento interno per gestire richieste, interventi o commesse, possiamo sviluppare un <a href=\"/software-su-misura/\">software su misura</a>.</p>"
+        "html": "<p>Per R.B. s.n.c. di Cittadella abbiamo dedicato pagine distinte ai servizi e reso più diretto il passaggio al preventivo. Ha senso fare lo stesso quando chi cerca una lavorazione ha bisogno di informazioni diverse da chi cerca un altro servizio.</p>\n<p>La struttura la definiamo insieme, partendo dalle domande che ricevete davvero e da ciò che volete ottenere dal sito. Se servono un catalogo, più lingue, un’area riservata o collegamenti con altri sistemi, li valutiamo all’inizio del progetto.</p>"
       },
       {
-        "title": "Cosa chiedere nel modulo di preventivo",
+        "title": "Un modulo pensato per chi deve rispondere",
         "id": "dettagli-5",
         "price": false,
-        "html": "<p>Concordiamo i campi del modulo in base alle richieste che ricevete: servizio cercato, zona di intervento, caratteristiche del lavoro o altre informazioni utili al primo riscontro. Scegliamo ciò che serve, senza rendere inutilmente lungo il contatto.</p>\n<p>Definiamo anche le azioni da misurare, come l'invio del modulo o il clic su un contatto diretto, e ne configuriamo il rilevamento secondo le possibilità tecniche del progetto.</p>"
+        "html": "<p>Concordiamo con voi quali informazioni raccogliere nel modulo. Per una lavorazione possono essere utili materiali, misure o quantità. Per chi risponde, quei dettagli sono un punto da cui partire.</p>\n<p>Definiamo anche le azioni da misurare, come l’invio di una richiesta, e ne configuriamo il rilevamento in base al progetto.</p>"
       },
       {
-        "title": "Come seguiamo il progetto.",
+        "title": "Come lavoriamo",
         "id": "dettagli-6",
         "price": false,
-        "html": "<ol><li><strong>Analisi e struttura.</strong> Raccogliamo obiettivi e informazioni, confrontiamo tre concorrenti e definiamo le pagine. Il preventivo stabilisce contenuti, funzioni e calendario.</li><li><strong>Testi e grafica.</strong> Prepariamo i contenuti, organizziamo materiali e immagini e sviluppiamo la proposta grafica.</li><li><strong>Sviluppo e revisioni.</strong> Realizziamo il sito e lo condividiamo per la valutazione. I tre cicli di revisione inclusi vengono distribuiti tra proposta iniziale, sito completo e rifiniture.</li><li><strong>Pubblicazione e consegna.</strong> Controlliamo il sito da smartphone, navigazione, collegamenti, moduli e azioni da misurare. Pubblichiamo il sito e restiamo disponibili per l'assistenza.</li></ol>"
+        "html": "<ol><li><strong>Definiamo cosa deve fare il sito</strong> Ci raccontate come arrivano oggi le richieste, chi volete raggiungere e quali servizi volete presentare. Se avete già un sito, guardiamo quali contenuti recuperare, quali pagine ricevono visite e dove ci sono difficoltà per chi lo usa.</li><li><strong>Progettiamo le pagine</strong> Organizziamo la struttura e sviluppiamo la proposta grafica. Vi mostriamo come prendono forma le pagine e raccogliamo le vostre osservazioni.</li><li><strong>Sviluppiamo e verifichiamo</strong> Prima di andare online proviamo il sito da smartphone e computer, controlliamo i collegamenti e verifichiamo che le richieste inviate dai moduli arrivino a destinazione. Se stiamo sostituendo un sito esistente, predisponiamo i reindirizzamenti per le pagine che cambiano indirizzo.</li><li><strong>Pubblichiamo e restiamo il vostro riferimento</strong> Alla consegna vi mostriamo come è organizzato il sito. <strong>Anche dopo la pubblicazione, il vostro riferimento siamo noi. Per assistenza, modifiche o nuove pagine potete contattarci direttamente.</strong></li></ol>"
       },
       {
-        "title": "Cosa comprende il progetto.",
+        "title": "Come definiamo il progetto",
         "id": "cosa-include",
         "price": true,
-        "html": "<p><strong>Sito web aziendale per PMI e imprese</strong></p>\n<ul><li>Fino a dieci pagine con struttura concordata.</li><li>Analisi dell'offerta, del pubblico e delle principali domande commerciali.</li><li>Confronto con tre concorrenti.</li><li>Design personalizzato e versione mobile.</li><li>Raccolta delle informazioni con il referente aziendale.</li><li>Preparazione dei testi delle pagine concordate.</li><li>Ricerca delle parole chiave pertinenti ai servizi principali.</li><li>Impostazione SEO tecnica e on-page.</li><li>Modulo preventivo con campi concordati.</li><li>Configurazione e verifica delle azioni da misurare, secondo le possibilità tecniche del progetto.</li><li>Tre cicli di revisione prima della pubblicazione.</li><li>Gestione standard di privacy e cookie policy.</li><li>Pubblicazione e passaggio di consegne.</li></ul>\n<p><strong>Dominio e hosting gestito vengono definiti nel preventivo in base al progetto.</strong></p>\n<p class=\"copy-materials\">Foto e materiali possono essere forniti da voi. Se mancano, vi aiutiamo a trovare la soluzione più adatta.</p>\n<p><a class=\"button\" href=\"#contatti-aziendali\">Richiedete il preventivo →</a></p>"
+        "html": "<p><strong>Prima di iniziare concordiamo come lavorare insieme.</strong></p>\n<p>Sapete quali materiali ci servono, chi deve approvare i contenuti e come arriviamo alla pubblicazione.</p>\n<ul><li>Struttura delle pagine, design e contenuti da preparare.</li><li>Funzionalità e verifiche da svolgere.</li><li>Passaggi di revisione, pubblicazione e consegna.</li></ul>\n<p>Se vi serve anche uno strumento interno per gestire richieste, interventi o commesse, possiamo sviluppare un <a href=\"/software-su-misura/\">software su misura</a>.</p>\n<p><a class=\"button\" href=\"#contatti-aziendali\">Parliamo del vostro progetto →</a></p>"
       }
     ],
     "faqTitle": "Le risposte prima di iniziare.",
     "faqs": [
       {
+        "question": "Dobbiamo avere già pronti i testi?",
+        "answer": "Possiamo partire da brochure, presentazioni, schede tecniche, appunti o da una conversazione con chi conosce bene l’attività. Prepariamo i testi concordati e ve li sottoponiamo perché possiate verificare che descrivano correttamente il vostro lavoro."
+      },
+      {
         "question": "Quanto tempo serve?",
-        "answer": "Indicativamente da 2 a 6 settimane dalla raccolta delle informazioni e dei materiali necessari. Concordiamo il calendario nel preventivo in base a struttura, funzioni e passaggi di approvazione. Ritardi nell'invio dei materiali o nei riscontri possono spostare la pubblicazione."
+        "answer": "Il calendario dipende dai contenuti, dalle funzioni e dai passaggi di approvazione. Quando definiamo il progetto vi diciamo quali materiali ci servono e in quali momenti vi mostreremo le proposte e il sito."
       },
       {
-        "question": "Cosa dobbiamo fornire?",
-        "answer": "Le informazioni sull'azienda e sui servizi, il logo e i materiali disponibili. Se una lavorazione richiede tempi, misure o materiali particolari, un vostro referente ci aiuta a capire quali dettagli servono al cliente per fare una richiesta utile. Lo stesso referente verifica i contenuti prima dell’approvazione."
+        "question": "Come preparate il sito per Google?",
+        "answer": "Curiamo la struttura delle pagine, i titoli, i collegamenti interni e le impostazioni tecniche che aiutano Google a trovare e comprendere il sito. Se rifacciamo un sito esistente, verifichiamo anche quali indirizzi conviene conservare e quali richiedono un reindirizzamento."
       },
       {
-        "question": "La scrittura dei testi è inclusa?",
-        "answer": "Sì. Prepariamo i testi delle pagine concordate usando le informazioni raccolte e i materiali aziendali. Schede prodotto, traduzioni e ulteriori contenuti vengono definiti in base al progetto."
+        "question": "Come vengono gestiti dominio e hosting?",
+        "answer": "Il dominio viene intestato a voi. L’attivazione e il rinnovo del dominio e dell’hosting sono a vostro carico. Su richiesta offriamo un servizio di hosting gestito per chi vuole affidarci la gestione tecnica e ha esigenze più elevate di sicurezza e continuità operativa. Concordiamo con voi cosa comprende il servizio."
       },
       {
-        "question": "Possiamo aggiornare il sito in autonomia?",
-        "answer": "Possiamo prevedere gli strumenti necessari. Li definiamo nel preventivo in base ai contenuti da aggiornare e alle persone che se ne occuperanno. Gli aggiornamenti possono anche essere affidati a noi quando servono."
-      },
-      {
-        "question": "Cosa comprende un ciclo di revisione?",
-        "answer": "Esaminate la proposta e raccogliete in un unico elenco le modifiche a testi, immagini e grafica. Le applichiamo e vi mostriamo il sito aggiornato. La correzione di nostri errori non consuma i cicli inclusi; cambiamenti della struttura già approvata vengono valutati separatamente."
-      },
-      {
-        "question": "Come gestite dominio e hosting?",
-        "answer": "Il dominio viene intestato all’azienda. Definiamo come gestire l’hosting in base alle necessità tecniche del sito."
-      },
-      {
-        "question": "Le caselle email sono comprese?",
-        "answer": "No. Potete richiedere caselle email sul dominio aziendale: la soluzione viene indicata nel preventivo."
-      },
-      {
-        "question": "Il sito comprende la SEO?",
-        "answer": "Comprende la ricerca delle parole chiave pertinenti ai servizi principali e l'impostazione SEO tecnica e on-page. Il posizionamento dipende anche dalla concorrenza, dai contenuti e dalle attività svolte nel tempo. Eventuali attività continuative vengono concordate separatamente."
-      },
-      {
-        "question": "Dopo la pubblicazione possiamo contare su di voi?",
-        "answer": "Sì. L'assistenza dopo la vendita è assicurata: potete contattarci per qualsiasi necessità relativa al sito. Aggiornamenti, nuove pagine e ampliamenti vengono valutati quando servono, concordando il lavoro."
-      },
-      {
-        "question": "Privacy e cookie policy sono compresi?",
-        "answer": "Ci occupiamo delle esigenze standard. Per situazioni che richiedono verifiche più approfondite o servizi esterni, concordiamo la soluzione nel preventivo. Le pagine delle informative non consumano le dieci pagine commerciali del piano."
+        "question": "Possiamo aggiornare o ampliare il sito dopo la pubblicazione?",
+        "answer": "Sì. Se volete aggiornare alcuni contenuti in autonomia, possiamo prevedere gli strumenti adatti. Per assistenza, aggiornamenti, nuove pagine e funzionalità potete rivolgervi direttamente a noi."
       },
       {
         "question": "Possiamo trasferire il sito a un altro fornitore?",
-        "answer": "Sì. Vi consegniamo i sorgenti e i materiali necessari al trasferimento. Il dominio resta intestato all'azienda."
+        "answer": "Sì. Il dominio resta intestato a voi e vi consegniamo i sorgenti e i materiali necessari per trasferire il sito."
       }
     ],
-    "contactTitle": "Raccontateci la vostra azienda.",
-    "contactHtml": "<p>Quali servizi volete presentare, a quali clienti vi rivolgete e quali richieste vorreste ricevere? Da queste informazioni cominciamo a definire il sito.</p>",
+    "contactTitle": "Raccontateci che cosa deve fare il vostro sito",
+    "contactHtml": "<p>Diteci di cosa vi occupate, quali clienti volete raggiungere e che tipo di richieste vorreste ricevere. Se avete già un sito, mandateci il link e indicateci cosa vorreste migliorare. Partiamo da lì per capire insieme quale lavoro serve.</p>",
     "whatsapp": "Scriveteci su WhatsApp →",
-    "submit": "Richiedete il preventivo →",
+    "submit": "Parliamo del vostro progetto →",
     "privacy": "I dati vengono utilizzati per rispondere alla richiesta. Leggete la privacy policy."
   },
   "google": {

@@ -119,9 +119,7 @@ export const localEditorial = {
     statement: 'Al primo sito diamo una struttura per presentare servizi e contatti. Se ne hai già uno, partiamo da ciò che va aggiornato.',
     audit: { before: 'Se il sito è già online, la ', anchor: 'perizia tecnica', after: ' aiuta a capire quali problemi correggere prima di decidere se rifarlo.' },
     audienceDescriptions: [
-      { before: 'Un ', anchor: 'sito per negozi e attività locali', href: '/sito-web-per-negozio/', after: ' raccoglie in una pagina prodotti, servizi, orari e indicazioni per raggiungerti.' },
-      { before: 'Un ', anchor: 'sito per professionisti e studi', href: '/sito-web-per-professionisti/', after: ' include fino a cinque pagine per presentare competenze, servizi e modalità di contatto.' },
-      { before: 'Un ', anchor: 'sito web aziendale', href: '/sito-web-aziendale/', after: ' include fino a dieci pagine per servizi, settori e progetti, con un modulo per le richieste.' },
+      { before: 'Scopri come progettiamo ', anchor: 'siti web su misura per aziende, studi e attività locali', href: '/realizzazione-siti-web/', after: '.' },
     ],
   },
   legnaro: { statement: 'Chi cerca un’attività vicino a Legnaro deve poter capire quali servizi offri e se lavori anche nel suo comune.', audit: { before: 'Per un’attività di Legnaro che ha già un sito ma riceve poche richieste, la ', anchor: 'perizia tecnica del sito', after: ' permette di distinguere problemi tecnici, contenuti deboli e ostacoli al contatto prima di investire in un nuovo progetto.' }, audienceDescriptions: ['Orari, zona servita, prestazioni e contatti devono essere facili da trovare per chi cerca una soluzione vicino a Legnaro.', 'Il sito deve rendere leggibili competenze, approccio e modalità di lavoro a chi sceglie un professionista nella Saccisica.', 'Produzioni, lavorazioni, capacità e mercati serviti vanno spiegati con una struttura utile sia ai clienti locali sia ai contatti B2B.'] },

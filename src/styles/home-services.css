@@ -69,6 +69,7 @@
   background: #e5e9df;
 }
 
+.home-service-tile.channel.website { grid-column: 1 / -1; }
 .home-service-tile.website .home-service-media { min-height: 0; aspect-ratio: 2.35 / 1; }
 .home-service-tile.landing .home-service-media { background: #0d1830; }
 

@@ -12,19 +12,9 @@ export const pages = [
     extraBlocks: '.board-top strong, .test-perizia-notes > span, .local-strip a',
   },
   {
-    path: '/sito-web-aziendale/',
+    path: '/realizzazione-siti-web/',
     kind: 'service',
-    aliases: ['siti web aziendali', 'sito web per aziende', 'sito web per PMI'],
-  },
-  {
-    path: '/sito-web-per-negozio/',
-    kind: 'service',
-    aliases: ['siti web per negozi', 'sito per attività locale', 'sito per negozio fisico'],
-  },
-  {
-    path: '/sito-web-per-professionisti/',
-    kind: 'service',
-    aliases: ['siti web per professionisti', 'sito per libero professionista', 'sito per studio professionale', 'studio professionale'],
+    aliases: ['realizzazione siti web', 'sviluppo siti web', 'siti web aziendali', 'sito web per aziende', 'sito web per PMI', 'siti web per negozi', 'sito per attività locale', 'sito per negozio fisico', 'siti web per professionisti', 'sito per libero professionista', 'sito per studio professionale'],
   },
   {
     path: '/perizia-sito-web/',
