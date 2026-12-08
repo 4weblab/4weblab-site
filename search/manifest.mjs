@@ -14,7 +14,7 @@ export const pages = [
   {
     path: '/realizzazione-siti-web/',
     kind: 'service',
-    aliases: ['realizzazione siti web', 'sviluppo siti web', 'siti web aziendali', 'sito web per aziende', 'sito web per PMI', 'siti web per negozi', 'sito per attività locale', 'sito per negozio fisico', 'siti web per professionisti', 'sito per libero professionista', 'sito per studio professionale'],
+    aliases: ['realizzazione siti web', 'sviluppo siti web', 'siti web aziendali', 'sito web per aziende', 'sito web per PMI', 'siti web per negozi', 'sito web per negozi', 'sito per attività locale', 'sito per negozio fisico', 'siti web per professionisti', 'sito web per professionisti', 'sito per libero professionista', 'sito per studio professionale'],
   },
   {
     path: '/perizia-sito-web/',
