@@ -42,6 +42,10 @@ const managementBlocks = blocks(management.html);
     <div class="google-prose" set:html={setupBlocks.slice(0, 2).join('')} />
     <div class="google-inclusions" set:html={setupBlocks[2].replace('<ul>', '<ul role="list">')} />
     <div class="google-prose google-setup-notes" set:html={setupBlocks.slice(3).join('')} />
+    <div class="google-prose">
+      <h3>Cosa comprende il preventivo Google Ads?</h3>
+      <p>Il costo del servizio copre il lavoro concordato per configurare e gestire le campagne. La spesa per gli annunci si imposta nel tuo account Google Ads. Se serve una landing page, la valutiamo a parte. Per preparare il preventivo ci aiutano il servizio che vuoi promuovere, le aree in cui operi e, se hai già fatto pubblicità, lo storico delle campagne.</p>
+    </div>
   </div>
 </section>
 
@@ -71,6 +75,7 @@ const managementBlocks = blocks(management.html);
       <div class="google-prose google-landing-copy">
         <Fragment set:html={landing.html} />
         <p><a href="/realizzazione-landing-page/">Scopri il servizio di realizzazione landing page</a>.</p>
+        <p>Se promuovi un’attività in zona, scopri come seguiamo la <a href="/servizi-digitali/padova/#google-ads">gestione delle campagne Google Ads a Padova</a>.</p>
       </div>
     </div>
   </div>

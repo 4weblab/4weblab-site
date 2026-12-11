@@ -63,6 +63,17 @@ const priceDetails = priceBlocks.slice(priceListIndex).join('');
 
 <CompanyStructure title={architecture.title} html={architecture.html} id={architecture.id} />
 
+<section id="rifacimento-sito-web" class="company-section">
+  <div class="wrap">
+    <h2>Rifacimento di un sito web esistente</h2>
+    <div class="company-prose">
+      <p>Se il sito è già online, prima di rifarlo vediamo quali pagine portano visite, quali contenuti conviene recuperare e dove chi vi cerca incontra difficoltà. Possiamo partire da un aggiornamento mirato oppure rivedere struttura, testi e design quando il sito deve servire un’offerta diversa.</p>
+      <p>Se avete dubbi su cosa recuperare, potete partire da una <a href="/perizia-sito-web/">perizia tecnica del sito</a>. Se avete già deciso di rifarlo, inviateci l’indirizzo del sito e spiegateci che cosa vorreste ottenere. Sono le prime informazioni utili per un preventivo.</p>
+      <p id="progetti-online">Visita <a href="https://rb-snc.it/">il sito di R.B. s.n.c.</a>, riorganizzato per presentare le lavorazioni e facilitare la richiesta di preventivo. Sul <a href="https://elitrainer.it/">sito di Elisa Piovan</a> puoi vedere il quiz che orienta le persone tra i percorsi e il contatto via WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
 <section id={enquiries.id} class="company-enquiries company-section">
   <div class="wrap company-enquiries-grid">
     <div><h2>{enquiries.title}</h2><div class="company-prose">{enquiryParagraphs.map(paragraph => <p set:html={paragraph} />)}</div></div>
@@ -89,4 +100,5 @@ const priceDetails = priceBlocks.slice(priceListIndex).join('');
 
 <section id={price.id} class="company-offer company-section">
   <div class="wrap"><h2>{price.title}</h2><div class="company-offer-grid"><div class="company-offer-price" set:html={priceIntro} /><div class="company-offer-details" set:html={priceDetails} /></div></div>
+  <div class="wrap"><p>Lavori a Padova o in provincia? Vedi come seguiamo la <a href="/servizi-digitali/padova/#siti-web">realizzazione di siti web a Padova</a>.</p></div>
 </section>

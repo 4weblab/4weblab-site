@@ -191,8 +191,8 @@
     "slug": "realizzazione-siti-web",
     "contactId": "contatti-aziendali",
     "eyebrow": "Progettazione e sviluppo web",
-    "h1": "Realizzazione siti web su misura",
-    "heroHtml": "<p>Progettiamo siti web per aziende, studi professionali e attività locali. Organizziamo servizi, competenze e progetti perché chi visita il sito capisca cosa offrite, trovi le informazioni che gli servono e possa contattarvi.</p>\n<p>Dalla prima conversazione all’assistenza dopo la pubblicazione, avete come riferimento chi conosce il vostro progetto.</p>\n<p>Dal nostro studio in provincia di Padova seguiamo clienti in tutta Italia.</p>",
+    "h1": "Realizzazione di siti web professionali",
+    "heroHtml": "<p>Realizziamo siti web per aziende, studi professionali e attività locali. Possiamo progettare un sito nuovo o rifare quello che avete già, organizzando le pagine perché chi cerca i vostri servizi trovi le informazioni utili e possa contattarvi.</p>\n<p>Seguiamo struttura, testi concordati, design e sviluppo. Anche dopo la pubblicazione potete rivolgervi a chi ha seguito il progetto.</p>\n<p>Dal nostro studio in provincia di Padova seguiamo clienti in tutta Italia.</p>",
     "primary": "Parliamo del vostro progetto →",
     "secondary": "Scoprite come lavoriamo ↓",
     "sections": [
@@ -233,7 +233,7 @@
         "html": "<ol><li><strong>Definiamo cosa deve fare il sito</strong> Ci raccontate come arrivano oggi le richieste, chi volete raggiungere e quali servizi volete presentare. Se avete già un sito, guardiamo quali contenuti recuperare, quali pagine ricevono visite e dove ci sono difficoltà per chi lo usa.</li><li><strong>Progettiamo le pagine</strong> Organizziamo la struttura e sviluppiamo la proposta grafica. Vi mostriamo come prendono forma le pagine e raccogliamo le vostre osservazioni.</li><li><strong>Sviluppiamo e verifichiamo</strong> Prima di andare online proviamo il sito da smartphone e computer, controlliamo i collegamenti e verifichiamo che le richieste inviate dai moduli arrivino a destinazione. Se stiamo sostituendo un sito esistente, predisponiamo i reindirizzamenti per le pagine che cambiano indirizzo.</li><li><strong>Pubblichiamo e restiamo il vostro riferimento</strong> Alla consegna vi mostriamo come è organizzato il sito. <strong>Anche dopo la pubblicazione, il vostro riferimento siamo noi. Per assistenza, modifiche o nuove pagine potete contattarci direttamente.</strong></li></ol>"
       },
       {
-        "title": "Come definiamo il progetto",
+        "title": "Cosa comprende il preventivo per il sito web",
         "id": "cosa-include",
         "price": true,
         "html": "<p><strong>Prima di iniziare concordiamo come lavorare insieme.</strong></p>\n<p>Sapete quali materiali ci servono, chi deve approvare i contenuti e come arriviamo alla pubblicazione.</p>\n<ul><li>Struttura delle pagine, design e contenuti da preparare.</li><li>Funzionalità e verifiche da svolgere.</li><li>Passaggi di revisione, pubblicazione e consegna.</li></ul>\n<p>Se vi serve anche uno strumento interno per gestire richieste, interventi o commesse, possiamo sviluppare un <a href=\"/software-su-misura/\">software su misura</a>.</p>\n<p><a class=\"button\" href=\"#contatti-aziendali\">Parliamo del vostro progetto →</a></p>"
@@ -246,8 +246,12 @@
         "answer": "Possiamo partire da brochure, presentazioni, schede tecniche, appunti o da una conversazione con chi conosce bene l’attività. Prepariamo i testi concordati e ve li sottoponiamo perché possiate verificare che descrivano correttamente il vostro lavoro."
       },
       {
-        "question": "Quanto tempo serve?",
+        "question": "Quanto tempo serve per realizzare un sito web?",
         "answer": "Il calendario dipende dai contenuti, dalle funzioni e dai passaggi di approvazione. Quando definiamo il progetto vi diciamo quali materiali ci servono e in quali momenti vi mostreremo le proposte e il sito."
+      },
+      {
+        "question": "Da cosa dipende il costo di un sito web aziendale?",
+        "answer": "Il costo dipende da quante pagine servono, dai contenuti da preparare e dalle funzioni richieste. Se rifacciamo un sito esistente, consideriamo anche il lavoro per recuperare i contenuti e gestire gli indirizzi che cambiano. Nel preventivo indichiamo il lavoro concordato. Dominio e hosting sono a vostro carico."
       },
       {
         "question": "Come preparate il sito per Google?",
@@ -277,7 +281,7 @@
     "contactId": "contatti-google-ads",
     "eyebrow": "PUBBLICITÀ SU GOOGLE",
     "h1": "Gestione campagne Google Ads",
-    "heroHtml": "<p>Fai trovare i tuoi servizi a chi li cerca su Google. Studiamo le ricerche dei potenziali clienti, prepariamo gli annunci e seguiamo la campagna per capire quali visite diventano richieste.</p>\n<p>Prima di partire valutiamo la tua offerta, il sito e il budget disponibile.</p>",
+    "heroHtml": "<p>Dal nostro studio di Legnaro, in provincia di Padova, gestiamo campagne Google Ads per aziende in tutta Italia. Studiamo cosa cercano i tuoi clienti, prepariamo gli annunci e misuriamo le richieste che arrivano dal sito.</p>\n<p>Possiamo partire da una campagna nuova o esaminare quella che hai già attiva. Prima del preventivo valutiamo il servizio da promuovere, la zona e il budget disponibile.</p>",
     "primary": "Parliamo della tua campagna",
     "secondary": "Scopri cosa comprende",
     "sections": [
@@ -313,8 +317,8 @@
         "answer": "Prima di partire valutiamo l’obiettivo della campagna, il sito e il pubblico da raggiungere. Concordiamo quali attività servono per l’avvio e per la gestione, compresa l’eventuale realizzazione di una landing dedicata."
       },
       {
-        "question": "Come si imposta il budget pubblicitario?",
-        "answer": "Lo concordiamo prima dell’avvio tenendo conto del servizio da promuovere, della zona e delle ricerche da intercettare. Il budget si gestisce direttamente nel tuo account Google Ads."
+        "question": "Quanto costa fare pubblicità su Google?",
+        "answer": "Il costo comprende il budget per gli annunci e il lavoro di configurazione e gestione. Il budget si concorda prima dell’avvio in base al servizio, alla zona e alle ricerche da intercettare. Lo gestisci nel tuo account Google Ads. Il costo del nostro lavoro è indicato nel preventivo."
       },
       {
         "question": "Devo rifare il mio sito?",

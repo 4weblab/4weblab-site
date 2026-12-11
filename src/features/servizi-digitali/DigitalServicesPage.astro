@@ -17,19 +17,19 @@ interface Props {
 const { slug, city, locality, example } = Astro.props;
 const sourcePage = `servizi-digitali/${slug}`;
 const pageUrl = sitePath(`/${sourcePage}/`);
-const title = `Siti web, Google Ads e gestionali ${locality} | 4 Web Lab`;
-const description = `4 Web Lab realizza siti web, gestisce campagne Google Ads e sviluppa gestionali su misura ${locality}. Scopri i servizi e raccontaci il tuo progetto.`;
+const title = `Realizzazione siti web, Google Ads e gestionali ${locality} | 4 Web Lab`;
+const description = `Realizzazione e rifacimento di siti web ${locality}, gestione campagne Google Ads e sviluppo di gestionali su misura per aziende e professionisti.`;
 const hero = `/servizi-digitali/assets/${slug}/hero-editoriale.jpg`;
 const adsPhoto = `/servizi-digitali/assets/${slug}/google-ads-editoriale.jpg`;
 const services = [
   {
-    id: 'siti-web', name: 'Siti web', title: `Creazione siti web ${locality}`,
+    id: 'siti-web', name: 'Siti web', title: `Realizzazione siti web ${locality}`,
     question: 'Ti serve un sito che spieghi bene cosa fai?',
     description: 'Realizziamo siti nuovi e riprogettiamo quelli esistenti. Diamo a chi ti cerca le informazioni che gli servono per scegliere e un modo semplice per contattarti.',
     link: 'Scopri come realizziamo i siti web', option: 'Creare o rifare un sito web',
     icon: 'M3 4h18v13H3z M1 21h22 M8 21l1-4 M16 21l-1-4',
     faq: [
-      ['Da cosa dipendono costo e tempi per creare un sito web?', 'Dal numero di pagine, dai testi e dalle immagini da preparare e dalle funzioni che ti servono. Prima di iniziare concordiamo cosa entra nel preventivo, quali materiali ci devi passare e quando rivedremo insieme le bozze.'],
+      ['Come posso chiedere un preventivo per il mio sito web?', 'Dicci quali servizi vuoi presentare e che cosa deve poter fare chi visita il sito. Se hai già un sito, mandaci il link. Il preventivo dipende dalle pagine, dai materiali da preparare e dalle funzioni che ti servono.'],
       ['Posso rifare il sito mantenendo dominio ed email?', 'In molti casi sì. Prima di intervenire verifichiamo dove sono gestiti il dominio, il sito e le caselle email. Così possiamo capire come pubblicare il nuovo sito preservando gli indirizzi che usi già.'],
       ['Che cosa fate perché il nuovo sito possa comparire su Google?', 'Curiamo la struttura delle pagine, i titoli, i collegamenti interni e le impostazioni tecniche che aiutano Google a scoprire e leggere i contenuti. La posizione per una ricerca dipende anche dalla pertinenza della pagina e dalla concorrenza.'],
     ],
@@ -49,7 +49,7 @@ const services = [
   {
     id: 'software-gestionale', name: 'Gestionali su misura', title: `Sviluppo di gestionali su misura ${locality}`,
     question: 'Vuoi smettere di rincorrere fogli e messaggi?',
-    description: 'Sviluppiamo gestionali per seguire richieste, interventi o commesse. Chi lavora può vedere che cosa c’è da fare, chi se ne occupa e a che punto è.',
+    description: 'Sviluppiamo software per gestire commesse, ore lavorate e interventi. Puoi partire da un passaggio preciso, come registrare le ore in reparto o aggiornare da telefono lo stato di un intervento.',
     link: 'Scopri come sviluppiamo i gestionali', option: 'Sviluppare un gestionale su misura',
     icon: 'M12 2l10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5',
     faq: [
@@ -171,6 +171,8 @@ const structuredData = [{
             <p>Quando qualcuno apre il tuo sito, deve capire che cosa offri, se fa al caso suo e come fare il passo successivo. Prima di disegnare la prima schermata, raccogliamo le domande che ti fanno i clienti. Ci aiutano a decidere quali pagine servono, che cosa scrivere e dove dare spazio ai contatti.</p>
             <p>Una pagina può bastare quando hai un’offerta semplice. Se proponi servizi diversi, possiamo dare a ciascuno una pagina con le informazioni utili per valutarlo. Prepariamo i testi concordati, sviluppiamo il sito e proviamo da telefono i passaggi che contano, come chiamarti o mandarti una richiesta.</p>
             <p>Se hai già un sito, controlliamo quali contenuti vale la pena recuperare, come sono gestiti dominio e posta e quali pagine ricevono visite o compaiono su Google. Quando un indirizzo cambia, predisponiamo il reindirizzamento verso la pagina corrispondente.</p>
+            <p>Scopri cosa comprende il preventivo per la <a href="/realizzazione-siti-web/">realizzazione o il rifacimento di un sito web</a>.</p>
+            {slug === 'cittadella' && <p>Per un esempio in zona, visita il <a href="https://rb-snc.it/">sito di R.B. s.n.c. di Cittadella</a>. Abbiamo organizzato le lavorazioni in pagine distinte e reso più diretto il percorso per chiedere un preventivo.</p>}
           </div>
           <aside class="digital-services-includes">
             <h3>Cosa comprende il progetto</h3>
@@ -191,6 +193,7 @@ const structuredData = [{
             <p>Partiamo dal servizio che vuoi promuovere e dalla zona in cui puoi offrirlo. Scegliamo le ricerche pertinenti, scriviamo gli annunci e controlliamo dove arriva chi clicca. Se la pagina che hai già spiega bene il servizio e permette di contattarti facilmente, possiamo usare quella. Quando serve una landing dedicata, la valutiamo prima di attivare la campagna.</p>
             <p>Durante la gestione guardiamo quali ricerche fanno comparire gli annunci, da dove arrivano i clic e quali azioni si riescono a misurare, come l’invio di un modulo. Un clic su WhatsApp indica che qualcuno ha aperto il contatto. Per sapere se ti ha scritto e se la richiesta era pertinente, conta anche il tuo riscontro.</p>
             <p>Il budget pubblicitario viene speso nel tuo account Google Ads. Nel preventivo trovi il costo di configurazione e gestione, oltre all’eventuale lavoro sulla pagina di arrivo. Se hai una campagna attiva, possiamo esaminare lo storico prima di decidere cosa modificare.</p>
+            <p>Approfondisci come lavoriamo alla <a href="/pubblicita-su-google/">gestione delle campagne Google Ads</a>.</p>
           </div>
           <img src={adsPhoto} width="762" height="506" alt="" loading="lazy" decoding="async" />
         </div>
@@ -202,6 +205,7 @@ const structuredData = [{
             <h2 id="titolo-software">{services[2].title}</h2>
             <p>Un gestionale su misura può servire anche per sistemare un solo passaggio che oggi ti fa perdere tempo. Se una richiesta entra per email, viene ricopiata in un foglio e poi qualcuno deve telefonare per sapere a che punto è, possiamo partire proprio da lì.</p>
             <p>Prima di sviluppare il software, ricostruiamo il flusso con chi lo usa. Vediamo quali informazioni servono, chi deve aggiornarle e quali programmi sono già coinvolti. Poi concordiamo una prima versione da provare sul lavoro di tutti i giorni. Se usi già un programma per fatture o contabilità, verifichiamo se è possibile scambiare i dati tramite file o API.</p>
+            <p>Guarda come sviluppiamo un <a href="/software-su-misura/">gestionale su misura per commesse, ore e interventi</a>.</p>
           </div>
           <aside class="digital-services-example">
             <h3>{example ? 'Come potrebbe funzionare nella pratica' : 'Come potrebbe funzionare per una commessa'}</h3>

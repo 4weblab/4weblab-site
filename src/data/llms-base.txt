@@ -1,23 +1,23 @@
 # 4 Web Lab
 
-> 4 Web Lab è lo studio web di Carlo Fullin, con base a Legnaro (Padova). Realizza siti web, landing page e software su misura, esegue perizie tecniche sui siti esistenti e si occupa di pubblicità digitale.
+> 4 Web Lab è lo studio web di Carlo Fullin con sede a Legnaro, in provincia di Padova, Veneto, Italia. Realizza e rifà siti web professionali, sviluppa landing page e gestionali su misura, esegue perizie tecniche sui siti esistenti e gestisce campagne pubblicitarie.
 
-Lo studio lavora con aziende, professionisti e attività locali a Padova e provincia e segue progetti da remoto in tutta Italia. Le pagine dei singoli servizi descrivono le modalità di lavoro e le condizioni applicabili.
+Lo studio serve aziende, professionisti e attività a Legnaro, a Padova e in tutta la provincia di Padova. Segue anche clienti da remoto in tutta Italia, compresa la gestione di campagne Google Ads. Le pagine dei singoli servizi descrivono modalità di lavoro e condizioni.
 
 ## Servizi principali
 
 - [Perizia sito web](https://4weblab.it/perizia-sito-web/): Verifica tecnica delle pagine pubbliche di un sito esistente, con report scritto e priorità di intervento. Le eventuali correzioni si concordano a parte.
-- [Realizzazione siti web su misura](https://4weblab.it/realizzazione-siti-web/): Progettazione e sviluppo di siti per aziende, studi professionali e attività locali.
-- [Software su misura per aziende](https://4weblab.it/software-su-misura/): Sviluppo di software per aziende, studi e attività. Esempi di utilizzo includono richieste, interventi e commesse. Le integrazioni con i programmi già in uso vengono valutate caso per caso. La pagina mostra come Clarity coordina il lavoro tra ufficio e reparto, con schermate del software e dati dimostrativi.
+- [Realizzazione e rifacimento di siti web professionali](https://4weblab.it/realizzazione-siti-web/): Siti web per aziende, studi professionali e attività locali. Il preventivo considera pagine, contenuti, funzioni ed eventuale recupero dei materiali dal sito esistente.
+- [Software e gestionali personalizzati per aziende](https://4weblab.it/software-su-misura/): Sviluppo di gestionali su misura per commesse, ore lavorate, interventi e preventivi. La pagina mostra come Clarity coordina il lavoro tra ufficio e reparto, con schermate e dati dimostrativi. Le integrazioni con software già in uso si valutano caso per caso.
 - [Realizzazione landing page](https://4weblab.it/realizzazione-landing-page/): Struttura, testi, design e sviluppo di pagine per campagne, offerte e lanci di prodotto. Disponibile anche da remoto in tutta Italia.
-- [Gestione Google Ads](https://4weblab.it/pubblicita-su-google/): Analisi, impostazione e gestione delle campagne sulla rete di ricerca, con valutazione della pagina di destinazione, del budget e delle azioni da misurare.
+- [Gestione campagne Google Ads in tutta Italia](https://4weblab.it/pubblicita-su-google/): Configurazione di nuove campagne e gestione di campagne esistenti sulla rete di ricerca. Il preventivo distingue il lavoro di configurazione e gestione dalla spesa per gli annunci nell’account del cliente.
 - [Pubblicità su ChatGPT](https://4weblab.it/pubblicita-su-chatgpt/): Valutazione, impostazione e gestione di campagne pubblicitarie su ChatGPT. L’avvio dipende dai requisiti dell’account, dalle opzioni disponibili e dall’idoneità dell’offerta e degli annunci.
 
 ## Servizi digitali a Padova e provincia
 
 Le pagine locali presentano la creazione di siti web, la gestione di Google Ads e lo sviluppo di gestionali su misura. La pagina di Padova collega le altre sette località.
 
-- [Servizi digitali a Padova](https://4weblab.it/servizi-digitali/padova/): Pagina di riferimento per Padova e provincia.
+- [Servizi digitali a Padova e provincia](https://4weblab.it/servizi-digitali/padova/): Realizzazione e rifacimento di siti web, gestione campagne Google Ads e sviluppo di gestionali su misura per aziende e professionisti del territorio.
 - [Servizi digitali a Legnaro](https://4weblab.it/servizi-digitali/legnaro/): Pagina locale per Legnaro e Saccisica.
 - [Servizi digitali a Piove di Sacco](https://4weblab.it/servizi-digitali/piove-di-sacco/): Pagina locale per Piove di Sacco e Saccisica.
 - [Servizi digitali a Ponte San Nicolò](https://4weblab.it/servizi-digitali/ponte-san-nicolo/): Pagina locale per Ponte San Nicolò e Piovese.
@@ -28,7 +28,8 @@ Le pagine locali presentano la creazione di siti web, la gestione di Google Ads 
 
 ## Progetti e approfondimenti
 
-- [Realizzazioni](https://4weblab.it/realizzazioni/): Pagina dei progetti in aggiornamento. I precedenti URL dei casi studio rimandano temporaneamente a questa pagina.
+- [Sito di R.B. s.n.c.](https://rb-snc.it/): Sito di un’impresa di Cittadella, riorganizzato per presentare le lavorazioni e facilitare la richiesta di preventivo.
+- [Sito di Elisa Piovan](https://elitrainer.it/): Sito per una personal trainer, con un quiz per orientarsi tra i percorsi e contatto via WhatsApp.
 - [Blog](https://4weblab.it/blog/): Guide pratiche su siti web, SEO, privacy e intelligenza artificiale.
 - [Domande frequenti](https://4weblab.it/faq-realizzazione-siti-web/): Informazioni su progetto, dominio, hosting, contenuti, manutenzione e pubblicazione.
 
