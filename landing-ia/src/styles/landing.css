@@ -200,6 +200,7 @@ h3 { font: 700 1.28rem/1.24 var(--body); }
   border-bottom: 1px solid var(--line);
 }
 
+.promise .prose { justify-items: center; text-align: center; }
 .promise h2 { max-width: 22ch; }
 .promise p { max-width: 63ch; }
 
