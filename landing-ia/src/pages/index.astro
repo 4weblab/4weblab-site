@@ -1,0 +1,364 @@
+---
+import '../styles/landing.css';
+import FormFeedback from '../../../src/components/FormFeedback.astro';
+import { SITE } from '../../../src/config/site';
+
+const brandUrl = SITE.url;
+const phoneHref = 'tel:' + SITE.telephone;
+const phoneLabel = '351 465 6042';
+const title = 'Sito Web con IA Economico Italia';
+const description = 'Sito web con IA da 149 € + IVA, realizzato da 4 Web Lab. Scegli un sito da 1, 3 o 5 pagine, con SEO e GEO inclusi.';
+const canonical = new URL('/', Astro.site).href;
+const socialImage = new URL('/images/sito-web-con-ia.webp', Astro.site).href;
+const isProduction = import.meta.env.CONTEXT === 'production' || process.env.CONTEXT === 'production';
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+
+const navigation = [
+  { href: '#come-funziona', label: 'Come funziona' },
+  { href: '#pacchetti', label: 'Pacchetti' },
+  { href: '#hosting', label: 'Hosting e dominio' },
+  { href: '#contatti', label: 'Contatti' },
+];
+
+const packages = [
+  { pages: 1, label: '1 pagina', price: 149, title: 'Tutto in una pagina', text: 'Una pagina con presentazione, servizi principali e contatti. Per chi vuole essere trovato e spiegare subito cosa fa.' },
+  { pages: 3, label: '3 pagine', price: 199, title: 'Spazio per i tuoi servizi', text: 'Per esempio, una pagina iniziale, una dedicata ai servizi e una per i contatti.' },
+  { pages: 5, label: '5 pagine', price: 399, title: 'Più spazio per raccontarti', text: 'Pagine dedicate a servizi diversi, al tuo lavoro o alle domande che ti fanno più spesso.' },
+];
+
+const services = [
+  { path: '/pubblicita-su-google/', title: 'Google Ads', text: 'Campagne per intercettare chi sta già cercando i tuoi servizi.' },
+  { path: '/realizzazione-siti-web/', title: 'Siti web aziendali', text: 'Progetti su misura per trasformare più visite in richieste di contatto.' },
+  { path: '/software-su-misura/', title: 'Software su misura', text: 'Applicazioni per semplificare il lavoro di chi gestisce l’attività.' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Realizzazione di siti web con intelligenza artificiale',
+  description,
+  url: canonical,
+  areaServed: { '@type': 'Country', name: 'Italia' },
+  provider: { '@type': 'Organization', '@id': brandUrl + '/#organization', name: '4 Web Lab', url: brandUrl },
+  offers: packages.map((plan) => ({
+    '@type': 'Offer',
+    name: 'Sito web di ' + plan.label,
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      price: plan.price,
+      priceCurrency: 'EUR',
+      valueAddedTaxIncluded: false,
+    },
+    url: canonical + '#pacchetti',
+  })),
+};
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a2d" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!isProduction && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/images/sito-web-con-ia.webp" as="image" media="(min-width: 760px)" />
+    <link rel="preload" href="/images/sito-web-con-ia-mobile.webp" as="image" media="(max-width: 759px)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="4 Web Lab" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="Esempio di sito web vetrina su portatile e smartphone" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#contenuto" aria-label="4 Web Lab, inizio della pagina">
+          <img src="/4weblab-logo-header.svg" alt="" width="240" height="88" />
+        </a>
+        <nav class="desktop-nav" aria-label="Navigazione principale">
+          {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+        </nav>
+        <div class="header-actions">
+          <a class="button button-small" href={phoneHref}>Chiamaci</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav aria-label="Navigazione mobile">
+              {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenuto" tabindex="-1">
+      <section class="hero" aria-labelledby="titolo">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="shell hero-content">
+          <div class="hero-copy">
+            <p class="hero-label">La divisione IA di 4 Web Lab</p>
+            <h1 id="titolo">Il tuo sito web<br class="desktop-break" /> con IA da <span>149 €</span></h1>
+            <p class="hero-description">Un sito professionale per la tua attività, anche con un budget contenuto. Usiamo l’intelligenza artificiale per velocizzare il lavoro. Alla progettazione, ai controlli e alla pubblicazione pensiamo noi.</p>
+            <div class="actions">
+              <a class="button" href="#pacchetti">Vedi i pacchetti <span aria-hidden="true">↓</span></a>
+              <a class="text-link" href="#contatti">Parlaci del tuo sito</a>
+            </div>
+            <p class="hero-note">Prezzo di realizzazione una tantum, IVA esclusa. Hosting e dominio a parte.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="promessa" class="section promise">
+        <div class="shell split">
+          <h2>Cerchi un modo per spendere meno per il tuo sito?</h2>
+          <div class="prose">
+            <p>Creare un sito web con l’IA sembra semplice. Poi devi capire quale strumento usare, sistemare il sito per il telefono, collegare il dominio e controllare che Google riesca a leggere le pagine. Tra tentativi e abbonamenti, il risparmio iniziale può ridursi.</p>
+            <p>Se il tuo obiettivo è risparmiare, puoi partire da un sito vetrina con un prezzo chiaro. Tu ci racconti il tuo lavoro. Noi usiamo l’IA per velocizzare la realizzazione e ci occupiamo delle verifiche prima di metterlo online.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="chi-siamo" class="section agency">
+        <div class="shell agency-inner">
+          <div class="agency-mark">
+            <img src="/4weblab-logo-header.svg" alt="4 Web Lab" width="240" height="88" loading="lazy" decoding="async" />
+          </div>
+          <div class="prose">
+            <h2>Chi realizza il tuo sito</h2>
+            <p>Siamo 4 Web Lab, un’agenzia che progetta e sviluppa siti web per aziende e professionisti. Con questa offerta realizziamo siti vetrina assistiti dall’IA per attività di ogni settore, in tutta Italia.</p>
+            <a class="text-link" href={brandUrl + '/realizzazioni/'}>Scopri i lavori di 4 Web Lab <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="come-funziona" class="section process">
+        <div class="shell">
+          <h2>Come creiamo il tuo sito con l’IA</h2>
+          <ol class="process-grid">
+            <li>
+              <span class="step" aria-hidden="true">1</span>
+              <h3>Partiamo dalla tua attività</h3>
+              <p>Ci mandi foto, testi e informazioni sui tuoi servizi. Con questi materiali decidiamo cosa mettere in evidenza e quante pagine ti servono.</p>
+            </li>
+            <li>
+              <span class="step" aria-hidden="true">2</span>
+              <h3>Progettiamo e verifichiamo</h3>
+              <p>L’IA ci aiuta a preparare bozze e a velocizzare lo sviluppo. Noi rivediamo i contenuti, sistemiamo l’impaginazione e controlliamo il sito su computer e smartphone.</p>
+            </li>
+            <li>
+              <span class="step" aria-hidden="true">3</span>
+              <h3>Prepariamo il sito per la ricerca</h3>
+              <p>SEO e GEO sono incluse in tutti i pacchetti. Curiamo titoli, struttura dei contenuti e configurazione per facilitare la scoperta del sito su Google e nelle ricerche di ChatGPT.</p>
+            </li>
+          </ol>
+          <a class="text-link" href={brandUrl + '/blog/siti-web-creati-con-intelligenza-artificiale/'}>Leggi come 4 Web Lab usa l’IA per creare siti web <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section id="pacchetti" class="section packages">
+        <div class="shell">
+          <div class="section-heading">
+            <h2>Quanto costa un sito web con IA?</h2>
+            <p>Paghi la realizzazione una volta sola. Scegli quante pagine servono per presentare la tua attività.</p>
+          </div>
+          <div class="package-grid">
+            {packages.map((plan) => (
+              <article class="package">
+                <div class="package-heading">
+                  <span class="page-icon" aria-hidden="true"></span>
+                  <h3>{plan.label}</h3>
+                </div>
+                <p class="package-price"><strong>{plan.price},00 €</strong><span>+ IVA · una tantum</span></p>
+                <p class="package-title">{plan.title}</p>
+                <p class="package-description">{plan.text}</p>
+                <a class="button button-outline" href={'?pacchetto=' + plan.pages + '#contatti'} data-package={plan.pages}>
+                  Scegli {plan.label}
+                </a>
+              </article>
+            ))}
+          </div>
+          <p class="package-note">Ogni pacchetto include un sito adatto anche a smartphone, SEO e GEO. <a href="#hosting">Vedi le spese di hosting e dominio</a>.</p>
+        </div>
+      </section>
+
+      <section id="hosting" class="section hosting">
+        <div class="shell">
+          <div class="section-heading">
+            <h2>Hosting e dominio</h2>
+            <p>L’hosting è la spesa annuale per tenere online il sito. Il dominio, cioè l’indirizzo del sito, è sempre di tua proprietà.</p>
+          </div>
+          <div class="hosting-grid">
+            <div class="hosting-item">
+              <h3>Hosting gestito</h3>
+              <p class="hosting-price">19,90 € <span>+ IVA all’anno</span></p>
+              <p>Lo stesso canone per tutti i pacchetti. Ospitiamo il sito sulla piattaforma Netlify che usiamo per più progetti.</p>
+              <p>Se il traffico cresce e il sito richiede più risorse di quelle disponibili sul piano condiviso, concordiamo con te il passaggio a un account Netlify dedicato o a un altro servizio di hosting.</p>
+            </div>
+            <div class="hosting-item">
+              <h3>Acquisto e configurazione del dominio</h3>
+              <p class="hosting-price">14,99 € <span>+ IVA, su richiesta</span></p>
+              <p>Puoi usare un dominio che possiedi già. Se te ne serve uno nuovo, possiamo acquistarlo e configurarlo su richiesta, intestandolo a te.</p>
+              <p>Il rinnovo del dominio è una voce separata. Il prezzo dipende dall’estensione e dal fornitore.</p>
+            </div>
+          </div>
+          <p class="hosting-note">Tutti i prezzi sono IVA esclusa.</p>
+        </div>
+      </section>
+
+      <section id="materiali" class="section materials">
+        <div class="shell split">
+          <div class="materials-copy">
+            <h2>Cosa ci serve da te</h2>
+            <p>Più informazioni ci dai, più il sito rispecchierà quello che fai. Bastano anche appunti e materiali che usi già con i tuoi clienti.</p>
+            <dl class="materials-list">
+              <div><dt>Foto e logo</dt><dd>Foto originali del tuo lavoro, dei prodotti, degli spazi o delle persone che ci lavorano, insieme al tuo logo.</dd></div>
+              <div><dt>Testi e informazioni</dt><dd>Descrivi chi sei, cosa offri, come lavori e cosa ti chiedono più spesso i clienti. Aggiungi i recapiti e gli eventuali orari.</dd></div>
+            </dl>
+          </div>
+          <img class="materials-image" src="/images/foto-e-testi.webp" alt="Fotografie di un laboratorio artigiano, un portatile e un taccuino su un tavolo" width="920" height="690" loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <section class="contact-hook">
+        <div class="shell hook-inner">
+          <div>
+            <h2>Hai in mente un sito per la tua attività?</h2>
+            <p>Chiamaci o scrivici. Ti aiutiamo a capire quante pagine servono e da quali materiali partire.</p>
+          </div>
+          <a class="button button-dark" href={phoneHref}>Chiamaci al {phoneLabel}</a>
+        </div>
+      </section>
+
+      <section id="contatti" class="section contact">
+        <div class="shell contact-grid">
+          <div class="prose">
+            <h2>Raccontaci che sito ti serve</h2>
+            <p>Dicci di cosa si occupa la tua attività e cosa vorresti far trovare ai clienti sul sito.</p>
+            <div class="actions"><a class="text-link" href={'mailto:' + SITE.email}>{SITE.email}</a><a class="text-link" href={'https://wa.me/' + SITE.telephone.slice(1)}>Scrivici su WhatsApp</a></div>
+          </div>
+          {formKey ? (
+            <form id="landing-contact-form" method="post" action="https://api.web3forms.com/submit">
+              <input type="hidden" name="access_key" value={formKey} />
+              <input type="hidden" name="subject" value="Nuova richiesta per un sito web con IA" />
+              <input type="hidden" name="from_name" value="4 Web Lab · Sito web con IA" />
+              <input type="hidden" name="source_page" value={canonical} />
+              <div class="form-grid">
+                <label>Nome e cognome <span aria-hidden="true">*</span>
+                  <input name="name" autocomplete="name" required maxlength="160" />
+                </label>
+                <label>Email <span aria-hidden="true">*</span>
+                  <input name="email" type="email" autocomplete="email" required maxlength="254" />
+                </label>
+                <label>Pacchetto che ti interessa
+                  <select name="pacchetto" id="pacchetto-form">
+                    <option value="">Da decidere</option>
+                    {packages.map((plan) => <option value={plan.label} data-pages={plan.pages}>{plan.label}</option>)}
+                  </select>
+                </label>
+                <label>Telefono
+                  <input name="phone" type="tel" autocomplete="tel" maxlength="40" />
+                </label>
+              </div>
+              <label>Parlaci della tua attività <span aria-hidden="true">*</span>
+                <textarea name="message" rows="4" required maxlength="4000"></textarea>
+              </label>
+              <div hidden>
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+              </div>
+              <p class="privacy">Usiamo i tuoi dati per rispondere alla richiesta. L’invio passa tramite Web3Forms. <a href={brandUrl + '/privacy/'}>Informativa privacy</a>.</p>
+              <button class="button" type="submit">Invia la richiesta</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          ) : (
+            <p>Puoi inviarci la tua richiesta a <a href={'mailto:' + SITE.email}>{SITE.email}</a> oppure chiamare il <a href={phoneHref}>{phoneLabel}</a>.</p>
+          )}
+        </div>
+      </section>
+
+      <section id="altri-servizi" class="section related">
+        <div class="shell">
+          <h2>Ti serve un progetto più articolato?</h2>
+          <div class="related-grid">
+            {services.map((service) => (
+              <a href={brandUrl + service.path}>
+                <h3>{service.title} <span aria-hidden="true">↗</span></h3>
+                <p>{service.text}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-grid">
+        <div class="footer-brand">
+          <a href={brandUrl}><img src="/4weblab-logo-header.svg" alt="4 Web Lab" width="240" height="88" loading="lazy" decoding="async" /></a>
+          <p>4 Web Lab di Fullin Carlo<br />P. IVA 05765760284</p>
+        </div>
+        <nav aria-label="Offerta">
+          <h2>Offerta</h2>
+          <a href="#pacchetti">Pacchetti</a>
+          <a href="#hosting">Hosting e dominio</a>
+          <a href="#materiali">Cosa ci serve</a>
+        </nav>
+        <nav aria-label="Contatti">
+          <h2>Contatti</h2>
+          <a href={phoneHref}>{phoneLabel}</a>
+          <a href={'mailto:' + SITE.email}>{SITE.email}</a>
+        </nav>
+        <nav aria-label="4 Web Lab e privacy">
+          <h2>4 Web Lab</h2>
+          <a href={brandUrl}>Sito dell’agenzia</a>
+          <a href={brandUrl + '/privacy/'}>Informativa privacy</a>
+        </nav>
+      </div>
+    </footer>
+
+    <FormFeedback />
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+      menu?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => { menu.open = false; });
+      });
+      menu?.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      });
+
+      const select = document.querySelector<HTMLSelectElement>('#pacchetto-form');
+      const choosePackage = (pages: string | null) => {
+        const option = Array.from(select?.options ?? []).find((item) => item.dataset.pages === pages);
+        if (select && option) select.value = option.value;
+      };
+      choosePackage(new URLSearchParams(location.search).get('pacchetto'));
+
+      document.querySelectorAll<HTMLAnchorElement>('[data-package]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          if (!select || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          choosePackage(link.dataset.package ?? null);
+          const target = new URL(link.href);
+          if (location.href !== target.href) history.pushState(null, '', target);
+          select.focus({ preventScroll: true });
+          document.getElementById('contatti')?.scrollIntoView();
+        });
+      });
+      window.addEventListener('popstate', () => {
+        if (!select) return;
+        select.value = '';
+        choosePackage(new URLSearchParams(location.search).get('pacchetto'));
+      });
+    </script>
+  </body>
+</html>

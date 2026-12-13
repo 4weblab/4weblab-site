@@ -1,0 +1,6 @@
+[build]
+  command = "npm exec -- astro build --root landing-ia"
+  publish = "landing-ia/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
