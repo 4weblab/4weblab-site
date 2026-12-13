@@ -1,13 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
-  command = "npm run build"
-  publish = "dist"
+  command = "npm exec -- astro build --root landing-ia"
+  publish = "landing-ia/dist"
 
-[[context.deploy-preview.headers]]
-  for = "/*"
-  [context.deploy-preview.headers.values]
-    X-Robots-Tag = "noindex, nofollow, noarchive"
-
-[[context.branch-deploy.headers]]
-  for = "/*"
-  [context.branch-deploy.headers.values]
-    X-Robots-Tag = "noindex, nofollow, noarchive"
+[build.environment]
+  NODE_VERSION = "24"

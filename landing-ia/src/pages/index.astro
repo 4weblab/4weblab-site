@@ -14,7 +14,7 @@ const phoneLabel = '351 465 6042';
 const canonical = new URL('/', Astro.site).href;
 const socialImage = new URL(imagePath, canonical).href;
 const isProduction = import.meta.env.CONTEXT === 'production' || process.env.CONTEXT === 'production';
-const formKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || (isProduction ? SITE.web3FormsFormId : undefined);
 
 const navigation = [
   { href: '#come-funziona', label: 'Come funziona' },
