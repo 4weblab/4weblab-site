@@ -1,0 +1,183 @@
+---
+import { googleReviews, reviews } from '../reviews-data';
+---
+
+<section id="recensioni" class="section reviews" aria-labelledby="reviews-title">
+  <div class="shell reviews-header">
+    <div>
+      <p class="reviews-score"><span aria-hidden="true">★</span> <strong>4,9 su 5</strong> dalle recensioni su Google</p>
+      <h2 id="reviews-title">Cosa dicono di 4 Web Lab</h2>
+    </div>
+    <div class="reviews-actions">
+      <a href={googleReviews}>Leggi gli originali su Google <span aria-hidden="true">↗</span></a>
+      <div class="reviews-controls" hidden>
+        <button type="button" data-prev aria-label="Recensione precedente" aria-controls="reviews-track">←</button>
+        <button type="button" data-next aria-label="Recensione successiva" aria-controls="reviews-track">→</button>
+      </div>
+    </div>
+  </div>
+  <ul id="reviews-track" class="reviews-track" role="list" aria-label="Recensioni su Google, sintesi" tabindex="0">
+    {reviews.map(({ name, rating, summary }) => (
+      <li class="reviews-card">
+        <div class="review-stars" role="img" aria-label={`${rating} su 5 stelle`}>
+          <span aria-hidden="true">{'★'.repeat(rating)}{'☆'.repeat(5 - rating)}</span>
+        </div>
+        <p class="review-summary">{summary || 'Valutazione senza commento'}</p>
+        <p class="review-author">{name}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .reviews {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+    color: var(--white);
+    background: radial-gradient(ellipse at 75% 100%, #233853, var(--ink) 70%);
+  }
+  .reviews :focus-visible { outline-color: var(--lime); }
+  .reviews-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; }
+  .reviews-score { margin-bottom: .6rem; color: var(--soft); }
+  .reviews-score strong { color: var(--white); }
+  .reviews-score span, .review-stars { color: var(--lime); }
+  .reviews-actions, .reviews-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+  .reviews-controls[hidden] { display: none; }
+  .reviews-actions { gap: .7rem 1rem; }
+  .reviews-actions a { font-size: .9rem; }
+  .reviews-controls button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: .8rem;
+    border: 1px solid var(--dark-line);
+    border-radius: 2rem;
+    background: var(--night);
+    color: var(--white);
+  }
+  .reviews-controls button:hover { border-color: var(--lime); }
+  .reviews-track {
+    --track-gutter: max(1.5rem, (100% - var(--shell)) / 2);
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(81vw, 22rem);
+    gap: 1rem;
+    margin: 1.25rem 0 0;
+    padding: .5rem var(--track-gutter) 1rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--track-gutter);
+    scrollbar-width: none;
+  }
+  .reviews-track::-webkit-scrollbar { display: none; }
+  .reviews-track[data-loop] { scroll-snap-type: none; }
+  .reviews-track:focus-visible { outline-offset: -4px; }
+  .reviews-card {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: .8rem;
+    min-height: 13.5rem;
+    padding: 1.3rem 1.4rem;
+    border: 1px solid #53677d;
+    border-radius: 1rem;
+    background: linear-gradient(145deg, #253650, #162238 75%);
+    box-shadow: 0 .45rem .9rem #08142688;
+    scroll-snap-align: start;
+  }
+  .review-stars { letter-spacing: .12em; }
+  .review-summary { color: var(--soft); }
+  .review-author { border-top: 1px solid #53677d; padding-top: .65rem; font-weight: 700; }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('#recensioni');
+  const track = section?.querySelector<HTMLElement>('#reviews-track');
+  const controls = section?.querySelector<HTMLElement>('.reviews-controls');
+  if (section && track && controls) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const hoverPointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const cards = [...track.querySelectorAll<HTMLElement>('.reviews-card')];
+    const copies = cards.map(card => {
+      const copy = card.cloneNode(true) as HTMLElement;
+      copy.setAttribute('aria-hidden', 'true');
+      return copy;
+    });
+    let visible = false;
+    let cycleWidth = 0;
+    let frame = 0;
+    let lastTime = 0;
+    let fraction = 0;
+    let manualUntil = 0;
+
+    const measure = () => {
+      cycleWidth = reducedMotion.matches ? 0 : copies[0].offsetLeft - cards[0].offsetLeft;
+    };
+
+    const move = (direction: number) => {
+      const max = track.scrollWidth - track.clientWidth;
+      const position = cycleWidth ? track.scrollLeft % cycleWidth : track.scrollLeft;
+      const cardPositions = cards.map(card => card.offsetLeft - cards[0].offsetLeft);
+      const targets = cycleWidth ? cardPositions : [...cardPositions.filter(left => left < max), max];
+      const next = direction > 0
+        ? targets.find(left => left > position + 2)
+        : targets.reverse().find(left => left < position - 2);
+      const fallback = direction > 0 ? 0 : targets[0];
+      track.scrollLeft = next ?? fallback;
+    };
+
+    const advance = (time: number) => {
+      if (lastTime && time >= manualUntil && !section.matches(':focus-within') &&
+        !(hoverPointer.matches && track.matches(':hover'))) {
+        fraction += Math.min(time - lastTime, 50) * .036;
+        const pixels = Math.floor(fraction);
+        if (pixels) {
+          track.scrollLeft = (track.scrollLeft + pixels) % cycleWidth;
+          fraction -= pixels;
+        }
+      }
+      lastTime = time;
+      frame = requestAnimationFrame(advance);
+    };
+
+    const updatePlayback = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = 0;
+      fraction = 0;
+      if (visible && cycleWidth && !document.hidden) frame = requestAnimationFrame(advance);
+    };
+
+    const applyPreference = () => {
+      if (reducedMotion.matches) {
+        if (cycleWidth) track.scrollLeft %= cycleWidth;
+        copies.forEach(copy => copy.remove());
+        delete track.dataset.loop;
+      } else {
+        track.append(...copies);
+        track.dataset.loop = '';
+      }
+      measure();
+      updatePlayback();
+    };
+
+    const allowManualScroll = () => { manualUntil = performance.now() + 5000; };
+    for (const [selector, direction] of [['[data-prev]', -1], ['[data-next]', 1]] as const) {
+      controls.querySelector(selector)?.addEventListener('click', () => {
+        allowManualScroll();
+        move(direction);
+      });
+    }
+    track.addEventListener('pointerdown', allowManualScroll, { passive: true });
+    track.addEventListener('wheel', event => { if (event.deltaX) allowManualScroll(); }, { passive: true });
+    document.addEventListener('visibilitychange', updatePlayback);
+    reducedMotion.addEventListener('change', applyPreference);
+    new ResizeObserver(measure).observe(track);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePlayback();
+    }, { threshold: .35 });
+    observer.observe(track);
+    controls.hidden = false;
+    applyPreference();
+  }
+</script>

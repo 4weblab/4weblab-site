@@ -1,0 +1,32 @@
+{
+  "source": "4-Web-Lab_Keyword-Autocomplete.csv",
+  "sourceType": "Google Autocomplete",
+  "distinctQueries": 310,
+  "queriesWithoutLocation": 275,
+  "localQueriesExcluded": 35,
+  "containsSearchVolume": false,
+  "canonical": "https://sitowebconia.4weblab.it/",
+  "target": "Imprese e professionisti in Italia che valutano un sito vetrina con IA",
+  "clusters": [
+    {
+      "intent": "Realizzazione del sito con IA",
+      "sections": ["#titolo", "#come-funziona"],
+      "queries": ["fare un sito web con ia", "fare un sito web con ai", "creazione sito web con ai"]
+    },
+    {
+      "intent": "Costo e scelta del pacchetto",
+      "sections": ["#pacchetti", "#faq"],
+      "queries": ["costo sito web vetrina", "quanto costa un sito web vetrina", "quanto costa un sito web semplice", "sito web per professionisti"]
+    },
+    {
+      "intent": "Mantenimento e tempi di consegna",
+      "sections": ["#hosting", "#pacchetti", "#faq"],
+      "queries": ["quanto costa mantenere un sito web all'anno", "quanto tempo ci vuole per fare un sito web"]
+    },
+    {
+      "intent": "Confronto con il fai-da-te",
+      "sections": ["#promessa", "#faq"],
+      "queries": ["creazione sito web con ai gratis", "fare un sito web gratis", "fare un sito web con canva", "fare un sito web da soli"]
+    }
+  ]
+}

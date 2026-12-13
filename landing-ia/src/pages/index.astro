@@ -3,15 +3,16 @@ import '../styles/landing.css';
 import FormFeedback from '../../../src/components/FormFeedback.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import LandingFaq from '../components/LandingFaq.astro';
+import LandingReviews from '../components/LandingReviews.astro';
+import { deliveryTimes, managedHostingPrice, packages } from '../offer';
+import { description, imageAlt, imagePath, landingStructuredData, title } from '../seo';
 import { SITE } from '../../../src/config/site';
 
 const brandUrl = SITE.url;
 const phoneHref = 'tel:' + SITE.telephone;
 const phoneLabel = '351 465 6042';
-const title = 'Sito Web con IA Economico Italia';
-const description = 'Sito web con IA da 149 € + IVA, realizzato da 4 Web Lab. Scegli un sito da 1, 3 o 5 pagine, con SEO e GEO inclusi.';
 const canonical = new URL('/', Astro.site).href;
-const socialImage = new URL('/images/sito-web-con-ia.webp', Astro.site).href;
+const socialImage = new URL(imagePath, canonical).href;
 const isProduction = import.meta.env.CONTEXT === 'production' || process.env.CONTEXT === 'production';
 const formKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
 
@@ -22,38 +23,13 @@ const navigation = [
   { href: '#contatti', label: 'Contatti' },
 ];
 
-const packages = [
-  { pages: 1, label: '1 pagina', price: 149, title: 'Tutto in una pagina', text: 'Una pagina con presentazione, servizi principali e contatti. Per chi vuole essere trovato e spiegare subito cosa fa.' },
-  { pages: 3, label: '3 pagine', price: 199, title: 'Spazio per i tuoi servizi', text: 'Per esempio, una pagina iniziale, una dedicata ai servizi e una per i contatti.' },
-  { pages: 5, label: '5 pagine', price: 399, title: 'Più spazio per raccontarti', text: 'Pagine dedicate a servizi diversi, al tuo lavoro o alle domande che ti fanno più spesso.' },
-];
-
 const services = [
   { path: '/pubblicita-su-google/', title: 'Google Ads', text: 'Campagne per intercettare chi sta già cercando i tuoi servizi.' },
   { path: '/realizzazione-siti-web/', title: 'Siti web aziendali', text: 'Progetti su misura per trasformare più visite in richieste di contatto.' },
   { path: '/software-su-misura/', title: 'Software su misura', text: 'Applicazioni per semplificare il lavoro di chi gestisce l’attività.' },
 ];
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Realizzazione di siti web con intelligenza artificiale',
-  description,
-  url: canonical,
-  areaServed: { '@type': 'Country', name: 'Italia' },
-  provider: { '@type': 'Organization', '@id': brandUrl + '/#organization', name: '4 Web Lab', url: brandUrl },
-  offers: packages.map((plan) => ({
-    '@type': 'Offer',
-    name: 'Sito web di ' + plan.label,
-    priceSpecification: {
-      '@type': 'PriceSpecification',
-      price: plan.price,
-      priceCurrency: 'EUR',
-      valueAddedTaxIncluded: false,
-    },
-    url: canonical + '#pacchetti',
-  })),
-};
+const structuredData = JSON.stringify(landingStructuredData(canonical)).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="it">
@@ -63,7 +39,7 @@ const structuredData = {
     <meta name="theme-color" content="#101a2d" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!isProduction && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={isProduction ? 'max-image-preview:large' : 'noindex, nofollow'} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
@@ -76,9 +52,13 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="Esempio di sito web vetrina su portatile e smartphone" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" set:html={structuredData} />
   </head>
   <body>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -108,7 +88,7 @@ const structuredData = {
         <div class="shell hero-content">
           <div class="hero-copy">
             <p class="hero-label">La divisione IA di 4 Web Lab</p>
-            <h1 id="titolo">Il tuo sito web fatto<br class="desktop-break" /> con IA da <span class="hero-price">149 € <small>+ IVA</small></span></h1>
+            <h1 id="titolo">Il tuo sito web fatto<br class="desktop-break" /> con IA da <span class="hero-price">{packages[0].price} € <small>+ IVA</small></span></h1>
             <p class="hero-description">Progettiamo, verifichiamo e pubblichiamo il sito della tua attività, anche con un budget contenuto.</p>
             <div class="actions">
               <a class="button" href="#pacchetti">Vedi i pacchetti <span aria-hidden="true">↓</span></a>
@@ -166,6 +146,8 @@ const structuredData = {
         </div>
       </section>
 
+      <LandingReviews />
+
       <section id="pacchetti" class="section packages">
         <div class="shell">
           <div class="section-heading">
@@ -174,7 +156,7 @@ const structuredData = {
           </div>
           <div class="package-grid">
             {packages.map((plan) => (
-              <article class="package">
+              <article id={`pacchetto-${plan.pages}`} class="package">
                 <div class="package-heading">
                   <span class="page-icon" aria-hidden="true"></span>
                   <h3>{plan.label}</h3>
@@ -201,7 +183,7 @@ const structuredData = {
               <ul class="included-list">
                 <li>Sblocco della lettura del sito alle IA come Google e ChatGPT</li>
                 <li>Banner Cookie e Privacy secondo normativa vigente</li>
-                <li><strong>Tempi di consegna:</strong> 7 giorni per 1 pagina, 14 giorni per 3 pagine e 28 giorni per 5 pagine</li>
+                <li><strong>Tempi di consegna:</strong> {deliveryTimes}</li>
                 <li>1 revisione inclusa prima del lancio del sito</li>
                 <li>Ottimizzazione per cellulari e tablet</li>
               </ul>
@@ -219,7 +201,7 @@ const structuredData = {
           <div class="hosting-grid">
             <div class="hosting-item">
               <h3>Hosting e dominio gestiti</h3>
-              <p class="hosting-price">59,90 € <span>+ IVA all’anno</span></p>
+              <p class="hosting-price">{managedHostingPrice} <span>+ IVA all’anno</span></p>
               <p>Ci occupiamo noi dell’acquisto, della configurazione e della gestione tecnica. Il dominio viene registrato a tuo nome.</p>
               <p>Con l’hosting gestito, eventuali problemi tecnici legati alla pubblicazione o al funzionamento del sito vengono verificati e risolti gratuitamente da noi, senza costi tecnici aggiuntivi.</p>
             </div>
