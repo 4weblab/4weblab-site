@@ -6,3 +6,6 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+[functions]
+  directory = "landing-ia/netlify/functions"
