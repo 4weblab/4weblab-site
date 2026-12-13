@@ -1,0 +1,25 @@
+---
+import '../styles/cookies.css';
+---
+<section class="cookie-banner" data-cookie-banner data-site-origin={Astro.site.origin} aria-labelledby="cookie-title" hidden>
+  <div class="shell cookie-banner__content">
+    <h2 id="cookie-title">Rispettiamo la tua privacy</h2>
+    <p>Usiamo tecnologie necessarie per il sito e, con il tuo consenso, cookie statistici per misurare le visite. Puoi accettarli, rifiutarli o modificare le preferenze.</p>
+    <a class="cookie-banner__policy" href="/cookie/">Leggi la Cookie policy</a>
+    <button class="cookie-banner__close" type="button" data-cookie-action="deny" aria-label="Rifiuta i cookie statistici e chiudi"><span aria-hidden="true">×</span></button>
+    <div class="cookie-banner__actions" data-cookie-main-actions>
+      <button class="cookie-button" type="button" data-cookie-action="deny">Rifiuta</button>
+      <button class="cookie-button" type="button" data-cookie-action="customize">Personalizza</button>
+      <button class="cookie-button" type="button" data-cookie-action="accept">Accetta</button>
+    </div>
+    <form class="cookie-banner__preferences" data-cookie-preferences hidden>
+      <label><input type="checkbox" checked disabled /> <span>Tecnici necessari <small>Sempre attivi</small></span></label>
+      <label><input type="checkbox" name="analytics" /> <span>Analytics <small>Misura in forma aggregata le visite e le pagine consultate.</small></span></label>
+      <div class="cookie-banner__actions">
+        <button class="cookie-button" type="button" data-cookie-action="back">Indietro</button>
+        <button class="cookie-button" type="submit">Salva preferenze</button>
+      </div>
+    </form>
+  </div>
+</section>
+<script src="../scripts/analytics-consent.js"></script>

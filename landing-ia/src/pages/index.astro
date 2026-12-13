@@ -1,6 +1,8 @@
 ---
 import '../styles/landing.css';
 import FormFeedback from '../../../src/components/FormFeedback.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import LandingFaq from '../components/LandingFaq.astro';
 import { SITE } from '../../../src/config/site';
 
 const brandUrl = SITE.url;
@@ -106,7 +108,7 @@ const structuredData = {
         <div class="shell hero-content">
           <div class="hero-copy">
             <p class="hero-label">La divisione IA di 4 Web Lab</p>
-            <h1 id="titolo">Il tuo sito web<br class="desktop-break" /> con IA da <span class="hero-price">149 € <small>+ IVA</small></span></h1>
+            <h1 id="titolo">Il tuo sito web fatto<br class="desktop-break" /> con IA da <span class="hero-price">149 € <small>+ IVA</small></span></h1>
             <p class="hero-description">Progettiamo, verifichiamo e pubblichiamo il sito della tua attività, anche con un budget contenuto.</p>
             <div class="actions">
               <a class="button" href="#pacchetti">Vedi i pacchetti <span aria-hidden="true">↓</span></a>
@@ -119,7 +121,7 @@ const structuredData = {
       <section id="promessa" class="section promise">
         <div class="shell prose">
           <h2>Cerchi un modo per spendere meno per il tuo sito?</h2>
-          <p>Creare un sito web con l’IA richiede tempo. Tra prove, abbonamenti e configurazione del dominio, il risparmio può ridursi. Con 4 Web Lab sai subito quanto spendi per la realizzazione e chi si occupa di metterlo online.</p>
+          <p>Creare un sito web gratis con l’IA richiede tempo. Tra prove, abbonamenti e configurazione del dominio, il risparmio può ridursi e il risultato non essere efficiente. Con 4 Web Lab sai subito quanto spendi per la realizzazione e chi si occupa di metterlo online.</p>
         </div>
       </section>
 
@@ -127,14 +129,16 @@ const structuredData = {
         <div class="shell agency-inner">
           <div class="prose">
             <h2>Chi realizza il tuo sito</h2>
-            <p>Siamo 4 Web Lab, un’agenzia che progetta e sviluppa siti web per aziende e professionisti. Con questa offerta realizziamo siti vetrina assistiti dall’IA per attività di ogni settore, in tutta Italia.</p>
-            <a class="text-link" href={brandUrl + '/realizzazioni/'}>Scopri i lavori di 4 Web Lab <span aria-hidden="true">↗</span></a>
+            <p>Siamo <a href={brandUrl}>4 Web Lab</a>, un’agenzia digitale che progetta e sviluppa siti web per aziende e professionisti, gestisce campagne Google ADS e crea software su misura. Con questa offerta realizziamo siti web usando le migliori tecnologie IA unite alla nostra conoscenza tecnica di SEO, GEO e AEO per clienti in tutta Italia.</p>
           </div>
-          <figure class="agency-project">
-            <img src="/images/caso-studio-elisa-piovan.webp" alt="Homepage del sito di Elisa Piovan, con la presentazione del coaching e i pulsanti di contatto" width="1410" height="720" loading="lazy" decoding="async" />
-            <figcaption>
-              <a class="text-link" href={brandUrl + '/realizzazioni/realizzazione-sito-web-personal-trainer-elisa-piovan/'}>Il sito di Elisa Piovan <span aria-hidden="true">↗</span></a>
-            </figcaption>
+          <figure class="image-stack agency-project" data-image-reveal>
+            <img
+              src="/images/caso-studio-elisa-piovan.webp"
+              srcset="/images/caso-studio-elisa-piovan-640.webp 640w, /images/caso-studio-elisa-piovan.webp 1410w"
+              sizes="(max-width: 759px) calc(100vw - 32px), (max-width: 1295px) 46vw, 600px"
+              alt="Homepage del sito di Elisa Piovan, con la presentazione del coaching e i pulsanti di contatto"
+              width="1410" height="720" loading="lazy" decoding="async"
+            />
           </figure>
         </div>
       </section>
@@ -156,10 +160,9 @@ const structuredData = {
             <li>
               <span class="step" aria-hidden="true">3</span>
               <h3>Prepariamo il sito per la ricerca</h3>
-              <p>SEO e GEO sono incluse in tutti i pacchetti. Curiamo titoli, struttura dei contenuti e configurazione per facilitare la scoperta del sito su Google e nelle ricerche di ChatGPT.</p>
+              <p>SEO e GEO sono incluse in tutti i pacchetti. Curiamo titoli, struttura dei contenuti e configurazione per facilitare la scoperta del sito sulla IA di Google e nelle ricerche di ChatGPT.</p>
             </li>
           </ol>
-          <a class="text-link" href={brandUrl + '/blog/siti-web-creati-con-intelligenza-artificiale/'}>Leggi come 4 Web Lab usa l’IA per creare siti web <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -185,7 +188,7 @@ const structuredData = {
               </article>
             ))}
           </div>
-          <p class="package-note">Ogni pacchetto include un sito adatto anche a smartphone, SEO e GEO. <a href="#hosting">Vedi le spese di hosting e dominio</a>.</p>
+          <p class="package-note">Ogni pacchetto include anche ottimizzazione per cellulari e tablet, SEO e GEO.</p>
         </div>
       </section>
 
@@ -206,7 +209,7 @@ const structuredData = {
               <h3>Acquisto e configurazione del dominio</h3>
               <p class="hosting-price">14,99 € <span>+ IVA, su richiesta</span></p>
               <p>Puoi usare un dominio che possiedi già. Se te ne serve uno nuovo, possiamo acquistarlo e configurarlo su richiesta, intestandolo a te.</p>
-              <p>Il rinnovo del dominio è una voce separata. Il prezzo dipende dall’estensione e dal fornitore.</p>
+              <p>Il rinnovo del dominio è una voce separata. Il prezzo dipende dall’estensione (.com .it .net etc) e dal fornitore.</p>
             </div>
           </div>
           <p class="hosting-note">Tutti i prezzi sono IVA esclusa.</p>
@@ -223,7 +226,16 @@ const structuredData = {
               <div><dt>Testi e informazioni</dt><dd>Descrivi chi sei, cosa offri, come lavori e cosa ti chiedono più spesso i clienti. Aggiungi i recapiti e gli eventuali orari.</dd></div>
             </dl>
           </div>
-          <img class="materials-image" src="/images/foto-e-testi.webp" alt="Fotografie di un laboratorio artigiano, un portatile e un taccuino su un tavolo" width="920" height="690" loading="lazy" decoding="async" />
+          <figure class="image-stack materials-visual" data-image-reveal>
+            <img
+              class="materials-image"
+              src="/images/foto-e-testi.webp"
+              srcset="/images/foto-e-testi-640.webp 640w, /images/foto-e-testi.webp 920w"
+              sizes="(max-width: 759px) calc(100vw - 32px), (max-width: 1295px) 46vw, 590px"
+              alt="Fotografie di un laboratorio artigiano, un portatile e un taccuino su un tavolo"
+              width="920" height="690" loading="lazy" decoding="async"
+            />
+          </figure>
         </div>
       </section>
 
@@ -273,7 +285,7 @@ const structuredData = {
               <div hidden>
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
               </div>
-              <p class="privacy">Usiamo i tuoi dati per rispondere alla richiesta. L’invio passa tramite Web3Forms. <a href={brandUrl + '/privacy/'}>Informativa privacy</a>.</p>
+              <p class="privacy">Usiamo i tuoi dati per rispondere alla richiesta. L’invio passa tramite Web3Forms. <a href="/privacy/">Informativa privacy</a>.</p>
               <button class="button" type="submit">Invia la richiesta</button>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
@@ -296,6 +308,7 @@ const structuredData = {
           </div>
         </div>
       </section>
+      <LandingFaq />
     </main>
 
     <footer class="footer">
@@ -309,6 +322,7 @@ const structuredData = {
           <a href="#pacchetti">Pacchetti</a>
           <a href="#hosting">Hosting e dominio</a>
           <a href="#materiali">Cosa ci serve</a>
+          <a href="#faq">FAQ</a>
         </nav>
         <nav aria-label="Contatti">
           <h2>Contatti</h2>
@@ -318,12 +332,16 @@ const structuredData = {
         <nav aria-label="4 Web Lab e privacy">
           <h2>4 Web Lab</h2>
           <a href={brandUrl}>Sito dell’agenzia</a>
-          <a href={brandUrl + '/privacy/'}>Informativa privacy</a>
+          <a href="/privacy/">Informativa privacy</a>
+          <a href="/cookie/">Cookie policy</a>
+          <button class="cookie-settings" type="button" data-open-cookie-preferences>Preferenze cookie</button>
         </nav>
       </div>
     </footer>
 
+    <CookieBanner />
     <FormFeedback />
+    <script src="../scripts/landing-motion.js"></script>
     <script>
       const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
       menu?.querySelectorAll('a').forEach((link) => {

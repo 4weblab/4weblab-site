@@ -1,0 +1,23 @@
+---
+import PolicyLayout from '../../components/PolicyLayout.astro';
+import { analyticsCookieDays, analyticsCookies, preferenceKey, preferenceMonths } from '../../config/analytics.js';
+---
+<PolicyLayout title="Cookie policy">
+  <p>Questa informativa riguarda sitowebconia.4weblab.it. Spiega quali tecnologie di memorizzazione e misurazione usiamo e come cambiare la tua scelta.</p>
+  <h2>Tecnologie utilizzate</h2>
+  <dl>
+    <dt><code>{preferenceKey}</code></dt>
+    <dd>Memoria tecnica del browser (localStorage). Conserva la scelta sui cookie statistici e la data della scelta per {preferenceMonths} mesi.</dd>
+    <dt><code>{analyticsCookies[0]}</code></dt>
+    <dd>Cookie statistico di Google Analytics 4. Distingue i browser con un identificatore pseudonimo. Durata massima prevista di {analyticsCookieDays} giorni.</dd>
+    <dt><code>{analyticsCookies[1]}</code></dt>
+    <dd>Cookie statistico di Google Analytics 4. Conserva lo stato della sessione. Durata massima prevista di {analyticsCookieDays} giorni.</dd>
+  </dl>
+  <h2>Misurazione del traffico</h2>
+  <p>Con il tuo consenso Google Analytics 4 misura le visite e le pagine consultate. Prima dell’accettazione lo script di Google resta bloccato. Le funzioni pubblicitarie sono disattivate per questa landing. Il modulo di contatto viene gestito tramite Web3Forms quando lo invii.</p>
+  <h2>Modifica o revoca le preferenze</h2>
+  <p>Puoi riaprire il pannello in qualsiasi momento qui o dal piè di pagina. La revoca interrompe la misurazione su questo sito e rimuove i cookie Analytics della landing. Puoi anche gestire i dati già salvati dalle impostazioni del browser.</p>
+  <button class="button button-outline" type="button" data-open-cookie-preferences>Gestisci le preferenze cookie</button>
+  <h2>Riferimenti</h2>
+  <p>Consulta anche l’<a href="/privacy/">informativa privacy</a>, le <a href="https://policies.google.com/privacy?hl=it">norme sulla privacy di Google</a> e le <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876">linee guida del Garante Privacy</a>.</p>
+</PolicyLayout>

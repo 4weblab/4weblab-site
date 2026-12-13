@@ -1,0 +1,45 @@
+---
+import '../styles/landing.css';
+import '../styles/policies.css';
+import CookieBanner from './CookieBanner.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | 4 Web Lab</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <header class="policy-header">
+      <div class="shell policy-header__inner">
+        <a class="brand" href="/" aria-label="4 Web Lab, torna alla landing"><img src="/4weblab-logo-header.svg" alt="" width="240" height="88" /></a>
+        <a href="/">Torna alla landing</a>
+      </div>
+    </header>
+    <main id="contenuto" class="policy" tabindex="-1">
+      <h1>{title}</h1>
+      <slot />
+    </main>
+    <footer class="footer">
+      <nav class="shell policy-footer" aria-label="Informative e preferenze">
+        <a href="/">Sito Web con IA</a>
+        <a href="/privacy/">Informativa privacy</a>
+        <a href="/cookie/">Cookie policy</a>
+        <button class="cookie-settings" type="button" data-open-cookie-preferences>Preferenze cookie</button>
+      </nav>
+    </footer>
+    <CookieBanner />
+  </body>
+</html>
