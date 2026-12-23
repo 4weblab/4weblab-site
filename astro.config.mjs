@@ -12,8 +12,10 @@ const november23UpdatedPages = new Set([
   '/realizzazioni/realizzazione-sito-web-personal-trainer-elisa-piovan/',
 ]);
 const pageDates = new Map([
-  ['/', '2026-12-09'],
-  ['/creazione-siti-web/', '2026-12-21'],
+  ['/', '2026-12-23'],
+  ['/chi-siamo/', '2026-12-23'],
+  ['/creazione-siti-web/', '2026-12-23'],
+  ['/realizzazioni-portfolio/', '2026-12-23'],
   ['/blog/', '2026-12-02'],
   ['/cookie/', '2026-10-02'],
   ...[
