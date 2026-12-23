@@ -1,4 +1,5 @@
 ---
+import { adsBudget } from '../config/commercial';
 import HubHero from './HubHero.astro';
 import copyData from '../data/service-copy.json';
 import ResponsiveImage from './ResponsiveImage.astro';
@@ -83,7 +84,7 @@ const managementList = managementBlocks.findIndex(block => block.startsWith('<ul
         <h3>Cosa comprende il <i>preventivo Google Ads?</i></h3>
       </div>
       <div class="google-prose">
-        <p>Il preventivo distingue il costo del nostro servizio dal budget destinato agli annunci. La spesa pubblicitaria viene concordata con te e pagata direttamente a Google attraverso il tuo account.</p>
+        <p>{adsBudget}</p>
         <p>Valutiamo l'investimento in base ai servizi che vuoi promuovere, alle zone in cui operi e alla concorrenza. Eventuali interventi sul sito o la realizzazione di una landing page vengono preventivati separatamente.</p>
       </div>
     </div>

@@ -1,4 +1,5 @@
 ---
+import { packages } from '../features/sito-web-economico/offer';
 import ServicePage from '../components/ServicePage.astro';
 import '../styles/company-service.css';
 import '../styles/padova-studio.css';
@@ -27,7 +28,7 @@ const { localCompany } = Astro.props;
           <p>Se avete bisogno di un sito professionale con un investimento contenuto, possiamo realizzarlo con l’ausilio dell’intelligenza artificiale.</p>
           <p>Ogni sito viene controllato e perfezionato da 4 Web Lab prima della pubblicazione.</p>
         </div>
-        <a href="/sito-web-economico/">Scopri i siti web economici da 149€</a>
+        <a href="/sito-web-economico/">Scopri i siti web economici da {packages[0].price}€</a>
       </div>
       <div>
         <div class="service-print"><img src="/images/home-test/campagne-google-800.webp" loading="lazy" decoding="async" alt="" /></div>

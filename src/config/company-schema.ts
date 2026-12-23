@@ -1,5 +1,5 @@
 import type { LocalCompany } from './local-company';
-import copy from '../data/service-copy.json';
+import { serviceCopy as copy } from './commercial';
 import { pageMetadata } from './service-metadata';
 import { SITE } from './site';
 

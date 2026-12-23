@@ -9,7 +9,7 @@ import { sitePath } from '../config/site';
 const title = 'Portfolio siti web e applicazioni su misura | 4 Web Lab Padova';
 const description = 'Esplora il portfolio di 4 Web Lab. Naviga siti web professionali e prova applicazioni aziendali su misura attraverso sei progetti dimostrativi interattivi.';
 const heading = 'Siti web e applicazioni su misura';
-const intro = 'Quattro siti web e due applicazioni dimostrative. Le aziende, i nomi e i dati di questi esempi sono di fantasia.';
+const intro = 'In questa sezione potete dare uno sguardo a come 4 Web Lab possa realizzare il sito della vostra azienda o del vostro studio. Sono anche presenti due dimostrazioni di applicazioni su misura, studiate e realizzate per scopi precisi e sulla base di specifiche richieste.';
 const projects: { name: string; type: string; pages?: number; text: string; image: string; href: string }[] = [
   { name: 'Garda Robotics', type: 'One page estesa', pages: 1, text: 'Rivenditore e installatore di robot tagliaerba sul Lago di Garda. Showroom a 360°, confronto tra modelli e configuratore 3D con preventivo.', image: 'garda-robotics.webp', href: '/portfolio/garda-robotics/' },
   { name: 'AÏDA Interiors', type: 'Sito vetrina', pages: 3, text: 'Studio milanese di architettura e interior design. Nove progetti da esplorare su una parete fotografica e un percorso per raccontare allo studio la propria idea di spazio.', image: 'aida-interiors.webp', href: '/portfolio/aida-interiors/' },
@@ -81,7 +81,7 @@ const structuredData = [
                 <small>{type}{pages && ' · ' + pages + (pages === 1 ? ' pagina' : ' pagine')}</small>
                 <h2>{name}</h2>
                 <p>{text}</p>
-                {href ? <a href={href} target="_blank" rel="noopener noreferrer">{pages ? 'Visita il sito' : 'Prova l’applicazione'} ↗</a>
+                {href ? <a href={href} rel="noopener noreferrer">{pages ? 'Visita il sito' : 'Prova l’applicazione'} ↗</a>
                   : <span>{pages ? 'Sito in preparazione' : 'Applicazione in preparazione'}</span>}
               </div>
             </article>
@@ -90,6 +90,19 @@ const structuredData = [
       </ol>
     </main>
     <SiteFooter />
+    <script>
+      const links = document.querySelectorAll<HTMLAnchorElement>('.projects a');
+      const touch = matchMedia('(pointer: coarse)');
+      // Anche con mouse o trackpad, i tablet devono mantenere la stessa scheda.
+      const mobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      function updateTargets() {
+        const target = mobileDevice || touch.matches ? '_self' : '_blank';
+        links.forEach(link => { link.target = target; });
+      }
+      updateTargets();
+      touch.addEventListener('change', updateTargets);
+    </script>
   </body>
 </html>
 <style>

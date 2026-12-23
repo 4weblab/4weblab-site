@@ -29,7 +29,6 @@
 .company-direction h2 + .studio-text { margin-top: 30px; }
 .company-direction h3 + .studio-text { margin-top: 18px; }
 
-.company-direction .studio-intro:has(.studio-work) { padding-bottom: 0; }
 .studio-pair, .studio-after, .process-intro, .process-story, .scope-pair {
   display: grid;
   align-items: center;
@@ -37,34 +36,6 @@
   gap: var(--studio-gap);
 }
 .studio-intro h2 { max-width: 16ch; }
-.studio-work {
-  display: flex;
-  align-items: center;
-  gap: 36px;
-  margin-top: calc(var(--studio-space) * .66);
-  border-top: 1px solid var(--line);
-  padding-block: 34px;
-  font-size: 17px;
-}
-.studio-work > span { margin-right: auto; color: var(--muted); }
-.studio-work a {
-  display: inline-flex;
-  align-items: center;
-  gap: .6em;
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 600;
-}
-.studio-work a span {
-  display: grid;
-  place-items: center;
-  width: 1.9em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #e6e6e0;
-  transition: background-color .25s, transform .4s var(--ease-out);
-}
-.studio-work a:is(:hover, :focus-visible) span { background: var(--lime); transform: translate(2px,-2px); }
 
 /* Il rifacimento */
 .studio-refit {
@@ -300,7 +271,6 @@
   .company-direction .studio-pair h2 { margin-bottom: 22px; }
   .studio-pair .studio-text p + p { order: 1; }
   .studio-pair .studio-demo { margin-block: 34px 16px; }
-  .studio-work { gap: 20px; font-size: 16px; }
   .refit-photo { position: relative; inset: auto; height: clamp(280px, 51vw, 440px); }
   .refit-photo::after { background: linear-gradient(transparent 48%, var(--ink) 99%); }
   .company-direction .refit-copy { margin: -38px 0 0; width: auto; max-width: none; padding-block: 0 var(--studio-space); }
@@ -326,9 +296,6 @@
   .company-direction h2 { font-size: clamp(32px, 8.6vw, 42px); line-height: 1.09; }
   .company-direction h2 + .studio-text { margin-top: 22px; }
   .studio-text { line-height: 1.57; }
-  .studio-work { gap: 14px 22px; padding-block: 24px; flex-wrap: wrap; font-size: 15px; }
-  .studio-work > span { flex-basis: 100%; }
-  .studio-work a { min-height: 42px; }
   .refit-photo { height: 70vw; }
   .process-intro { gap: 20px; }
   .process-story ol, .scope-pair { grid-template-columns: minmax(0, 1fr); }
@@ -373,5 +340,5 @@
 @keyframes phase-mark { from { transform: rotate(-4deg) scaleX(.05); } }
 @keyframes studio-enter { from { transform: translateY(28px); opacity: .35; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .process-photos img, .process-index i, .studio-work a span, .company-direction .copy-faq summary span { transition: none; }
+  .process-photos img, .process-index i, .company-direction .copy-faq summary span { transition: none; }
 }

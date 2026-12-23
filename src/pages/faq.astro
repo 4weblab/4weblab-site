@@ -1,4 +1,6 @@
 ---
+import { companyHostingPrice, landingDays, packagePrices } from '../config/commercial';
+import { managedHostingPrice } from '../features/sito-web-economico/offer';
 import '../styles/global.css';
 import SeoHead from '../components/SeoHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -16,7 +18,7 @@ const groups = [
   ] },
   { label: "Presenza online", title: "Siti web su misura<br /><em>ed economici</em>", questions: [
     ["Che differenza c’è tra un sito economico e uno su misura?","Per un sito semplice puoi scegliere l’offerta da una, tre o cinque pagine. Usiamo l’IA per lo sviluppo e controlliamo e perfezioniamo ogni sito prima della pubblicazione. Se ti servono un catalogo, più lingue o sezioni che vuoi aggiornare in autonomia, valutiamo con te un progetto su misura."],
-    ["Quanto costa un sito web economico?","La realizzazione costa 149 € per una pagina, 199 € per tre pagine e 299 € per cinque pagine, IVA esclusa. Paghi la realizzazione una sola volta. L’eventuale gestione di dominio e hosting ha un prezzo annuale separato."],
+    ["Quanto costa un sito web economico?",`La realizzazione costa ${packagePrices}, IVA esclusa. Paghi la realizzazione una sola volta. L’eventuale gestione di dominio e hosting ha un prezzo annuale separato.`],
     ["Potete intervenire su un sito realizzato da altri?","Prima controlliamo come è costruito il sito e quali accessi hai a disposizione. Se basta una modifica mirata, ti spieghiamo come intervenire. Se occorre rifarlo, decidiamo quali contenuti recuperare e quali indirizzi conservare o reindirizzare."],
     ["Devo preparare io testi e fotografie?","Possiamo partire da brochure, schede tecniche, fotografie e appunti. Se mancano materiali, concordiamo nel preventivo cosa produrre direttamente, anche con l’aiuto dell’IA, e quando coinvolgere un professionista. Tu verifichi che i testi descrivano correttamente la tua attività."],
     ["Quando potrò vedere il sito su misura?","Prima ti inviamo una proposta grafica. Poi ti mostriamo una versione in cui puoi già navigare tra alcune pagine. Raccogliamo le tue osservazioni, completiamo lo sviluppo e verifichiamo il sito su computer e smartphone. Lo pubblichiamo dopo la tua conferma."],
@@ -24,7 +26,7 @@ const groups = [
   { label: "Campagne e promozioni", title: "Landing page<br /><em>e Google Ads</em>", questions: [
     ["Per una campagna mi serve una landing page?","Dipende da dove arriva chi clicca sull’annuncio. Se la pagina esistente spiega già l’offerta e permette di chiedere un preventivo facilmente, possiamo usarla. Se rimanda a molti servizi diversi, può convenire una pagina dedicata alla singola proposta."],
     ["Posso commissionarvi solo la landing page?","Sì, anche se gestisci gli annunci in autonomia o con un’altra agenzia. Possiamo pubblicare la pagina sul tuo sito, se la configurazione lo permette, oppure realizzarla come progetto indipendente."],
-    ["Quanto tempo serve per realizzare una landing page?","Indicativamente da 14 a 28 giorni. Per stimare i tempi del tuo progetto valutiamo i contenuti da preparare, le funzionalità richieste e gli eventuali collegamenti con altri strumenti."],
+    ["Quanto tempo serve per realizzare una landing page?",`Indicativamente da ${landingDays.min} a ${landingDays.max} giorni. Per stimare i tempi del tuo progetto valutiamo i contenuti da preparare, le funzionalità richieste e gli eventuali collegamenti con altri strumenti.`],
     ["A chi pago gli annunci e cosa comprende la gestione di Google Ads?","Paghi gli annunci direttamente a Google tramite il tuo account. Concordiamo il budget in base ai servizi da promuovere, alle zone e alla concorrenza. Il nostro servizio iniziale comprende la configurazione e il primo mese di gestione e ottimizzazione dalla pubblicazione degli annunci."],
     ["Ho già una campagna attiva. Potete verificare come sta andando?","Sì. Ci autorizzi ad accedere al tuo account, che resta tuo. Prima di modificare la campagna esaminiamo lo storico, le ricerche che attivano gli annunci, la spesa e le richieste registrate."],
     ["Come capisco se i contatti ricevuti sono utili?","Nel report mensile trovi la spesa, le azioni registrate e gli interventi effettuati. Un clic sul numero di telefono, per esempio, non dice se la chiamata è andata a buon fine. Il tuo riscontro ci aiuta a capire quali annunci portano richieste pertinenti e dove conviene intervenire."],
@@ -39,7 +41,7 @@ const groups = [
   ] },
   { label: "Gestione del sito", title: "Dominio, hosting<br /><em>e assistenza</em>", questions: [
     ["Posso mantenere dominio, hosting ed email aziendale?","Nella maggior parte dei casi sì. Verifichiamo che l’hosting sia adatto al progetto e pianifichiamo il passaggio tenendo conto delle caselle email già attive. Se serve cambiare fornitore, ne parliamo prima della pubblicazione."],
-    ["Quanto costano dominio e hosting gestiti da 4 Web Lab?","Per un sito su misura il servizio facoltativo costa 99,90 € + IVA all’anno. Per un sito economico o una landing page che richiede dominio e hosting dedicati, la tariffa è di 49,90 € + IVA all’anno. Il dominio resta intestato a te."],
+    ["Quanto costano dominio e hosting gestiti da 4 Web Lab?",`Per un sito su misura il servizio facoltativo costa ${companyHostingPrice} + IVA all’anno. Per un sito economico o una landing page che richiede dominio e hosting dedicati, la tariffa è di ${managedHostingPrice} + IVA all’anno. Il dominio resta intestato a te.`],
     ["Posso aggiornare testi, immagini e news in autonomia?","Sì. Per un sito su misura concordiamo prima dello sviluppo quali sezioni vuoi gestire. Prepariamo gli strumenti necessari e ti mostriamo come usarli con una breve formazione."],
     ["Se dopo la pubblicazione ho bisogno di modifiche, come funziona?","Con la tua approvazione e la pubblicazione si conclude il progetto del sito. Restiamo disponibili per aggiornamenti e nuove pagine. Se le richieste sono occasionali valutiamo i singoli interventi. Se sono frequenti, possiamo concordare un canone annuale."],
     ["Se cambio fornitore posso trasferire il sito?","Sì. Il dominio è intestato a te e ti consegniamo i sorgenti e i materiali necessari per trasferire il sito. Se gestiamo noi l’hosting, l’accesso tecnico al pannello del server può restare a 4 Web Lab."],

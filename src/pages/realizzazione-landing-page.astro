@@ -9,13 +9,11 @@ import { SITE, sitePath } from '../config/site';
 import LandingPreview from '../features/landing-page/LandingPreview.astro';
 import ConversionPaths from '../features/landing-page/ConversionPaths.astro';
 
-import { managedHostingPrice } from '../features/sito-web-economico/offer';
+import { landingDelivery as delivery, landingHosting as hosting } from '../config/commercial';
 
 const name = 'Realizzazione landing page per campagne e promozioni';
 const title = name + ' | 4 Web Lab Padova';
 const description = 'Realizziamo landing page per campagne Google Ads, lancio di prodotti, offerte ed eventi. Curiamo testi, design, sviluppo e monitoraggio delle conversioni.';
-const hosting = `Se servono un dominio e un hosting gestiti da noi, il costo è di ${managedHostingPrice} + IVA all’anno.`;
-const delivery = 'Per realizzare una landing page occorrono indicativamente dai 14 ai 28 giorni.';
 const pageUrl = sitePath('/realizzazione-landing-page/');
 const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Landing page' }];
 const imageRoot = '/images/landing-page';

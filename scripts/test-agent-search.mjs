@@ -75,7 +75,7 @@ for (const { path, query, expected } of cases) {
 
 test('Corpus, documentation and HTTP boundaries', async () => {
   const stored = Object.values(artifact.serialized.storedFields);
-  assert.deepEqual(new Set(stored.map(({ kind }) => kind)), new Set(['home', 'service', 'local']));
+  assert.deepEqual(new Set(stored.map(({ kind }) => kind)), new Set(['home', 'service', 'portfolio', 'local']));
   assert.ok(stored.every(({ url }) => !/\/(?:blog\/|faq(?:[-/]))/.test(new URL(url).pathname)));
 
   for (const path of ['/blog/', '/faq/']) {
@@ -116,5 +116,70 @@ test('The shared website service ranks first for each customer type', async () =
     assert.equal(response.status, 200);
     const firstResult = (await response.text()).split(/^## /m)[1] ?? '';
     assert.match(firstResult, /\]\(https:\/\/4weblab\.it\/creazione-siti-web\/(?:#[^)]+)?\)/, query);
+  }
+});
+
+test('Service searches return the matching offer and exclude unrelated cities and demo sites', async () => {
+  for (const [query, expected] of [
+    ['sito web economico', '/sito-web-economico/'],
+    ['siti web economici a Padova', '/sito-web-economico/'],
+    ['portfolio', '/realizzazioni-portfolio/'],
+    ['applicazioni dimostrative', '/realizzazioni-portfolio/'],
+    ['Ritmo', '/realizzazioni-portfolio/'],
+    ['hosting sito web su misura', '/creazione-siti-web/'],
+    ['hosting sito web economico', '/sito-web-economico/'],
+    ['hosting landing page', '/realizzazione-landing-page/'],
+    ['tempi di consegna landing page', '/realizzazione-landing-page/'],
+    ['software gestionali su misura', '/software-su-misura/'],
+    ['Google Ads', '/pubblicita-su-google/'],
+  ]) {
+    const text = await (await request(searchUrl(query))).text();
+    const first = text.split(/^## /m)[1];
+    assert.ok(first?.includes('](' + canonicalOrigin + expected), query + '\n' + first);
+    if (query.startsWith('hosting')) assert.match(first, /€/, query);
+    if (query.startsWith('tempi')) assert.match(first, /giorni/, query);
+    if (!query.includes('Padova')) assert.doesNotMatch(text, /\/creazione-siti-web-[a-z-]+\//);
+    assert.doesNotMatch(text, /\/portfolio\//);
+  }
+});
+
+test('llms.txt links and commercial details match the published HTML and search excerpts', async () => {
+  const file = preview ? await (await fetch(preview + '/llms.txt')).text() : await readFile('dist/llms.txt', 'utf8');
+  assert.match(file, /^# 4 Web Lab/);
+  assert.doesNotMatch(file, /{{|undefined|NaN|rb-snc\.it|elitrainer\.it/);
+  for (const [, href] of file.matchAll(/\]\(([^)]+)\)/g)) {
+    const { origin, pathname, hash } = new URL(href);
+    assert.equal(origin, canonicalOrigin);
+    if (pathname === '/.well-known/search-help') continue;
+    if (pathname.endsWith('.txt') || pathname.endsWith('.xml')) {
+      if (!preview) await readFile('dist' + pathname);
+      continue;
+    }
+    const $ = load(await getHtml(pathname));
+    assert.equal($('link[rel=canonical]').attr('href'), origin + pathname);
+    if (hash) assert.equal($(hash).length, 1, href);
+  }
+  const clean = text => text.replace(/\s+/g, ' ').trim();
+  const eco = load(await getHtml('/sito-web-economico/'));
+  const faq = load(await getHtml('/faq/'));
+  const faqText = clean(faq('main').text());
+  const packages = eco('.page-choice').toArray();
+  assert.ok(packages.length);
+  for (const option of packages) {
+    const label = eco(option).find('.plan-size').text();
+    const price = clean(eco(option).find('.choice-price').text());
+    const days = eco(option).find('.plan-time').text().replace('Consegna in ', '');
+    const query = 'quanto costa un sito web economico da ' + label;
+    const first = (await (await request(searchUrl(query))).text()).split(/^## /m)[1];
+    assert.ok(clean(first).includes(label + ' · ' + price + ' · Consegna in ' + days), first);
+    const item = price.replace(',00', '') + ' per ' + label;
+    assert.ok(clean(file).includes(item) && faqText.includes(item), item);
+    assert.ok(clean(file).includes(days + ' per ' + label), days);
+  }
+  for (const [path, selector] of [['/creazione-siti-web/', '.hosting-rate strong'], ['/sito-web-economico/', '.eco-annual strong']]) {
+    const $ = load(await getHtml(path));
+    const rate = clean($(selector).first().text());
+    assert.match(rate, /\d+,\d\d €/);
+    assert.ok(clean(file).includes(rate) && faqText.includes(rate), rate);
   }
 });

@@ -19,10 +19,16 @@ const equivalents = {
   creazione: 'realizzazione',
   gestionali: 'gestionale',
   siti: 'sito',
+  economici: 'economico',
+  tempi: 'tempo',
+  tempistiche: 'tempo',
+  prezzo: 'costo',
+  costa: 'costo',
+  pagina: 'pagine',
 };
 
 function processTerm(term) {
-  return !stopwords.has(term) && term.length > 1 ? (Object.hasOwn(equivalents, term) ? equivalents[term] : term) : null;
+  return !stopwords.has(term) && (term.length > 1 || /^\d$/.test(term)) ? (Object.hasOwn(equivalents, term) ? equivalents[term] : term) : null;
 }
 
 const indexOptions = {
@@ -45,7 +51,7 @@ function includesPhrase(terms, phrase) {
 function localTopic(tokens) {
   const subject = tokens.join(' ');
   // These services are covered in the dedicated sections of each area page.
-  if (/\b(?:perizia|chatgpt|openai|landing)\b/u.test(subject)) return '';
+  if (/\b(?:perizia|chatgpt|openai|landing|economic[oi]|low cost|ia)\b/u.test(subject)) return '';
   if (/\b(?:google ads|annunci google|pubblicita (?:su )?google)\b/u.test(subject)) return 'google-ads';
   if (/\b(?:software|gestional[ei]|(?:web app|applicazion[ei] web) su misura)\b/u.test(subject)) {
     return 'software-gestionale';
@@ -67,6 +73,14 @@ export function loadSearch(serialized, locations) {
     const allTerms = [...new Set(tokenize(withoutBrand).map(processTerm).filter(Boolean))];
     const topicTerms = allTerms.filter((term) => !locationTokens.has(term));
     const searchTerms = topicTerms.length ? topicTerms : allTerms;
+    const hosting = searchTerms.includes('hosting') || searchTerms.includes('dominio');
+    const delivery = searchTerms.some(term => ['giorni', 'tempo', 'consegna'].includes(term));
+    const plan = withoutBrand.match(/\b(\d+)\s+pagin[ae]\b/)?.[1];
+    const context = hosting || delivery || searchTerms.includes('costo') || plan;
+    const offer = !context ? '' :
+      searchTerms.includes('landing') ? '/realizzazione-landing-page/' :
+      /\b(economic[oi]|ia|low cost)\b/.test(withoutBrand) ? '/sito-web-economico/' :
+      /\b(su misura|aziendal[ei]|professional[ei])\b/.test(withoutBrand) && (hosting || searchTerms.includes('sito')) ? '/creazione-siti-web/' : '';
     if (!searchTerms.length && !brandIntent) return [];
 
     const brandOnly = searchTerms.length === 0;
@@ -81,7 +95,7 @@ export function loadSearch(serialized, locations) {
       if (hit.queryTerms.length < minimumMatches || (brandOnly && hit.kind !== 'home')) return [];
 
       const localMatch = mentionedLocations.some((location) => includesPhrase(tokenize(hit.location ?? ''), location));
-      if (mentionedLocations.length && hit.kind === 'local' && !localMatch) return [];
+      if (hit.kind === 'local' && !localMatch) return [];
       if (mentionedLocations.length && !topicTerms.length && !localMatch) return [];
 
       const coverage = hit.queryTerms.length / searchTerms.length;
@@ -91,14 +105,21 @@ export function loadSearch(serialized, locations) {
       const passageCoverage = passageMatches / searchTerms.length;
       const titleMatches = searchTerms.filter((term) => title.has(term)).length / searchTerms.length;
       let rank = hit.score * coverage * (1 + passageCoverage * 0.85 + titleMatches * 0.12);
+      if (offer && hit.url.endsWith(offer)) rank *= 3;
+      if (plan && !hosting && hit.content.startsWith(plan + ' pagin') && hit.content.includes('€')) rank *= 6;
+      // Prefer excerpts that actually answer the question over incidental mentions.
+      if (hosting) {
+        if (!passage.has('hosting') && !passage.has('dominio')) rank *= 0.08;
+        else if (hit.content.includes('€')) rank *= 2;
+      }
+      if (delivery && passage.has('giorni')) rank *= 4;
 
       const knownLocalTopic = localMatch && requestedTopic && hit.topic === requestedTopic;
       if (knownLocalTopic && passageMatches >= Math.min(2, searchTerms.length)) rank *= 5;
-      if (hit.kind === 'service' && hit.aliases.split(' | ').some((alias) =>
+      if (['service', 'portfolio'].includes(hit.kind) && hit.aliases.split(' | ').some((alias) =>
         tokenize(alias).length > 1 && includesPhrase(tokens, tokenize(alias)))) {
         rank *= 1.3;
       }
-      if (!mentionedLocations.length && hit.kind === 'local') rank *= 0.65;
       if (brandIntent && hit.kind === 'home') {
         const asksOverview = topicTerms.includes('servizi') || topicTerms.includes('offerta');
         rank *= asksOverview ? 3.2 : 1.15;

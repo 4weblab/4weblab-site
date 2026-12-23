@@ -1,32 +1,43 @@
-# 4 Web Lab
+# {{name}}
 
-> 4 Web Lab è lo studio web di Carlo Fullin con sede a Legnaro, in provincia di Padova, Veneto, Italia. Realizza e rifà siti web professionali, sviluppa landing page e gestionali su misura e gestisce campagne pubblicitarie.
+> {{description}} Si occupa anche di landing page e campagne Google Ads.
 
-Lo studio serve aziende, professionisti e attività a Legnaro, a Padova e in tutta la provincia di Padova. Segue anche clienti da remoto in tutta Italia, compresa la gestione di campagne Google Ads. Le pagine dei singoli servizi descrivono modalità di lavoro e condizioni.
+Lo studio di Carlo Fullin segue clienti a Padova e provincia e lavora da remoto in tutta Italia.
 
-## Servizi principali
+## Siti web e rifacimento
 
-- [Creazione e rifacimento di siti web professionali](https://4weblab.it/creazione-siti-web/): Pagine, testi, design, sviluppo e recupero dei materiali dal sito esistente su preventivo. Il dominio resta intestato al cliente. Dominio e hosting gestiti sono facoltativi a 99,90 € + IVA all’anno. Aggiornamenti e modifiche si concordano a parte.
-- [Sito web economico](https://4weblab.it/sito-web-economico/) con sviluppo assistito da IA e verifica professionale.
-- [Software e gestionali personalizzati per aziende](https://4weblab.it/software-su-misura/): Gestionali e applicazioni web per clienti e preventivi, commesse, prenotazioni, pratiche, calcoli e aree riservate. 4 Web Lab valuta importazione dei dati e collegamenti con i programmi esistenti. Clarity è un esempio dimostrativo.
-- [Realizzazione landing page](https://4weblab.it/realizzazione-landing-page/): Struttura, testi, design e sviluppo di pagine per campagne, offerte e lanci di prodotto. Disponibile anche da remoto in tutta Italia.
-- [Gestione campagne Google Ads in tutta Italia](https://4weblab.it/pubblicita-su-google/): Configurazione di nuove campagne e gestione di campagne esistenti sulla rete di ricerca. Il preventivo distingue il lavoro di configurazione e gestione dalla spesa per gli annunci nell’account del cliente.
+- [Creazione di siti web professionali]({{origin}}/creazione-siti-web/): per presentare l’azienda, descrivere le singole lavorazioni o pubblicare un catalogo. Il preventivo dipende da pagine, contenuti, lingue, funzioni e materiali da recuperare. Prima di rifare un sito esistente valutiamo se basta un intervento mirato.
+- [Dominio, hosting e trasferimento del sito su misura]({{origin}}/creazione-siti-web/#hosting): la gestione di dominio e hosting è facoltativa e costa {{companyHosting}} + IVA all’anno. {{ownership}}
+- [Sito web economico con IA]({{origin}}/sito-web-economico/): sito vetrina sviluppato con l’aiuto dell’IA e verificato da 4 Web Lab. I pacchetti riguardano siti di presentazione e non comprendono la vendita online.
+- [Pacchetti per il sito economico]({{origin}}/sito-web-economico/#pacchetti): {{plans}}
+- [Hosting del sito economico]({{origin}}/sito-web-economico/#hosting): {{economyHosting}}
 
-## Progetti e approfondimenti
+## Landing page e pubblicità su Google
 
-- [Portfolio](https://4weblab.it/realizzazioni-portfolio/) con quattro siti e due applicazioni dimostrative di fantasia.
-- [Sito di R.B. s.n.c.](https://rb-snc.it/): Sito di un’impresa di Cittadella, riorganizzato per presentare le lavorazioni e facilitare la richiesta di preventivo.
-- [Sito di Elisa Piovan](https://elitrainer.it/): Sito per una personal trainer, con un quiz per orientarsi tra i percorsi e contatto via WhatsApp.
-- [Blog](https://4weblab.it/blog/): Guide pratiche su siti web, SEO, privacy e intelligenza artificiale.
-- [Domande frequenti](https://4weblab.it/faq/): Siti web, landing page, campagne Google Ads e software su misura. Preventivi, tempi, dominio, hosting e assistenza.
+- [Landing page]({{origin}}/realizzazione-landing-page/): per promuovere un prodotto, un evento o un’offerta e misurare le richieste ricevute. {{delivery}} {{landingHosting}}
+- [Avvio di una campagna Google Ads]({{origin}}/pubblicita-su-google/#avvio-google-ads): {{setup}}
+- [Gestione mensile di Google Ads]({{origin}}/pubblicita-su-google/#gestione-google-ads): {{report}} {{budget}}
 
-## Contatti e informazioni legali
+## Software gestionali e applicazioni web
 
-- [Contatti](https://4weblab.it/contatti/): Canali per informazioni, preventivi e richieste di progetto. Email info@4weblab.it, telefono e WhatsApp +39 351 465 6042.
-- [Privacy policy](https://4weblab.it/privacy/): Informativa sul trattamento dei dati personali.
-- [Cookie policy](https://4weblab.it/cookie/): Informazioni su cookie, analisi e consenso.
+- [Software su misura]({{origin}}/software-su-misura/): per gestire clienti, preventivi, prenotazioni, pratiche, lavorazioni, calcoli e accessi riservati. Il progetto parte dalle attività dei reparti e dai dati da condividere. Importazione dei dati e collegamenti ai programmi esistenti si valutano caso per caso.
+
+## Metodo, esempi e preventivi
+
+- [Come lavoriamo]({{origin}}/#metodo): primo confronto sugli obiettivi, proposta e verifica prima della consegna. Per un sito web mostriamo una proposta grafica e una versione parzialmente navigabile prima della pubblicazione.
+- [Portfolio]({{origin}}/realizzazioni-portfolio/): quattro siti e due applicazioni dimostrative con aziende e dati di fantasia. Le applicazioni consentono di provare la pianificazione della produzione e la preparazione di preventivi.
+- [Domande frequenti]({{origin}}/faq/): cosa preparare per il preventivo, spese iniziali e ricorrenti, aggiornamenti, assistenza e proprietà del dominio.
+- [Contatti]({{origin}}/contatti/): per una valutazione descrivi l’attività, l’obiettivo e, se presente, il sito attuale. Email {{email}}. Telefono e WhatsApp {{phone}}.
+
+## Approfondimenti
+
+{{articles}}
 
 ## Optional
 
-- [Sitemap XML](https://4weblab.it/sitemap.xml): URL canonici segnalati ai motori di ricerca.
-- [Robots.txt](https://4weblab.it/robots.txt): Regole di accesso per crawler, inclusi i crawler IA.
+- [Ricerca per agenti]({{origin}}{{help}}): istruzioni per cercare nei servizi, nel portfolio e nelle pagine territoriali. Le risposte contengono estratti e collegamenti alle fonti.
+- [Tutti gli articoli]({{origin}}/blog/)
+- [Privacy]({{origin}}/privacy/)
+- [Cookie]({{origin}}/cookie/)
+- [Sitemap XML]({{origin}}/sitemap.xml)
+- [Regole per i crawler]({{origin}}/robots.txt)

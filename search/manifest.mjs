@@ -17,6 +17,17 @@ export const pages = [
     aliases: ['creazione siti web', 'realizzazione siti web', 'sviluppo siti web', 'siti web aziendali', 'sito web per aziende', 'sito web per PMI', 'siti web per negozi', 'sito web per negozi', 'sito per attività locale', 'sito per negozio fisico', 'siti web per professionisti', 'sito web per professionisti', 'sito per libero professionista', 'sito per studio professionale'],
   },
   {
+    path: '/sito-web-economico/',
+    kind: 'service',
+    aliases: ['sito web economico', 'sito economico', 'sito con IA', 'sito web con IA', 'sito low cost', 'sito vetrina economico'],
+    exclude: ['#altri-servizi'],
+  },
+  {
+    path: '/realizzazioni-portfolio/',
+    kind: 'portfolio',
+    aliases: ['portfolio', 'progetti', 'esempi di siti', 'demo applicazioni', 'applicazioni dimostrative'],
+  },
+  {
     path: '/realizzazione-landing-page/',
     kind: 'service',
     aliases: ['realizzazione landing page', 'pagina di atterraggio', 'landing page per campagne'],

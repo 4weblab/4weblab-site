@@ -1,4 +1,4 @@
-import copy from '../data/service-copy.json';
+import { serviceCopy as copy, companyHostingPrice } from './commercial';
 
 const base = copy.aziende;
 const paragraphs = (...lines: string[]) => lines.map(line => '<p>' + line + '</p>').join('');
@@ -110,7 +110,7 @@ export function localCompanyData(slug: string, city: string, locality: string) {
       },
       {
         question: 'Come vengono gestiti dominio e hosting?',
-        answer: 'Il dominio resta intestato a voi. Potete affidarci l’acquisto, la configurazione e la gestione tecnica di dominio e hosting a 99,90 € + IVA all’anno. Se avete già un dominio, possiamo collegarlo al sito. Potete anche scegliere il vostro fornitore e gestire tutto in autonomia.'
+        answer: `Il dominio resta intestato a voi. Potete affidarci l’acquisto, la configurazione e la gestione tecnica di dominio e hosting a ${companyHostingPrice} + IVA all’anno. Se avete già un dominio, possiamo collegarlo al sito. Potete anche scegliere il vostro fornitore e gestire tutto in autonomia.`
       },
       base.faqs[5], base.faqs[6]
     ],

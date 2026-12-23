@@ -69,7 +69,7 @@ function collectPassages($, main, page) {
 
     if (page.cards && node.is(page.cards)) {
       flush();
-      const label = cleanText(node.children('strong').text());
+      const label = cleanText(node.children('h3, strong').text());
       const text = cleanText(node.children('em').text());
       if (label && text) {
         headings.push({ text: label, fragment: sectionAnchor });
@@ -90,6 +90,15 @@ function collectPassages($, main, page) {
         text: [cleanText(node.prev('.section-context, .hero-location').text()), text].filter(Boolean).join(' › '),
         fragment: id || node.closest('[id]').attr('id') || '',
       });
+      return;
+    }
+
+    if (node.is('.page-choice')) {
+      flush();
+      const text = node.children('span').map((_, span) =>
+        cleanText($(span).contents().map((_, part) => $(part).text()).get().join(' '))).get();
+      add(text.join(' · '));
+      flush();
       return;
     }
 
