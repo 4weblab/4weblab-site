@@ -1,0 +1,288 @@
+---
+import { reviews, average, total, source } from '../data/home-reviews.json';
+
+const angles = [-2.7, 2, -1.6, 2.8, -2.2, 1.6, -1];
+const star = 'M12 1.5l3.16 6.72 7.34.95-5.39 5.13 1.38 7.2L12 17.97l-6.49 3.53 1.38-7.2L1.5 9.17l7.34-.95z';
+---
+
+<section id="recensioni" aria-labelledby="reviews-title" aria-roledescription="carosello">
+  <div class="wrap reviews-heading">
+    <h2 id="reviews-title">Apprezzati dai nostri clienti</h2>
+    <a href={source} target="_blank" rel="noopener noreferrer" aria-label={`${average} su 5, ${total} valutazioni su Google. Apri le recensioni`}>
+      ({average} <svg viewBox="0 0 24 24" aria-hidden="true"><path d={star} /></svg> su Google)
+    </a>
+  </div>
+  <div class="reviews-window">
+    <div class="reviews-track">
+      {reviews.map(({ name, stars, text }, i) => (
+        <div class="review-slot" style={`--angle:${angles[i % angles.length]}deg; --phase:${-1.6 * i}s`}>
+          <figure>
+            <figcaption>
+              <span class="initials" aria-hidden="true">{name.split(' ').map(part => part[0]).join('').toUpperCase()}</span>
+              <strong>{name}</strong>
+              <span class="stars" role="img" aria-label={`${stars} stelle su 5`}>
+                {Array.from({ length: 5 }, (_, n) => (
+                  <svg viewBox="0 0 24 24" class:list={{ empty: n >= stars }} aria-hidden="true"><path d={star} /></svg>
+                ))}
+              </span>
+            </figcaption>
+            <blockquote cite={source}><pre>{text}</pre></blockquote>
+          </figure>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  #recensioni {
+    --step: max(18%, clamp(360px, 28%, 440px));
+    background: var(--paper);
+    color: var(--ink);
+    padding-block: clamp(2rem, 3.5vw, 4rem) 1rem;
+    scroll-margin-top: var(--header-height);
+  }
+  .reviews-heading { text-align: center; }
+  #reviews-title { margin: 0; font-size: clamp(2.15rem, 3.8vw, 3.75rem); line-height: 1.07; }
+  .reviews-heading a {
+    display: inline-flex;
+    align-items: center;
+    gap: .28em;
+    margin-top: .6rem;
+    color: inherit;
+    text-decoration: none;
+    font: 700 clamp(1.05rem, 1.45vw, 1.35rem)/1.5 var(--sans);
+  }
+  .reviews-heading a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  svg { width: 1.1em; height: 1.1em; fill: #f5ac17; }
+  .reviews-window { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .ready .reviews-window { overflow: clip; }
+  .reviews-track { display: flex; padding-block: 3.25rem 3rem; }
+  .review-slot {
+    flex: 0 0 var(--step);
+    min-width: 0;
+    padding-inline: 1rem;
+    scroll-snap-align: start;
+  }
+  figure {
+    margin: 0 auto;
+    padding: 1.55rem;
+    border: 2px solid var(--lime);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 9px 22px #101a2d0b;
+    transform: rotate(var(--angle));
+    transition: transform 540ms cubic-bezier(.2,.8,.2,1), box-shadow 540ms ease;
+  }
+  .ready figure {
+    height: 18.5rem;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 1.15rem;
+    animation: drift 5.6s ease-in-out var(--phase) infinite;
+  }
+  @keyframes drift {
+    0%, 100% { translate: 0 -7px; }
+    50% { translate: 0 7px; }
+  }
+  #recensioni.still figure { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) {
+    .review-slot figure:hover {
+      transform: rotate(0deg);
+      animation-play-state: paused;
+      box-shadow: 0 12px 28px #101a2d18;
+    }
+  }
+  figcaption {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    gap: .2rem .8rem;
+    align-items: center;
+    font: 700 1.16rem/1.2 var(--sans);
+    letter-spacing: -.025em;
+  }
+  .initials {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    height: 3rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--lime);
+    font-size: 1rem;
+  }
+  .stars { display: flex; gap: .1rem; font-size: 1rem; }
+  .empty { fill: #dadde1; }
+  blockquote { margin: 0; min-height: 0; }
+  blockquote pre {
+    margin: 0;
+    height: 100%;
+    white-space: pre-wrap;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font: 400 1rem/1.52 var(--sans);
+    color: #263650;
+  }
+  @media (max-width: 1100px) {
+    #recensioni { --step: 50%; }
+    .review-slot { padding-inline: .9rem; }
+    figure { padding: 1.3rem; }
+  }
+  @media (max-width: 1100px), (any-pointer: coarse) {
+    .ready .reviews-window { touch-action: pan-y pinch-zoom; }
+  }
+  @media (max-width: 679px) {
+    #recensioni { --step: 100%; }
+    .review-slot { padding-inline: 1.25rem; }
+    .reviews-track { padding-block: 2.5rem; }
+    figure { max-width: 26rem; transform: rotate(calc(var(--angle) * .5)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #recensioni figure { animation: none; transform: none; transition: none; }
+    .ready .reviews-window { overflow-x: auto; touch-action: auto; }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('#recensioni')!;
+  const track = section.querySelector<HTMLElement>('.reviews-track')!;
+  const viewport = section.querySelector<HTMLElement>('.reviews-window')!;
+  const swipeLayout = matchMedia('(max-width: 1100px), (any-pointer: coarse)');
+  const mobile = matchMedia('(max-width: 679px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const touchHold = 8000;
+  const slide = 720;
+  const quotes = Array.from(track.querySelectorAll('blockquote pre'), node => ({
+    node, original: node.textContent ?? '',
+  }));
+
+  // Measure after font loading and resizing. Never edit the original review.
+  function fitQuotes() {
+    for (const { node, original } of quotes) {
+      node.textContent = original;
+      if (node.scrollHeight <= node.clientHeight) continue;
+      const ends = [...original.matchAll(/\S+/g)].map(word => word.index! + word[0].length);
+      const excerpt = (i: number) => original.slice(0, ends[i]) + ' (...)';
+      let low = 0, high = ends.length - 1;
+      while (low < high) {
+        const mid = Math.ceil((low + high) / 2);
+        node.textContent = excerpt(mid);
+        if (node.scrollHeight <= node.clientHeight) low = mid;
+        else high = mid - 1;
+      }
+      node.textContent = excerpt(low);
+    }
+  }
+
+  let hovering = false;
+  let visible = false;
+  let manual = false;
+  let touchStart: { id: number; x: number; y: number } | undefined;
+  let animations: Animation[] = [];
+
+  function cancel() {
+    for (const animation of animations) {
+      animation.onfinish = null;
+      animation.cancel();
+    }
+    animations = [];
+  }
+
+  function sync() {
+    const active = visible && !document.hidden && !hovering && !touchStart && !reduced.matches;
+    section.classList.toggle('still', !active);
+    if (manual) return;
+    if (active && !animations.length) move();
+    for (const animation of animations) active ? animation.play() : animation.pause();
+  }
+
+  // Recycle the outgoing slot only once it's entirely outside the viewport.
+  function move(direction: -1 | 0 | 1 = 0) {
+    if (manual) return;
+    manual = direction !== 0;
+    const step = parseFloat(getComputedStyle(track.firstElementChild!).width);
+    let start = track.getBoundingClientRect().left - section.getBoundingClientRect().left;
+    cancel();
+    const back = direction === -1;
+    if (back && start > -2) {
+      track.prepend(track.lastElementChild!);
+      start = -step;
+    }
+    const end = back ? 0 : -step;
+    const timing: KeyframeAnimationOptions = {
+      duration: manual ? 460 : swipeLayout.matches ? slide : step / 24 * 1000,
+      delay: !manual && swipeLayout.matches ? touchHold : 0,
+      easing: swipeLayout.matches || manual ? 'cubic-bezier(.65,0,.25,1)' : 'linear',
+      fill: 'both',
+    };
+    const shift = track.animate(
+      { transform: [`translateX(${start}px)`, `translateX(${end}px)`] }, timing
+    );
+    animations.push(shift);
+    if (mobile.matches && !reduced.matches) {
+      for (const i of [0, 1]) {
+        const turns = [start, end].map(x => (i + x / step) * 6);
+        animations.push(track.children[i].animate(
+          { rotate: turns.map(angle => `${angle}deg`) }, timing
+        ));
+      }
+    }
+    shift.onfinish = () => {
+      if (!back) track.append(track.firstElementChild!);
+      cancel();
+      manual = false;
+      sync();
+    };
+  }
+
+  viewport.addEventListener('pointerdown', event => {
+    if (!swipeLayout.matches || reduced.matches || event.pointerType !== 'touch' || !event.isPrimary) return;
+    touchStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    viewport.setPointerCapture(event.pointerId);
+    sync();
+  });
+  viewport.addEventListener('pointerup', event => {
+    if (touchStart?.id !== event.pointerId) return;
+    const x = event.clientX - touchStart.x;
+    const y = event.clientY - touchStart.y;
+    touchStart = undefined;
+    if (Math.abs(x) >= 40 && Math.abs(x) > Math.abs(y) * 1.25) move(x < 0 ? 1 : -1);
+    sync();
+  });
+  for (const eventName of ['pointercancel', 'lostpointercapture'] as const) {
+    viewport.addEventListener(eventName, event => {
+      if (touchStart?.id !== event.pointerId) return;
+      touchStart = undefined;
+      sync();
+    });
+  }
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  for (const card of track.querySelectorAll('figure')) {
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && mouse.matches) {
+        hovering = true;
+        sync();
+      }
+    });
+    card.addEventListener('pointerleave', () => { hovering = false; sync(); });
+  }
+  document.addEventListener('visibilitychange', sync);
+
+  function layout() {
+    cancel();
+    manual = false;
+    if (!reduced.matches) viewport.scrollLeft = 0;
+    fitQuotes();
+    sync();
+  }
+  section.classList.add('ready');
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .35;
+    sync();
+  }, { threshold: .35 }).observe(viewport);
+  new ResizeObserver(layout).observe(track);
+  reduced.addEventListener('change', layout);
+  swipeLayout.addEventListener('change', layout);
+  document.fonts.ready.then(fitQuotes);
+</script>

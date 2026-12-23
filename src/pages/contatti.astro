@@ -4,7 +4,6 @@ import SeoHead from '../components/SeoHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import HubHero from '../components/HubHero.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../config/site';
 
 const pageUrl = `${SITE.url}/contatti/`;
@@ -21,19 +20,18 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
 <!doctype html>
 <html lang="it">
   <head>
-    <SeoHead title="Contatti | 4 Web Lab" description="Contatta 4 Web Lab per un sito web, una perizia tecnica o una consulenza. Rispondiamo entro un giorno lavorativo." image="/images/og/contatti.webp" structuredData={structuredData} />
+    <SeoHead title="Contatti | 4 Web Lab" description="Contatta 4 Web Lab per un sito web, software su misura o una campagna pubblicitaria. Rispondiamo entro un giorno lavorativo." image="/images/og/contatti.webp" structuredData={structuredData} />
   </head>
   <body>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
-    <SiteHeader contactTarget="#scrivici" />
+    <SiteHeader />
     <main id="contenuto">
-      <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contatti' }]} /></div></div>
       <HubHero
-        eyebrow="Home / Contatti"
-        title="Contatti e preventivo"
+        label="Contatti"
+        title="Contatti e preventivo per il tuo progetto."
         emphasis="per il tuo progetto."
         description="Dicci di cosa ti occupi e cosa vorresti fare. Puoi scriverci anche se hai soltanto una domanda."
-        symbol="↗"
+        image="/images/blog/blog-creare-sito-da-soli.webp"
         action={{ href: '#scrivici', label: 'Scrivici' }}
       />
 

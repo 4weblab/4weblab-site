@@ -1,9 +1,11 @@
+import { source as googleBusinessProfile } from '../data/home-reviews.json';
+
 export const SITE = {
   name: '4 Web Lab',
   legalName: '4 Web Lab di Fullin Carlo',
   url: 'https://4weblab.it',
   description:
-    'Studio web con base a Legnaro, Padova. Realizza siti web, landing page e applicazioni su misura, svolge perizie tecniche sui siti esistenti e gestisce campagne pubblicitarie.',
+    '4 Web Lab è uno studio di soluzioni digitali con sede a Legnaro (Padova). Realizza siti web e software su misura per aziende, PMI, professionisti e negozi di Padova e Provincia.',
   email: 'info@4weblab.it',
   telephone: '+393514656042',
   web3FormsFormId: '2afa7184-7e7d-4881-9472-d10ca4e3c6c3',
@@ -25,31 +27,31 @@ export const organizationStructuredData = {
   name: SITE.name,
   legalName: SITE.legalName,
   url: sitePath('/'),
-  logo: sitePath(SITE.logo),
+  logo: {
+    '@type': 'ImageObject',
+    url: sitePath('/4weblab-logo-schema.webp'),
+    width: 240,
+    height: 240,
+  },
   email: SITE.email,
   telephone: SITE.telephone,
   vatID: '05765760284',
   description: SITE.description,
+  sameAs: [googleBusinessProfile],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Legnaro',
+    addressRegion: 'PD',
+    addressCountry: 'IT',
+  },
   founder: {
     '@type': 'Person',
     name: 'Carlo Fullin',
     sameAs: 'https://www.linkedin.com/in/carlo-fullin-6aa6b73b7/',
   },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    email: SITE.email,
-    telephone: SITE.telephone,
-    hoursAvailable: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '19:00',
-    },
-  },
   areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Veneto' },
     { '@type': 'City', name: 'Padova' },
-    { '@type': 'City', name: 'Venezia' },
+    { '@type': 'AdministrativeArea', name: 'Provincia di Padova' },
   ],
 };
 
@@ -59,6 +61,7 @@ export const websiteStructuredData = {
   '@id': `${sitePath('/')}#website`,
   name: SITE.name,
   url: sitePath('/'),
+  inLanguage: 'it-IT',
   publisher: { '@id': `${sitePath('/')}#business` },
 };
 

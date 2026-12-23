@@ -126,7 +126,7 @@
   place-items: center;
   min-height: 0;
   padding: clamp(1rem, 2.5vw, 2.25rem);
-  background: #dde5d1;
+  background: transparent;
 }
 .home-service-tile.app-service img {
   position: static;
@@ -170,7 +170,7 @@
 @media (max-width: 680px) {
   .home-services-heading, .home-services-bento { grid-template-columns: minmax(0, 1fr); }
   .home-service-tile, .home-service-tile.feature, .home-service-tile.channel { grid-column: auto; }
-  .home-service-tile.website .home-service-media { aspect-ratio: 2.25 / 1; }
+  .home-service-tile.website .home-service-media { min-height: 9rem; aspect-ratio: auto; }
   .home-service-tile.channel { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .home-service-tile.app-service { grid-template-columns: minmax(0, 1fr); }
 }

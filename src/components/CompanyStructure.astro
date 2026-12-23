@@ -1,12 +1,81 @@
 ---
-import CompanyPageMap from './CompanyPageMap.astro';
-interface Props { title: string; html: string; id: string }
-const { title, html, id } = Astro.props;
+import type copy from '../data/service-copy.json';
+
+interface Props {
+  process: typeof copy.aziende.sections[number];
+  steps: typeof copy.aziende.steps;
+}
+const { process, steps } = Astro.props;
+const images = [
+  '/servizi-digitali/assets/piove-di-sacco/google-ads-editoriale.webp',
+  '/images/aziende-direction-3/architettura-pagine.webp',
+  '/images/blog/blog-creare-sito-da-soli.webp',
+  '/servizi-digitali/assets/ponte-san-nicolo/google-ads-editoriale.webp',
+];
+const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
-<section id={id} class="company-structure">
-  <div class="wrap">
-    <h2>{title}</h2>
-    <div class="company-structure-visual"><CompanyPageMap /></div>
-    <div class="company-structure-text" set:html={html} />
+<section id={process.id} class="wrap studio-process studio-space">
+  <div class="process-intro">
+    <h2>{process.title}</h2>
+    <div class="studio-text" set:html={process.html} />
+  </div>
+  <div class="process-story">
+    <div class="process-photos" aria-hidden="true">
+      {images.map((image, index) => <img src={image} alt="" class:list={{ current: !index }} loading="lazy" decoding="async" />)}
+      <div class="process-index">
+        <span>01</span>
+        <div>{steps.map((_, index) => <i class:list={{ current: !index }}></i>)}</div>
+        <span>{number(steps.length - 1)}</span>
+      </div>
+    </div>
+    <ol>
+      {steps.map(({title, html}, index) => (
+        <li>
+          <div class="process-heading">
+            <span aria-hidden="true">{number(index)}</span>
+            <h3>{title}</h3>
+          </div>
+          <div class="studio-text" set:html={html} />
+          {index !== 2 && <img class="process-inline" src={images[index]} alt="" loading="lazy" decoding="async" />}
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
+<script>
+  const story = document.querySelector<HTMLElement>('.process-story');
+  if (story && 'IntersectionObserver' in window) {
+    const steps = [...story.querySelectorAll('li')];
+    const photos = story.querySelectorAll('.process-photos img');
+    const markers = story.querySelectorAll('.process-index i');
+    const label = story.querySelector('.process-index span');
+    const desktop = window.matchMedia('(min-width: 861px)');
+    let active = 0;
+    function syncPhotos() {
+      const centre = window.innerHeight * 0.53;
+      const next = Math.max(0, steps.findLastIndex(step => step.getBoundingClientRect().top <= centre));
+      if (next === active) return;
+      photos[active].classList.remove('current');
+      markers[active].classList.remove('current');
+      photos[next].classList.add('current');
+      markers[next].classList.add('current');
+      if (label) label.textContent = String(next + 1).padStart(2, '0');
+      active = next;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && desktop.matches) {
+        syncPhotos();
+        window.addEventListener('scroll', syncPhotos, { passive: true });
+      } else {
+        window.removeEventListener('scroll', syncPhotos);
+      }
+    });
+    function setup() {
+      observer.disconnect();
+      window.removeEventListener('scroll', syncPhotos);
+      if (desktop.matches) observer.observe(story!);
+    }
+    desktop.addEventListener('change', setup);
+    setup();
+  }
+</script>

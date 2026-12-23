@@ -21,10 +21,7 @@ const artwork = import.meta.glob<string>('../assets/decorative-logos/*.svg', {
 });
 ---
 
-<section id="fascia-loghi" class="logo-showcase" aria-labelledby="logo-showcase-title">
-  <div class="wrap logo-showcase__intro">
-    <h2 id="logo-showcase-title">La fiducia non si può comprare, un sito utile per la propria azienda, <em>sì.</em></h2>
-  </div>
+<div id="fascia-loghi" class="logo-showcase">
   <div class="logo-marquee" aria-hidden="true" inert>
     <div class="logo-marquee__track">
       {[0, 1].map(() => (
@@ -38,7 +35,7 @@ const artwork = import.meta.glob<string>('../assets/decorative-logos/*.svg', {
       ))}
     </div>
   </div>
-</section>
+</div>
 
 <style>
   .logo-showcase {

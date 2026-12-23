@@ -1,13 +1,13 @@
 ---
-import { SITE } from "../config/site";
+import { SITE, sitePath } from "../config/site";
+import { homeServices } from "../config/home-services";
 import "../styles/global.css";
 import "../styles/home-test2.css";
 import SeoHead from "../components/SeoHead.astro";
 import { pageMetadata } from "../config/service-metadata";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import ResponsiveImage from "../components/ResponsiveImage.astro";
-import LogoMarquee from "../components/LogoMarquee.astro";
+import HomeReviews from "./HomeReviews.astro";
 import HomeNews from "./HomeNews.astro";
 import HomeServices from "./HomeServices.astro";
 import HeroLogos from "./HeroLogos.astro";
@@ -18,16 +18,51 @@ interface Props {
 
 const { preview = false } = Astro.props;
 
+const headline = 'Siti web e gestionali su misura per aziende e PMI di Padova e provincia';
+const serviceListId = sitePath('/#soluzioni');
+const homeStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': sitePath('/#webpage'),
+      url: sitePath('/'),
+      name: pageMetadata.home.title,
+      headline,
+      description: pageMetadata.home.description,
+      inLanguage: 'it-IT',
+      isPartOf: { '@id': sitePath('/#website') },
+      about: { '@id': sitePath('/#business') },
+      mainEntity: { '@id': serviceListId },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': serviceListId,
+      name: 'Siti web, gestionali e pubblicità su Google',
+      numberOfItems: homeServices.length,
+      itemListElement: homeServices.map(({ title, href, description }, index) => {
+        const url = new URL(href, SITE.url).href;
+        return {
+          '@type': 'ListItem',
+          position: index + 1,
+          name: title,
+          description,
+          item: {
+            '@type': 'Service',
+            '@id': `${url}#service`,
+            name: title,
+            url,
+            provider: { '@id': sitePath('/#business') },
+          },
+        };
+      }),
+    },
+  ],
+};
+
 const whatsApp =
   "https://wa.me/393514656042?text=Ciao!%20Vorrei%20informazioni%20sui%20servizi%20di%204%20Web%20Lab.";
-const checks = [
-  "Codice e risorse delle pagine.",
-  "Configurazioni SEO tecniche.",
-  "Prestazioni e caricamento.",
-  "Visualizzazione e uso da mobile.",
-  "Link e anomalie rilevabili dall’esterno.",
-  "Priorità di correzione.",
-];
+
 ---
 
 <!doctype html>
@@ -38,22 +73,20 @@ const checks = [
       description={pageMetadata.home.description}
       image="/images/og/home.webp"
       noindex={preview}
+      structuredData={preview ? [] : [homeStructuredData]}
     />
   </head>
   <body class="home-test2-page">
     <a class="skip" href="#contenuto">Vai al contenuto</a>
-    <SiteHeader contactTarget="#contatti" />
+    <SiteHeader />
     <main id="contenuto" class="home-test">
       <section class="hero laboratory-hero">
         <div class="wrap hero-layout">
           <div class="hero-copy">
-            <p class="hero-location">Studio web indipendente</p>
-            <h1>Siti web e applicazioni <em>su misura</em> per la tua attività</h1>
+            <h1>Siti web e gestionali <em>su misura</em> per aziende e PMI di Padova e provincia</h1>
           </div>
           <div class="test-hero-description">
-            <p class="lead">Realizziamo siti per negozi, professionisti e PMI e sviluppiamo applicazioni per semplificare la gestione di richieste, interventi e commesse. Se hai già un sito, possiamo verificarne il codice, le configurazioni tecniche e le prestazioni.</p>
-            <p class="lead">Per i siti web lavoriamo anche da remoto in tutta Italia.</p>
-            <div class="actions"><a class="button" href="#soluzioni">Scopri i servizi</a><a class="plain" href="/realizzazione-siti-web/#progetti-online">Guarda i siti che abbiamo realizzato <span aria-hidden="true">↗</span></a></div>
+            <div class="actions"><a class="button" href="#soluzioni">Scopri i servizi</a><a class="plain" href="/creazione-siti-web/#progetti-online">Guarda i siti che abbiamo realizzato <span aria-hidden="true">↗</span></a></div>
           </div>
         </div>
         <div class="laboratory-devices" role="group" aria-label="Esempi di siti realizzati">
@@ -65,53 +98,27 @@ const checks = [
       <section id="partenza" class="home-start" aria-labelledby="home-start-title">
         <div class="wrap home-start-layout">
           <div>
-            <h2 id="home-start-title">Da dove<br /><em>parti?</em></h2>
-            <p>Hai già un sito, ne vuoi uno nuovo, vuoi promuovere i tuoi servizi o semplificare un lavoro che fai ogni giorno?</p>
+            <h2 id="home-start-title">Soluzioni di marketing digitale <em>a 360°</em></h2>
+            <p>Vuoi far conoscere la tua azienda, organizzare il lavoro o promuovere un prodotto?</p>
           </div>
           <div class="home-start-list">
-            <a href="/perizia-sito-web/"><small>01</small><span><strong>Ho già un sito</strong><em>Hai dubbi sul funzionamento o sulla configurazione tecnica e vuoi una verifica documentata.</em></span><b aria-hidden="true">→</b></a>
-            <a href="/realizzazione-siti-web/"><small>02</small><span><strong>Devo creare un sito</strong><em>Vuoi spiegare cosa fai e dare ai clienti un modo semplice per contattarti.</em></span><b aria-hidden="true">→</b></a>
-            <a href="/pubblicita-su-google/"><small>03</small><span><strong>Voglio più richieste</strong><em>Vuoi capire se Google Ads può intercettare persone interessate ai tuoi servizi.</em></span><b aria-hidden="true">→</b></a>
-            <a href="/software-su-misura/">
-              <small>04</small>
-              <span>
-                <strong>Mi serve un’app</strong>
-                <em>Vuoi ridurre il lavoro manuale e gestire richieste, interventi o commesse in un unico posto.</em>
-              </span>
-              <b aria-hidden="true">→</b>
-            </a>
+            <a href="/creazione-siti-web/"><small>01</small><div class="home-start-copy"><h3>Mi serve un sito web</h3><em>Vuoi creare o rifare il sito per presentare la tua azienda e ricevere richieste di preventivo.</em></div><b aria-hidden="true">→</b></a>
+            <a href="/software-su-misura/"><small>02</small><div class="home-start-copy"><h3>Mi serve un software su misura</h3><em>Vuoi gestire clienti, appuntamenti o seguire lo stato delle lavorazioni in modo più efficiente?</em></div><b aria-hidden="true">→</b></a>
+            <a href="/pubblicita-su-google/"><small>03</small><div class="home-start-copy"><h3>Voglio farmi trovare su Google</h3><em>Vuoi mostrare i tuoi annunci a chi cerca i prodotti o i servizi che offri.</em></div><b aria-hidden="true">→</b></a>
+            <a href="/realizzazione-landing-page/"><small>04</small><div class="home-start-copy"><h3>Voglio promuovere un’offerta</h3><em>Ti serve una pagina dedicata a un prodotto o a una promozione, con un modulo per raccogliere le richieste.</em></div><b aria-hidden="true">→</b></a>
           </div>
         </div>
       </section>
-      <section id="perizia" class="test-perizia-block">
-        <div class="wrap test-perizia-layout">
-          <aside class="local-strip"><div><span>SITI WEB, GOOGLE ADS E GESTIONALI</span><p>Scopri come possiamo aiutarti con un sito, una campagna su Google o un gestionale su misura.</p><a href="/servizi-digitali/padova/">Servizi digitali a Padova e provincia ↗</a></div></aside>
-          <div class="test-perizia-copy">
-            <p class="eyebrow">Se il sito esiste già</p><h2>Prima di rifarlo,<br />verifichiamo gli <em>aspetti tecnici.</em></h2>
-            <p class="statement">Con la Perizia Sito Web controlliamo le pagine pubbliche, il codice visibile dal browser, le impostazioni SEO e le prestazioni. Nel report trovi i problemi rilevati e quali conviene correggere per primi. Puoi condividerlo con il tuo tecnico.</p><a class="plain" href="/perizia-sito-web/">Scopri la verifica tecnica →</a>
-          </div>
-          <figure class="test-perizia-photo"><ResponsiveImage src="/images/perizia-direction-1/sito-a-strati.webp" width={1200} height={1200} sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1100px) 45vw, 25vw" alt="Illustrazione di un sito scomposto in livelli: interfaccia, contenuti e struttura tecnica." /></figure>
-          <div class="board">
-            <div class="board-top"><strong>Verifica tecnica professionale del sito</strong></div>
-            <div class="board-main"><div><p>Report scritto con i controlli svolti e le correzioni in ordine di priorità.</p><a class="button board-cta" href="/perizia-sito-web/">Richiedi la verifica tecnica →</a></div><ul>{checks.map((check) => <li>✓ {check}</li>)}</ul></div>
-          </div>
-          <div class="test-perizia-notes"><span>Se vuoi, possiamo occuparci anche delle correzioni indicate nel report.</span><span>Non è una perizia giurata o forense.</span></div>
-        </div>
-      </section>
-      <section class="diagnostic-feature" aria-labelledby="diagnostic-feature-title">
-        <figure class="diagnostic-feature-visual"><ResponsiveImage src="/images/home-test/report.webp" width={960} height={640} sizes="(max-width: 680px) 100vw, 40vw" alt="Esempio di scheda di verifica tecnica del sito: configurazione, codice, sicurezza e prestazioni." /></figure>
-        <div class="diagnostic-feature-copy"><div><p class="eyebrow">Il punto di partenza</p><h2 id="diagnostic-feature-title">Quando conviene<br /><em>rifare il sito?</em></h2></div><p>Se un modulo dà errore o una pagina carica lentamente, prima cerchiamo la causa. Da lì puoi valutare se correggere il sito che hai o riprogettarlo.</p></div>
-        <aside class="test-trust"><LogoMarquee /></aside>
-      </section>
+      <HomeReviews />
       <HomeServices />
       <section id="metodo" class="section wrap method">
-        <div><p class="eyebrow">Come lavoriamo</p><h2>Dal primo confronto<br /><em>alla verifica finale.</em></h2></div>
-        <ol><li><small>01</small><div><h3>Capiamo cosa ti serve</h3><p>Ci racconti come lavori, chi vuoi raggiungere e cosa ti aspetti dal sito. Se ne hai già uno, guardiamo cosa ostacola chi lo usa.</p></div></li><li><small>02</small><div><h3>Ti diciamo da dove partire</h3><p>Ti proponiamo un intervento in base a quello che emerge, dalla correzione mirata a un nuovo sito o a una campagna.</p></div></li><li><small>03</small><div><h3>Costruiamo e verifichiamo</h3><p>Prepariamo testi e pagine, poi controlliamo che si leggano bene e che chi vuole contattarti riesca a farlo.</p></div></li></ol>
+        <div><p class="eyebrow">Come lavoriamo</p><h2>Il cliente al centro <em>del nostro metodo</em></h2></div>
+        <ol><li><small>01</small><div><h3>Capiamo cosa ti serve</h3><p>Ci racconti come lavori, chi vuoi raggiungere e quale problema vuoi risolvere.</p></div></li><li><small>02</small><div><h3>Ti diciamo da dove partire</h3><p>Per un sito definiamo le pagine e i contenuti. Per un gestionale partiamo dalle operazioni che il tuo team svolge ogni giorno.</p></div></li><li><small>03</small><div><h3>Costruiamo e verifichiamo</h3><p>Proviamo i passaggi che le persone faranno davvero, come inviare una richiesta dal telefono o assegnare un appuntamento a un collega.</p></div></li></ol>
       </section>
       <HomeNews />
       <section id="contatti" class="contact">
         <div class="wrap contact-grid">
-          <div><p class="eyebrow light">Il prossimo passo</p><h2>Parliamo del<br /><em>tuo progetto.</em></h2><p>Scrivici cosa vuoi ottenere. Se hai già un sito, mandaci anche il link e indicaci la pagina o il problema da cui vuoi partire.</p><a class="plain lime" href={whatsApp} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp ↗</a></div>
+          <div><p class="eyebrow light">Il prossimo passo</p><h2>Parliamo del<br /><em>tuo progetto.</em></h2><p>Scrivici cosa vuoi ottenere, che sia un sito, un’applicazione o una campagna pubblicitaria, raccontaci il tuo problema.</p><a class="plain lime" href={whatsApp} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp ↗</a></div>
           <form id="home-contact-form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value={SITE.web3FormsFormId} />
             <input type="hidden" name="subject" value="Nuovo contatto dal sito 4 Web Lab" />

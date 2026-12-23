@@ -1,0 +1,112 @@
+---
+import Shell from '../../../features/nerva/Shell.astro';
+import Icon from '../../../features/nerva/Icon.astro';
+import {photo} from '../../../features/nerva/catalogo';
+---
+<Shell page="contatti/" title="Contatti e richieste di lavorazione" description="Prepara una richiesta di lavorazione per l’ufficio tecnico di NERVA Precision. Simulazione senza invio di dati.">
+  <section class="contact dark">
+    <div class="wrap contact-inner">
+      <div class="intro">
+        <span class="kicker">Contatti · Ufficio tecnico</span>
+        <h1>Parliamo del<br/>tuo pezzo.</h1>
+        <p>Per una prima valutazione ci servono il tipo di lavorazione, il materiale e la quantità prevista. Se hai già un disegno, indica le quote più importanti per il montaggio.</p>
+        <img src={photo('tornio')} width="1536" height="1024" alt="Truciolo metallico durante la tornitura di un albero"/>
+      </div>
+      <div class="sheet">
+        <form autocomplete="off">
+          <h2>Richiesta di lavorazione</h2>
+          <p>Modulo dimostrativo. Usa dati di fantasia. Nessuna informazione verrà inviata.</p>
+          <label>Lavorazione
+            <select id="processo" required>
+              <option value="">Seleziona una voce</option>
+              <option>Fresatura a 5 assi</option>
+              <option>Tornitura CNC</option>
+              <option>Tornitura e fresatura</option>
+              <option>Da valutare con l’ufficio tecnico</option>
+            </select>
+          </label>
+          <div class="line">
+            <label>Materiale
+              <select id="materiale" required>
+                <option value="">Seleziona</option>
+                <option>Alluminio</option>
+                <option>Acciaio</option>
+                <option>Titanio</option>
+                <option>Altro</option>
+                <option>Da definire</option>
+              </select>
+            </label>
+            <label>Numero di pezzi
+              <input id="pezzi" required type="number" min="1" max="99999" step="1" inputmode="numeric" placeholder="Es. 25"/>
+            </label>
+          </div>
+          <label>Dettagli del componente
+            <textarea id="note" rows="4" maxlength="800" placeholder="Es. Mozzo ruota in titanio grado 5, diametro 128 mm."></textarea>
+          </label>
+          <button type="button" class="button" id="prepare">Riepiloga la richiesta <Icon/></button>
+        </form>
+        <div class="summary" hidden>
+          <span class="kicker">Simulazione</span>
+          <h2 tabindex="-1">La tua richiesta</h2>
+          <dl>
+            <div><dt>Lavorazione</dt><dd data-source="processo"></dd></div>
+            <div><dt>Materiale</dt><dd data-source="materiale"></dd></div>
+            <div><dt>Numero di pezzi</dt><dd data-source="pezzi"></dd></div>
+            <div><dt>Dettagli</dt><dd data-source="note"></dd></div>
+          </dl>
+          <p>Il riepilogo è visibile solo su questo dispositivo. La simulazione termina qui, senza inviare dati.</p>
+          <div class="buttons">
+            <button type="button" class="button" id="edit">Modifica</button>
+            <button type="button" class="clear">Nuova richiesta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Shell>
+<script>
+  const form=document.querySelector('form')!;
+  const summary=document.querySelector<HTMLElement>('.summary')!;
+  function changeStep(preview:boolean){
+    summary.hidden=!preview;
+    form.hidden=preview;
+    const target=preview?summary.querySelector('h2')!:form.querySelector('select')!;
+    target.focus({preventScroll:true});
+    document.querySelector('.sheet')!.scrollIntoView({block:'nearest'});
+  }
+  function prepare(){
+    if(!form.reportValidity())return;
+    summary.querySelectorAll<HTMLElement>('[data-source]').forEach(field=>{
+      const control=document.getElementById(field.dataset.source!) as HTMLInputElement;
+      field.textContent=control.value.trim()||'Nessun dettaglio aggiunto';
+    });
+    changeStep(true);
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();prepare();});
+  document.querySelector('#prepare')!.addEventListener('click',prepare);
+  document.querySelector('#edit')!.addEventListener('click',()=>changeStep(false));
+  document.querySelector('.clear')!.addEventListener('click',()=>{form.reset();changeStep(false);});
+</script>
+<style>
+  .contact-inner{display:grid;grid-template-columns:45% 48%;gap:7%;padding-block:clamp(70px,7vw,125px);align-items:start}
+  .intro h1{font-size:clamp(49px,5.75vw,103px)}
+  .intro p{max-width:39ch;margin-top:27px;font-size:clamp(18px,1.35vw,23px)}
+  .intro img{width:93%;margin-top:45px;border-radius:6px;aspect-ratio:1.75;object-fit:cover}
+  .sheet{background:white;color:var(--ink);border-radius:8px;padding:clamp(26px,3.8vw,68px);min-width:0}
+  .sheet h2{font-size:clamp(28px,2.55vw,47px);letter-spacing:-.05em}
+  .sheet p{color:var(--steel);font-size:16px;line-height:1.45;margin:16px 0 28px}
+  label{display:block;font-size:15px;font-weight:600;min-width:0;margin-top:22px}
+  select,input,textarea{display:block;width:100%;margin-top:8px;background:#f6f8fb;border:1px solid #bfccdb;font-weight:400;border-radius:4px;font-size:16px;padding:12px;line-height:1.45}
+  select{height:50px;text-overflow:ellipsis}
+  textarea{resize:vertical;min-height:105px}
+  .line{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .buttons{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  #prepare{margin-top:26px;width:100%}
+  .clear{color:#0954bd;font-weight:600}
+  dl{margin:32px 0}
+  dl div{padding:14px 0;border-top:1px solid var(--line)}
+  dt{font-size:14px;color:var(--steel)}
+  dd{font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+  @media(max-width:960px){.contact-inner{grid-template-columns:1fr;gap:36px;padding:52px 0 76px}.intro img{display:none}.intro p{max-width:55ch;margin-top:18px}}
+  @media(max-width:520px){.line{display:block}.sheet{padding:26px 19px}.sheet p{font-size:15px}}
+</style>

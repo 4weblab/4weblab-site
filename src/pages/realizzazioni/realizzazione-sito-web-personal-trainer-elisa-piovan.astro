@@ -12,7 +12,7 @@ const pageSpeedUrl = 'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Felitr
 const structuredData = [{ '@context': 'https://schema.org', '@graph': [
   { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Portfolio', item: `${SITE.url}/realizzazioni/` },
+    { '@type': 'ListItem', position: 2, name: 'Portfolio', item: `${SITE.url}/realizzazioni-portfolio/` },
     { '@type': 'ListItem', position: 3, name: 'Elisa Piovan', item: pageUrl },
   ] },
   {
@@ -46,9 +46,9 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
-<SiteHeader contactTarget="/contatti/" />
+<SiteHeader />
 <main id="contenuto" class="elisa-case">
-  <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Portfolio', href: '/realizzazioni/' }, { label: 'Elisa Piovan' }]} /></div></div>
+  <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Portfolio', href: '/realizzazioni-portfolio/' }, { label: 'Elisa Piovan' }]} /></div></div>
 
   <section class="elisa-hero">
     <div class="wrap elisa-hero-grid">
@@ -101,7 +101,7 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
 
   <section id="risultato" class="elisa-after">
     <div class="wrap">
-      <div class="elisa-after-heading"><div><p class="eyebrow light">Dopo</p><h2>Un sito che spiega,<br />orienta e porta<br /><em>al prossimo passo.</em></h2></div><p>Per questo <a href="/servizi-digitali/padova/">sito professionale a Padova</a> abbiamo presentato il metodo di Elisa e il Team EP, con accessi diretti a servizi, quiz e WhatsApp.</p></div>
+      <div class="elisa-after-heading"><div><p class="eyebrow light">Dopo</p><h2>Un sito che spiega,<br />orienta e porta<br /><em>al prossimo passo.</em></h2></div><p>Per questo sito professionale a Padova abbiamo presentato il metodo di Elisa e il Team EP, con accessi diretti a servizi, quiz e WhatsApp.</p></div>
       <div class="elisa-showcase">
         <figure class="elisa-showcase-home"><img src="/images/case-elisa-piovan/after-home-desktop.webp" width="1410" height="720" alt="Homepage desktop del nuovo sito Elisa Piovan con hero fotografica e call to action per WhatsApp" decoding="async" /><figcaption>Homepage · desktop</figcaption></figure>
         <figure class="elisa-showcase-mobile"><img src="/images/case-elisa-piovan/after-home-mobile.webp" width="360" height="720" alt="Homepage del sito Elisa Piovan su smartphone con pulsanti per WhatsApp e metodo EP" decoding="async" /><figcaption>Homepage · mobile</figcaption></figure>
@@ -145,7 +145,7 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
   </section>
 
   <section class="elisa-next">
-    <div class="wrap elisa-next-grid"><div><p class="eyebrow light">Il tuo sito è ancora quello giusto?</p><h2>Se il lavoro è cresciuto,<br />anche il sito deve<br /><em>tenere il passo.</em></h2></div><div><p>Prima di rifarlo, conviene capire cosa limita davvero immagine, visibilità, prestazioni e richieste di contatto.</p><div class="actions"><a class="button" href="/perizia-sito-web/">Scopri la perizia →</a><a class="plain lime" href="/contatti/">Parliamone →</a></div></div></div>
+    <div class="wrap elisa-next-grid"><div><p class="eyebrow light">Il tuo sito è ancora quello giusto?</p><h2>Se il lavoro è cresciuto,<br />anche il sito deve<br /><em>tenere il passo.</em></h2></div><div><p>Prima di rifarlo, conviene capire cosa limita davvero immagine, visibilità, prestazioni e richieste di contatto.</p><div class="actions"><a class="button" href="/creazione-siti-web/">Scopri come rifacciamo i siti web →</a><a class="plain lime" href="/contatti/">Parliamone →</a></div></div></div>
   </section>
 </main>
 <SiteFooter />

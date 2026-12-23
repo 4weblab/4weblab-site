@@ -1,0 +1,163 @@
+---
+import Frame from '../../../features/aida/Frame.astro';
+import Reader from '../../../features/aida/Reader.astro';
+import { base, photo, projects, number } from '../../../features/aida/projects';
+import '../../../features/aida/wall.css';
+const order = [1,6,3,7,0,4,5,8,2];
+---
+<Frame page="progetti" title="Progetti">
+  <main class="collection">
+    <h1>Progetti<sup class="note">{number(projects.length)}</sup></h1>
+    <div id="canvas" tabindex="0" role="region" aria-label="Parete fotografica esplorabile in ogni direzione">
+      <div class="wall">
+        {order.map(i=>{
+          const p=projects[i];
+          return <a class="print" href={'#'+p.id} draggable="false">
+            <figure>
+              <div><img src={photo(p.id+'-1')} alt={p.views[0]}/></div>
+              <figcaption>{p.name} <span class="note">{p.place}</span></figcaption>
+            </figure>
+          </a>
+        })}
+      </div>
+    </div>
+    <div class="catalog" id="catalog" hidden>
+      {projects.map((p,i)=><a href={'#'+p.id}>
+        <span class="note">{number(i+1)}</span>
+        <img src={photo(p.id+'-1')} alt=""/>
+        <span>{p.name}</span>
+        <small>{p.type}</small><small>{p.place}</small><small class="note">{p.year}</small>
+      </a>)}
+    </div>
+    <footer class="tools">
+      <button id="center" title="Ricentra la parete" aria-label="Ricentra la parete">
+        <svg viewBox="0 0 32 32" width="25" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M16 1V31M1 16H31M11 6l5-5 5 5M11 26l5 5 5-5M6 11l-5 5 5 5M26 11l5 5-5 5"/></svg>
+        <span>Trascina per esplorare</span>
+      </button>
+      <div role="group" aria-label="Vista dei progetti">
+        <button aria-pressed="true" aria-controls="canvas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h6v6H0zM10 0h6v6h-6zM0 10h6v6H0zM10 10h6v6h-6z"/></svg>Parete</button>
+        <button aria-pressed="false" aria-controls="catalog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1h16v1H0zM0 7h16v1H0zM0 13h16v1H0z"/></svg>Elenco</button>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="story" aria-labelledby="story-name">
+    <div class="mast">
+      <span class="story-label"></span>
+      <button class="toggle cross" autofocus>Chiudi<i></i></button>
+    </div>
+    <Reader count={4} label="Fotografie e planimetria">
+      <section class="spread first">
+        <div>
+          <p class="note" data-type></p>
+          <h2 id="story-name"></h2>
+          <p class="copy" data-story></p>
+          <p class="note" data-facts></p>
+        </div>
+        <img data-shot="0" alt=""/>
+      </section>
+      <section class="spread diptych">
+        <img data-shot="1" alt=""/>
+        <div><img data-shot="2" alt=""/><p class="copy" data-detail></p></div>
+      </section>
+      <section class="spread palette">
+        <h3>Materiali</h3>
+        <img data-shot="3" alt=""/>
+        <ul><li></li><li></li><li></li></ul>
+      </section>
+      <section class="spread plan">
+        <img data-plan alt=""/>
+        <div>
+          <p class="note">Planimetria illustrativa</p>
+          <h3 data-plan-title></h3>
+          <button class="action" id="following"></button>
+        </div>
+      </section>
+    </Reader>
+  </dialog>
+  <script>
+    import { reader } from '../../../features/aida/reader';
+    import { projects, photo, base, number } from '../../../features/aida/projects';
+    const canvas = document.querySelector<HTMLElement>('#canvas')!;
+    const catalog = document.querySelector<HTMLElement>('.catalog')!;
+    const center = document.querySelector<HTMLButtonElement>('#center')!;
+    const centerWall = () => canvas.scrollTo((canvas.scrollWidth-canvas.clientWidth)/2,(canvas.scrollHeight-canvas.clientHeight)/2);
+    centerWall();
+    center.addEventListener('click',centerWall);
+    window.addEventListener('resize',centerWall);
+    const switches = document.querySelectorAll<HTMLButtonElement>('.tools [aria-pressed]');
+    switches.forEach((button,i)=>button.addEventListener('click',()=>{
+      if(button.getAttribute('aria-pressed')==='true') return;
+      switches.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      catalog.hidden = !i;
+      canvas.hidden = center.hidden = !!i;
+      if(!i) centerWall();
+    }));
+    let drag: {x:number;y:number;left:number;top:number}|null=null;
+    canvas.addEventListener('pointerdown', e=>{
+      if(e.pointerType==='mouse' && e.button===0) drag={x:e.clientX,y:e.clientY,left:canvas.scrollLeft,top:canvas.scrollTop};
+    });
+    canvas.addEventListener('dragstart',e=>e.preventDefault());
+    canvas.addEventListener('pointermove',e=>{
+      if(!drag||!(e.buttons&1)) return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(Math.hypot(dx,dy)<5 && !canvas.hasPointerCapture(e.pointerId)) return;
+      canvas.setPointerCapture(e.pointerId);
+      canvas.classList.add('grabbing');
+      canvas.scrollTo(drag.left-dx,drag.top-dy);
+    });
+    const drop=()=>{ drag=null; canvas.classList.remove('grabbing'); };
+    window.addEventListener('pointerup',drop);
+    window.addEventListener('pointercancel',drop);
+    const story = document.querySelector<HTMLDialogElement>('#story')!;
+    const spreads = reader(story.querySelector<HTMLElement>('[data-reader]')!);
+    const following = story.querySelector<HTMLButtonElement>('#following')!;
+    const write = (selector:string,value:string)=>{ story.querySelector(selector)!.textContent=value; };
+    function display() {
+      const index = projects.findIndex(p=>'#'+p.id===location.hash);
+      if(index===-1) { story.close(); return; }
+      const p=projects[index];
+      const next = projects[(index+1)%projects.length];
+      write('.story-label',p.name+'  /  '+number(index+1));
+      write('#story-name',p.name);
+      write('[data-story]',p.story);
+      write('[data-detail]',p.detail);
+      write('[data-type]',p.type);
+      write('[data-facts]',p.place+'  /  '+p.year+'  /  '+p.size+' m²');
+      write('[data-plan-title]',p.name);
+      following.textContent='Prossimo progetto, '+next.name;
+      following.onclick=()=>{
+        history.replaceState(history.state,'','#'+next.id);
+        display();
+      };
+      story.querySelectorAll('li').forEach((el,i)=>el.textContent=p.materials[i]);
+      story.querySelectorAll<HTMLImageElement>('[data-shot]').forEach((img,i)=>{
+        img.src=photo(p.id+'-'+(i+1));
+        img.alt=p.views[i];
+      });
+      const plan=story.querySelector<HTMLImageElement>('[data-plan]')!;
+      plan.src=base+p.id+'-pianta.svg';
+      plan.alt='Pianta schematica di '+p.name;
+      if (!story.open) story.showModal();
+      spreads.go(0,true);
+      story.querySelector('button')!.focus({preventScroll:true});
+    }
+    function close() {
+      if(history.state?.fromWall) history.back();
+      else {
+        history.replaceState(null,'',location.pathname);
+        story.close();
+      }
+    }
+    document.querySelectorAll<HTMLAnchorElement>('.collection a').forEach(a=>a.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+      e.preventDefault();
+      history.pushState({fromWall:true},'',a.hash);
+      display();
+    }));
+    story.querySelector('button')!.addEventListener('click',close);
+    story.addEventListener('cancel',e=>{ e.preventDefault(); close(); });
+    window.addEventListener('popstate',display);
+    display();
+  </script>
+</Frame>

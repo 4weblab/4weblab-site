@@ -1,0 +1,163 @@
+---
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HubHero from '../components/HubHero.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { sitePath } from '../config/site';
+
+const title = 'Portfolio siti web e applicazioni su misura | 4 Web Lab Padova';
+const description = 'Esplora il portfolio di 4 Web Lab. Naviga siti web professionali e prova applicazioni aziendali su misura attraverso sei progetti dimostrativi interattivi.';
+const heading = 'Siti web e applicazioni su misura';
+const intro = 'Quattro siti web e due applicazioni dimostrative. Le aziende, i nomi e i dati di questi esempi sono di fantasia.';
+const projects: { name: string; type: string; pages?: number; text: string; image: string; href: string }[] = [
+  { name: 'Garda Robotics', type: 'One page estesa', pages: 1, text: 'Rivenditore e installatore di robot tagliaerba sul Lago di Garda. Showroom a 360°, confronto tra modelli e configuratore 3D con preventivo.', image: 'garda-robotics.webp', href: '/portfolio/garda-robotics/' },
+  { name: 'AÏDA Interiors', type: 'Sito vetrina', pages: 3, text: 'Studio milanese di architettura e interior design. Nove progetti da esplorare su una parete fotografica e un percorso per raccontare allo studio la propria idea di spazio.', image: 'aida-interiors.webp', href: '/portfolio/aida-interiors/' },
+  { name: 'Fuori di Luppolo', type: 'Sito vetrina', pages: 3, text: 'Birrificio artigianale di Padova. Un frigorifero interattivo con cinque birre, bottiglie 3D da ruotare e un modulo dimostrativo per prenotare la visita.', image: 'fuori-di-luppolo.webp', href: '/portfolio/fuori-di-luppolo/' },
+  { name: 'NERVA Precision', type: 'Sito aziendale', pages: 5, text: 'Officina meccanica di Padova specializzata in componenti di precisione. Un mozzo da gara da ruotare e scomporre in 3D, un rapporto di controllo interattivo e una richiesta di lavorazione simulata.', image: 'nerva-precision.webp', href: '/portfolio/nerva-precision/' },
+  { name: 'Ritmo', type: 'Applicazione web', text: 'Piano di produzione settimanale per un’officina. Sposta le lavorazioni tra quattro macchine CNC e verifica quante ore restano disponibili.', image: 'ritmo.webp', href: '/portfolio/ritmo/' },
+  { name: 'Quadro', type: 'Applicazione web', text: 'Preventivi per piani in legno su misura. Scegli essenza, dimensioni e lavorazioni, controlla il disegno quotato e scarica il preventivo in PDF.', image: 'quadro.webp', href: '/portfolio/quadro/' },
+];
+const socialImage = '/images/og/realizzazioni-portfolio.webp';
+const imageAlt = 'Portfolio 4 Web Lab con le anteprime di ' + projects.map(p => p.name).join(', ');
+const url = sitePath(Astro.url.pathname);
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': url + '#webpage',
+    url, name: heading, description, inLanguage: 'it-IT',
+    image: sitePath(socialImage),
+    isPartOf: { '@id': sitePath('/#website') },
+    publisher: { '@id': sitePath('/#business') },
+    breadcrumb: { '@id': url + '#breadcrumb' },
+    mainEntity: { '@id': url + '#projects' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': url + '#breadcrumb',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: sitePath('/') },
+      { '@type': 'ListItem', position: 2, name: 'Progetti', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': url + '#projects',
+    name: 'Progetti dimostrativi',
+    description: intro,
+    numberOfItems: projects.length,
+    itemListElement: projects.map(({name, text, image, href}, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name, description: text, url: sitePath(href),
+        image: sitePath('/images/portfolio/' + image),
+        creator: { '@id': sitePath('/#business') },
+      },
+    })),
+  },
+];
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <SeoHead title={title} description={description} image={socialImage} imageAlt={imageAlt} structuredData={structuredData} />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <SiteHeader />
+    <main id="contenuto">
+      <HubHero label="Progetti" title={heading} emphasis="su misura" description={intro} image="/images/aziendali-mockup.webp" />
+      <ol class="projects wrap" aria-label="Progetti dimostrativi">
+        {projects.map(({name,type,pages,text,image,href},i) => (
+          <li style={'--row:' + (i+1)}>
+            <article>
+              <img src={'/images/portfolio/' + image} width="1200" height="720" alt={`Anteprima desktop e mobile di ${name}`} loading="lazy" decoding="async" />
+              <div>
+                <small>{type}{pages && ' · ' + pages + (pages === 1 ? ' pagina' : ' pagine')}</small>
+                <h2>{name}</h2>
+                <p>{text}</p>
+                {href ? <a href={href} target="_blank" rel="noopener noreferrer">{pages ? 'Visita il sito' : 'Prova l’applicazione'} ↗</a>
+                  : <span>{pages ? 'Sito in preparazione' : 'Applicazione in preparazione'}</span>}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+<style>
+  .projects {
+    --arm: clamp(56px, 8.5vw, 120px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-auto-rows: 1fr;
+    gap: clamp(84px, 8vw, 116px) calc(2 * var(--arm));
+    position: relative;
+    list-style: none;
+    padding: clamp(72px,9vw,132px) 0;
+  }
+  .projects::before, li::before, li::after {
+    content: "";
+    position: absolute;
+    background: var(--ink);
+  }
+  .projects::before { inset: 0 auto 0 calc(50% - 1px); width: 2px; }
+  li { grid-row: var(--row) / span 2; grid-column: 1; position: relative; align-self: center; }
+  li:nth-child(even) { grid-column: 2; }
+  li::before { left: 100%; top: 50%; width: var(--arm); height: 2px; }
+  li::after {
+    left: calc(100% + var(--arm) - 8px);
+    top: calc(50% - 7px);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0 3px var(--ink), 0 0 0 9px var(--paper);
+  }
+  li:nth-child(even)::before { left: calc(-1 * var(--arm)); }
+  li:nth-child(even)::after { left: calc(-1 * var(--arm) - 8px); }
+  article {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 16px 38px -20px #101a2d4d, 0 0 0 1px #101a2d0b;
+  }
+  img { display: block; width: 100%; height: auto; }
+  article div { padding: clamp(22px, 2.6vw, 36px); }
+  small { font: 500 14px var(--sans); color: var(--muted); }
+  h2 { margin: 8px 0 12px; font: 650 clamp(32px,3vw,46px)/1.08 var(--sans); letter-spacing: -.045em; }
+  p { margin: 0 0 24px; color: #435163; font: 400 17px/1.55 var(--sans); }
+  span, a { display: inline-flex; padding: 12px 18px; border-radius: 7px; font: 600 15px var(--sans); }
+  span { color: #526170; background: #eff0ec; }
+  a { color: var(--ink); background: var(--lime); text-decoration: none; }
+  a::after { position: absolute; inset: 0; content: ""; }
+  article:focus-within { outline: 3px solid var(--blue); outline-offset: 4px; }
+  @media (min-width: 1200px) {
+    .projects { width: min(1244px, calc(100% - 48px)); }
+  }
+  @media (max-width: 760px) {
+    .projects { --arm: clamp(30px, 9vw, 44px); display: flex; flex-direction: column; padding-left: calc(var(--arm) + 8px); gap: 60px; max-width: 560px; }
+    .projects::before { left: 7px; }
+    li::before { left: calc(-1 * var(--arm)); }
+    li::after { left: calc(-1 * var(--arm) - 8px); }
+    article { border-radius: 16px; }
+    p { font-size: 16px; }
+    span, a { padding: 11px 12px; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    article:has(a) { transition: box-shadow .35s; }
+    article:has(a:hover) { box-shadow: 0 20px 46px -18px #101a2d66; }
+    @supports (animation-timeline: view()) {
+      article { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+      @keyframes arrive { from { opacity: .35; translate: 0 28px; } }
+    }
+  }
+</style>

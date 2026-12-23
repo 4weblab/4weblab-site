@@ -1,0 +1,57 @@
+---
+import Frame from '../../features/portfolio-demo/Frame.astro';
+import {woods} from '../../features/portfolio-demo/quote';
+import '../../features/portfolio-demo/quadro.css';
+---
+<Frame app="Quadro" title="Preventivo per piani su misura">
+  <h1>Preventivo su misura</h1>
+  <p>Configura il piano in legno. Il disegno e il prezzo si aggiornano a ogni modifica.</p>
+  <div class="workspace">
+    <div class="preview">
+      <figure>
+        <figcaption>Piano in <strong id="species">rovere</strong></figcaption>
+        <canvas id="drawing" width="1200" height="700" role="img" aria-label="Piano in legno con misure"></canvas>
+        <div class="caption"><span>Spessore 30 mm</span><span id="area"></span></div>
+      </figure>
+    </div>
+    <section class="config">
+      <h2>Caratteristiche</h2>
+      <fieldset>
+        <legend>Essenza</legend>
+        <div class="woods">
+          {woods.map((wood,i)=><label>
+            <input type="radio" name="wood" value={i} checked={i===0}/>
+            <div class="option"><canvas width="250" height="65" aria-hidden="true"></canvas>
+              <b>{wood.name}</b><small>{wood.price} €/m²</small>
+            </div>
+          </label>)}
+        </div>
+      </fieldset>
+      <div class="size">
+        {[
+          ['length','Lunghezza',60,300,160],
+          ['width','Profondità',30,120,80],
+          ['qty','Quantità',1,100,2]
+        ].map(([id,title,min,max,value])=>
+          <label>{title}<div><input id={id} type="number" inputmode="numeric" min={min} max={max} step="1" value={value} required/><span>{id==='qty'?'pz':'cm'}</span></div></label>
+        )}
+      </div>
+      <p class="error" role="alert" hidden></p>
+      <fieldset class="options">
+        <legend>Lavorazioni extra</legend>
+        <label><input id="oil" type="checkbox" checked/>Finitura a olio<span>18 €/m²</span></label>
+        <label><input id="hole" type="checkbox"/>Foro passacavi<span>12 €/pz</span></label>
+      </fieldset>
+    </section>
+    <section class="summary">
+      <h2>Riepilogo</h2>
+      <div id="rows"></div>
+      <div class="total" aria-live="polite"><strong>Totale</strong><output id="total"></output></div>
+      <button class="primary" id="pdf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Scarica preventivo PDF</button>
+      <p>Prezzi dimostrativi, IVA esclusa.</p>
+    </section>
+  </div>
+  <script>
+    import '../../features/portfolio-demo/quadro';
+  </script>
+</Frame>

@@ -1,0 +1,211 @@
+---
+import { SITE } from '../../config/site';
+import PhotoToSite from './PhotoToSite.astro';
+import Plans from './Plans.astro';
+import HostingGlobe from './HostingGlobe.astro';
+import { deliveryTimes, managedHostingPrice, packages } from './offer';
+import { groups } from './faq-data';
+import { canonical } from './schema';
+import './page.css';
+
+const included = [
+  'Font e palette personalizzati',
+  'Testi personalizzati partendo dal materiale fornito',
+  'Immagini personalizzate partendo dal materiale fornito',
+  'SEO standard per il tipo di attività',
+  'GEO per spingere l’attività nella zona di competenza',
+  'Sblocco della lettura del sito alle IA come Google e ChatGPT',
+  'Banner Cookie e Privacy secondo normativa vigente',
+  'Tempi di consegna di ' + deliveryTimes,
+  '1 revisione inclusa prima del lancio del sito',
+  'Ottimizzazione per cellulari e tablet',
+];
+const process = [
+  { title: 'Partiamo dalla tua attività', text: 'Ci mandi foto, testi e informazioni sui tuoi servizi. Con questi materiali decidiamo cosa mettere in evidenza e quante pagine ti servono.' },
+  { title: 'Progettiamo e verifichiamo', text: 'L’IA ci aiuta a preparare bozze e a velocizzare lo sviluppo. Noi rivediamo i contenuti, sistemiamo l’impaginazione e controlliamo il sito su computer e smartphone.' },
+  { title: 'Prepariamo il sito per la ricerca', text: 'SEO e GEO sono incluse in tutti i pacchetti. Curiamo titoli, struttura dei contenuti e configurazione per facilitare la scoperta del sito sulla IA di Google e nelle ricerche di ChatGPT.' },
+];
+const related = [
+  { path: '/pubblicita-su-google/', title: 'Google Ads', text: 'Campagne per intercettare chi sta già cercando i tuoi servizi.' },
+  { path: '/creazione-siti-web/', title: 'Siti web aziendali', text: 'Progetti su misura per trasformare più visite in richieste di contatto.' },
+  { path: '/software-su-misura/', title: 'Software su misura', text: 'Applicazioni per semplificare il lavoro di chi gestisce l’attività.' },
+];
+---
+<div class="economy">
+  <section id="promessa" class="wrap eco-space eco-opening">
+    <div>
+      <h2>Un sito vetrina con IA a prezzo definito</h2>
+      <p class="eco-text">Creare un sito web gratis con l’IA richiede tempo. Tra prove, abbonamenti e configurazione del dominio, il risparmio può ridursi e il risultato non essere efficiente.</p>
+      <p class="eco-text">Con 4 Web Lab sai subito quanto spendi per la realizzazione e chi si occupa di metterlo online.</p>
+      <p class="eco-start">Da <strong>{packages[0].price} €</strong> + IVA</p>
+      <div class="eco-actions">
+        <a class="button" href="#pacchetti">Vedi i pacchetti ↓</a>
+        <a class="plain" href="#contatti">Parlaci del tuo sito</a>
+      </div>
+    </div>
+    <PhotoToSite />
+  </section>
+
+  <Plans />
+
+  <section class="wrap eco-space eco-includes" id="incluso">
+    <h2>Cosa include ogni pacchetto per il sito vetrina</h2>
+    <ul role="list">
+      {included.map(item => (
+        <li>
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <circle cx="13" cy="13" r="13" fill="var(--lime)" />
+            <path d="m7 13 4 4 8-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          {item}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="hosting" class="eco-hosting">
+    <div class="wrap eco-hosting-grid">
+      <div class="eco-owner">
+        <HostingGlobe />
+        <h2>Hosting e dominio: quanto costano e chi li gestisce</h2>
+        <p class="eco-text">Puoi lasciarci la gestione tecnica completa oppure occuparti in autonomia di hosting e dominio. <strong>In ogni caso, il dominio resta sempre registrato a tuo nome.</strong></p>
+      </div>
+      <div class="eco-options">
+        <h3>Hosting e dominio gestiti</h3>
+        <p class="eco-annual"><strong>{managedHostingPrice}</strong> + IVA all’anno</p>
+        <p class="eco-text">Ci occupiamo noi dell’acquisto, della configurazione e della gestione tecnica. Il dominio viene registrato a tuo nome.</p>
+        <p class="eco-text">Con l’hosting gestito, eventuali problemi tecnici legati alla pubblicazione o al funzionamento del sito vengono verificati e risolti gratuitamente da noi, senza costi tecnici aggiuntivi.</p>
+        <h3>Gestione autonoma</h3>
+        <p class="eco-own-provider">A tua scelta con il tuo fornitore</p>
+        <p class="eco-text">Puoi acquistare e gestire hosting e dominio in autonomia, usando il fornitore che preferisci. In questo caso perdi il servizio di gestione tecnica incluso nell’opzione gestita.</p>
+        <p class="eco-text">Se hai già un dominio, possiamo configurarlo per collegarlo al sito.</p>
+        <small>Tutti i prezzi sono IVA esclusa.</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="come-funziona" class="eco-space wrap eco-method">
+    <h2>Come creiamo e verifichiamo il tuo sito con l’IA</h2>
+    <ol>
+      {process.map(({ title, text }, index) => (
+        <li>
+          <span aria-hidden="true">{index + 1}</span>
+          <h3>{title}</h3>
+          <p class="eco-text">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="materiali" class="eco-materials wrap">
+    <div class="eco-photo">
+      <img src="/images/sito-web-economico/foto-e-testi.webp"
+        srcset="/images/sito-web-economico/foto-e-testi-640.webp 640w, /images/sito-web-economico/foto-e-testi.webp 920w"
+        sizes="(max-width: 880px) 96vw, 560px"
+        alt="Fotografie di un laboratorio artigiano, un portatile e un taccuino su un tavolo"
+        width="920" height="690" loading="lazy" decoding="async" />
+    </div>
+    <div class="eco-material-copy">
+      <h2>Foto, testi e logo: cosa serve per partire</h2>
+      <p class="eco-text">Più informazioni ci dai, più il sito rispecchierà quello che fai. Bastano anche appunti e materiali che usi già con i tuoi clienti.</p>
+      <dl>
+        <dt>Foto e logo</dt>
+        <dd class="eco-text">Foto originali del tuo lavoro, dei prodotti, degli spazi o delle persone che ci lavorano, insieme al tuo logo.</dd>
+        <dt>Testi e informazioni</dt>
+        <dd class="eco-text">Descrivi chi sei, cosa offri, come lavori e cosa ti chiedono più spesso i clienti. Aggiungi i recapiti e gli eventuali orari.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="eco-call wrap">
+    <div>
+      <h2>Quante pagine servono per la tua attività?</h2>
+      <p class="eco-text">Chiamaci o scrivici. Ti aiutiamo a capire quante pagine servono e da quali materiali partire.</p>
+    </div>
+    <a class="button" href={'tel:' + SITE.telephone}>Chiamaci al 351 465 6042</a>
+  </section>
+
+  <section id="chi-siamo" class="eco-agency eco-space">
+    <div class="wrap">
+      <div class="eco-showcase">
+        <img class="eco-screen" src="/images/case-elisa-piovan/after-home-desktop.webp"
+          width="1410" height="720" alt="Homepage del sito di Elisa Piovan, con la presentazione del coaching e i pulsanti di contatto" loading="lazy" decoding="async" />
+        <img class="eco-mobile" src="/images/case-elisa-piovan/after-home-mobile.webp"
+          width="360" height="720" alt="Lo stesso sito su smartphone" loading="lazy" decoding="async" />
+      </div>
+      <div>
+        <h2>Chi realizza il tuo sito</h2>
+        <p class="eco-text">Siamo <a href="/">4 Web Lab</a>, un’agenzia di digital marketing di Padova. Progettiamo siti web per aziende e professionisti, gestiamo campagne Google Ads e sviluppiamo software su misura.</p>
+        <p class="eco-text">Con questa offerta realizziamo siti web economici per clienti in tutta Italia. Usiamo l’IA per velocizzare bozze e sviluppo, poi rivediamo i contenuti, curiamo la SEO e verifichiamo il sito prima della pubblicazione.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="faq" class="eco-questions wrap eco-space">
+    <div>
+      <h2>Domande frequenti sui siti web con IA</h2>
+      <p class="eco-text">Le risposte alle domande su prezzi, tempi e materiali da preparare.</p>
+    </div>
+    <div class="eco-answers">
+      {groups.map(group => (
+        <div>
+          <h3>{group.title}</h3>
+          {group.items.map(({ question, answer }) => (
+            <details>
+              <summary>{question}<span aria-hidden="true"></span></summary>
+              <p class="eco-text">{answer}</p>
+            </details>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="contatti" tabindex="-1" aria-labelledby="richiesta-title" class="eco-contact eco-space">
+    <div class="wrap">
+      <div>
+        <h2 id="richiesta-title">Raccontaci che sito ti serve</h2>
+        <p class="eco-text">Dicci di cosa si occupa la tua attività e cosa vorresti far trovare ai clienti sul sito.</p>
+        <div class="eco-channels">
+          <a href={'mailto:' + SITE.email}>{SITE.email}</a>
+          <a href={'https://wa.me/' + SITE.telephone.slice(1)}>Scrivici su WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <form id="economico-form" method="post" action="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value={SITE.web3FormsFormId} />
+        <input type="hidden" name="subject" value="Nuova richiesta per un sito web con IA" />
+        <input type="hidden" name="from_name" value="4 Web Lab · Sito web con IA" />
+        <input type="hidden" name="source_page" value={canonical} />
+        <label>Nome e cognome *<input name="name" autocomplete="name" required maxlength="160" /></label>
+        <label>Email *<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+        <label>Pacchetto che ti interessa
+          <select name="pacchetto" id="pacchetto-form">
+            <option value="">Da decidere</option>
+            {packages.map((plan) => <option value={plan.label} data-pages={plan.pages}>{plan.label}</option>)}
+          </select>
+        </label>
+        <label>Telefono<input name="phone" type="tel" autocomplete="tel" maxlength="40" /></label>
+        <label class="eco-message">Parlaci della tua attività *<textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+        <div hidden><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></div>
+        <p class="privacy">Usiamo i tuoi dati per rispondere alla richiesta. L’invio passa tramite Web3Forms. <a href="/privacy/">Informativa privacy</a>.</p>
+        <button class="button" type="submit">Invia la richiesta</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="altri-servizi" class="eco-related wrap">
+    <h2>Ti serve un progetto più articolato?</h2>
+    <div>
+      {related.map(({ path, title, text }) => (
+        <a href={path}>
+          <h3>{title}<span aria-hidden="true">↗</span></h3>
+          <p class="eco-text">{text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</div>
+
+

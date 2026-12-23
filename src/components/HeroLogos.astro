@@ -1,34 +1,45 @@
 ---
+// Larghezze ottiche in pixel alla dimensione massima della fascia.
 const logos = [
-  ['Corte Lievito', 'corte-lievito'],
-  ['Ottica Frattale', 'ottica-frattale'],
-  ['Soglia Interni', 'soglia-interni'],
-  ['Atlante Telai', 'atlante-telai'],
-  ['Filo di Quota', 'filo-di-quota'],
-  ['Nordcella', 'nordcella'],
-  ['Tono Vivo', 'tono-vivo'],
-  ['Selce Nera', 'selce-nera'],
-  ['Seme Comune', 'seme-comune'],
-  ['Riga Editoriale', 'riga-editoriale'],
-  ['Cadmio Zero', 'cadmio-zero'],
-  ['Vettore Mare', 'vettore-mare'],
+  { name: 'Profilo Italia', file: 'profilo-italia.webp', width: 184 },
+  { name: 'ElettroCore', file: 'elettrocore.svg', width: 168 },
+  { name: 'Martini Verona', file: 'martini-verona.svg', width: 136 },
+  { name: 'Prane Design', file: 'prane-design.webp', width: 180 },
+  { name: 'Falegnameria Milani', file: 'falegnameria-milani.svg', width: 94 },
+  { name: 'Lodes', file: 'lodes.svg', width: 122 },
+  { name: 'Puravisione', file: 'puravisione.webp', width: 150 },
+  { name: 'Dynafit', file: 'dynafit.webp', width: 144 },
+  { name: 'Komet', file: 'komet.svg', width: 153 },
+  { name: 'Mariotto Design', file: 'mariotto-design.svg', width: 190 },
+  { name: 'E Gardening', file: 'e-gardening.svg', width: 132 },
+  { name: 'aDaS', file: 'adas.svg', width: 110 },
+  { name: 'Sinergo', file: 'sinergo.svg', width: 204 },
+  { name: 'StoX', file: 'stox.svg', width: 108 },
+  { name: 'Veneto Più', file: 'veneto-piu.svg', width: 176 },
+  { name: 'Salatin', file: 'salatin.webp', width: 157 },
 ];
 ---
 
 <div class="hero-logos">
   <p id="hero-logos-instructions" class="sr-only">Quando selezioni la fascia, puoi scorrere i loghi con le frecce sinistra e destra.</p>
-  <div class="hero-logos-scroll" data-logo-scroll role="region" tabindex="0" aria-label="Loghi di esempio" aria-describedby="hero-logos-instructions">
+  <div class="hero-logos-scroll" data-logo-scroll role="region" tabindex="0" aria-label="Loghi delle aziende" aria-describedby="hero-logos-instructions">
     <div class="hero-logos-track">
-      <ul class="hero-logos-set" data-logo-set role="list">
-        {logos.map(([name, slug]) => (
-          <li><img src={`/loghi-concept/${slug}.svg`} alt={name} decoding="async" draggable="false" /></li>
-        ))}
-      </ul>
-      <ul class="hero-logos-set" data-logo-copy aria-hidden="true" hidden>
-        {logos.map(([, slug]) => (
-          <li><img src={`/loghi-concept/${slug}.svg`} alt="" decoding="async" draggable="false" /></li>
-        ))}
-      </ul>
+      {[false, true].map((duplicate) => (
+        <ul
+          class="hero-logos-set"
+          role="list"
+          data-logo-set={duplicate ? undefined : ''}
+          data-logo-copy={duplicate ? '' : undefined}
+          aria-hidden={duplicate || undefined}
+          hidden={duplicate}
+        >
+          {logos.map(({ name, file, width }) => (
+            <li style={{ '--logo-width': width }}>
+              <img src={`/images/loghi-home/${file}`} alt={duplicate ? '' : name} decoding="async" draggable="false" />
+            </li>
+          ))}
+        </ul>
+      ))}
     </div>
   </div>
 </div>
@@ -143,7 +154,7 @@ const logos = [
 
 <style>
   .hero-logos {
-    --logo-gap: clamp(1.25rem, 3.4vw, 3.4rem);
+    --logo-gap: clamp(2.5rem, 5.2vw, 5rem);
     --logo-height: clamp(2.15rem, 3.8vw, 3.05rem);
     min-width: 0;
     grid-column: 1 / -1;
@@ -174,7 +185,7 @@ const logos = [
     align-items: center;
     gap: var(--logo-gap);
     list-style: none;
-    padding: 0 var(--logo-gap) 0 0;
+    padding: 0 calc(var(--logo-gap) / 2);
     margin: 0;
   }
 
@@ -182,14 +193,17 @@ const logos = [
 
   .hero-logos-set li {
     display: flex;
-    width: clamp(7.5rem, 11.5vw, 11rem);
+    align-items: center;
+    width: calc(var(--logo-width) * var(--logo-height) / 49);
     height: var(--logo-height);
   }
 
   .hero-logos-set img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    max-height: calc(var(--logo-height) * 1.87);
     object-fit: contain;
+    filter: brightness(0) invert(94%);
   }
 </style>

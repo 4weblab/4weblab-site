@@ -1,0 +1,64 @@
+---
+import SocialPreview from '../../components/SocialPreview.astro';
+import { root, image } from './beers';
+import Mark from './Mark.astro';
+import Arrow from './Arrow.astro';
+import './base.css';
+interface Props { page:'home'|'birre'|'visita'; title:string; }
+const {page,title}=Astro.props;
+const visit = root+'vieni-a-trovarci/';
+const pageTitle = `${title} | Fuori di Luppolo`;
+const pageDescription = "Fuori di Luppolo, birrificio artigianale di fantasia a Padova. Cinque birre da esplorare, taproom e visite guidate.";
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#fff3d6"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>{pageTitle}</title>
+  <SocialPreview title={pageTitle} description={pageDescription} image={`/images/portfolio/${Astro.url.pathname.split("/")[2]}.webp`} imageAlt={`Anteprima del progetto dimostrativo ${pageTitle}`} />
+  <meta name="description" content={pageDescription}/>
+  <link rel="icon" href={image('luppolo')}/>
+</head>
+<body class={page} id="inizio">
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header>
+    <div class="top">
+      <a class="logo" href={root} aria-label="Fuori di Luppolo, home"><Mark/></a>
+      <nav id="menu" aria-label="Menu principale">
+        <a aria-current={page==='home'?'page':undefined} href={root}>Home</a>
+        <a aria-current={page==='birre'?'page':undefined} href={root+'birre/'}>Le nostre birre</a>
+        <a aria-current={page==='visita'?'page':undefined} href={visit}>Vieni a trovarci</a>
+        <a href={visit+'#prenota'}>Prenota una visita <Arrow/></a>
+      </nav>
+      <button class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Apri menu"><span></span></button>
+    </div>
+  </header>
+  <main id="contenuto"><slot/></main>
+  <footer>
+    <a class="logo" href={root} aria-label="Fuori di Luppolo, home"><Mark/></a>
+    <p>Birrificio artigianale • Padova</p>
+    <p>Bevi responsabilmente. Solo per maggiorenni.</p>
+    <a href="#inizio" aria-label="Torna in alto"><Arrow/></a>
+  </footer>
+  <script>
+    const button=document.querySelector<HTMLButtonElement>('.toggle')!;
+    const nav=document.querySelector('nav')!;
+    const setMenu=(open:boolean)=>{
+      document.body.classList.toggle('expanded',open);
+      button.setAttribute('aria-expanded',String(open));
+      button.setAttribute('aria-label',open?'Chiudi menu':'Apri menu');
+      document.querySelectorAll<HTMLElement>('main,footer').forEach(el=>el.inert=open);
+    };
+    button.addEventListener('click',()=>setMenu(!document.body.classList.contains('expanded')));
+    nav.addEventListener('click',()=>setMenu(false));
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&document.body.classList.contains('expanded')){setMenu(false);button.focus();}
+    });
+    matchMedia('(max-width: 899px)').addEventListener('change',()=>setMenu(false));
+    window.addEventListener('pagehide',()=>setMenu(false));
+  </script>
+</body>
+</html>

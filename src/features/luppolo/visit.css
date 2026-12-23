@@ -1,0 +1,62 @@
+.visita section{padding:8vw calc(var(--side) + 1vw)}
+.welcome,.visit-story,.booking,.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:7vw}
+.visita .welcome{background:var(--gold);padding-block:calc(var(--nav) + 8.5vw) 8vw;grid-template-columns:42% 51%}
+.welcome .snap{transform:rotate(3deg)}
+.welcome .cta{background:var(--paper)}
+.welcome h1,.visita h2{transform:rotate(-4deg);margin:.36em 0;word-spacing:.04em}
+.welcome h1{font-size:clamp(72px,8.35vw,186px)}
+.visita .cta{margin-top:28px}
+.visita p+p{margin-top:1em}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,.9vw,18px);background:var(--ink);border-block:var(--line)}
+.frame{overflow:hidden;background:var(--sky);height:clamp(190px,21vw,440px);position:relative;isolation:isolate;display:flex;align-items:flex-start;justify-content:flex-end;padding:6% 4% 0}
+.frame::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#170a0759 1.4px,transparent 1.5px) 0 0/7px 7px;mask-image:linear-gradient(45deg,#000,transparent)}
+.frame img{width:53%;position:absolute;bottom:-24%;left:0;transform-origin:50% 100%;transform:rotate(13deg);animation:wave 3.8s ease-in-out infinite}
+.frame:nth-child(2){background:var(--lilac);justify-content:flex-start}
+.frame:nth-child(2) img{left:auto;right:4%;bottom:-12%;scale:-1 1;animation-delay:.7s}
+.frame:nth-child(3){background:#ff8951}
+.frame:nth-child(3) img{rotate:-16deg;animation-delay:1.5s}
+.frame figcaption{position:relative;width:52%;padding:8% 5%;font:400 clamp(18px,1.8vw,40px)/1.08 var(--loud);text-align:center;transform:rotate(5deg);background:white;border:var(--line);border-radius:50%;box-shadow:3px 4px var(--ink)}
+.frame figcaption::after{content:'';width:.8em;height:.8em;background:white;transform:rotate(45deg) skew(12deg,10deg);position:absolute;bottom:1%;left:20%;border-bottom:var(--line);border-right:var(--line)}
+.frame:nth-child(2) figcaption{transform:rotate(-6deg)}
+.frame:nth-child(2) figcaption::after{left:64%;bottom:-7%;transform:rotate(45deg)}
+@keyframes wave{0%,62%,100%{transform:rotate(13deg)}73%{transform:translateY(-7%) rotate(2deg)}85%{transform:rotate(17deg)}}
+.visita .choices{background:#ff9367;border-block:var(--line)}
+.choices h2{text-align:center;margin:0 0 1.1em}
+.places{align-items:stretch}
+.places article{display:flex;flex-direction:column;align-items:start}
+.places .snap{width:100%;margin-bottom:3vw;transform:rotate(-2deg)}
+.places article+article .snap{transform:rotate(2deg)}
+.visita h3{font-size:clamp(36px,3.8vw,86px);margin-bottom:.4em}
+.places strong{margin-top:auto;padding-top:1.3em;font-size:clamp(16px,1.12vw,24px)}
+.booking .frame{border:var(--line);margin-top:32px;height:clamp(190px,19vw,385px);background:var(--lilac);transform:rotate(-2deg);width:90%}
+.booking .frame img{width:48%}
+.ticket{background:white;border:var(--line);border-radius:24px;padding:clamp(22px,3.5vw,80px);box-shadow:7px 8px;display:grid;align-items:center;scroll-margin-top:calc(50px + var(--nav))}
+.ticket h3{font-size:clamp(34px,3.1vw,75px)}
+.ticket label,.ticket legend{display:block;font-weight:700;font-size:clamp(16px,1.15vw,24px)}
+.ticket fieldset{margin:0 0 1em;padding:0;border:0}
+.ticket legend{padding:0 0 .4em}
+.ticket fieldset label{display:inline-flex;align-items:center;margin-right:1em;cursor:pointer;min-height:44px}
+.ticket input{accent-color:var(--ink);width:20px;height:20px;margin:0 .5em 0 0}
+.ticket select{display:block;width:100%;border:2px solid;border-radius:10px;background:var(--paper);padding:.8em .4em;margin-top:.3em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin-top:1.4em}
+@media (max-width:950px){
+  .welcome h1{font-size:8vw}
+  .visita h2{font-size:6.4vw}
+  .visita .booking{padding-inline:var(--side);gap:3vw}
+  .ticket .cta{font-size:15px}
+}
+@media (max-width:760px){
+  .visita section,.visita .booking{display:flex;flex-direction:column;align-items:stretch;padding:62px 7vw;gap:40px}
+  .visita .welcome{display:flex;padding-top:122px}
+  .welcome h1{font-size:17vw;margin-block:.24em}
+  .strip{display:flex;flex-direction:column;gap:6px}
+  .frame,.booking .frame{height:56vw}
+  .frame figcaption{font-size:5.7vw}
+  .visit-story .snap{order:2}
+  .visita h2{font-size:12vw}
+  .places{display:flex;flex-direction:column;gap:64px}
+  .places .snap{margin-bottom:38px}
+  .booking .frame{width:100%}
+  .ticket .cta{font-size:15px;gap:.45em;padding-inline:1em}
+  .fields{gap:10px}
+}

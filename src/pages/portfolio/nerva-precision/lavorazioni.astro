@@ -1,0 +1,85 @@
+---
+import Shell from '../../../features/nerva/Shell.astro';
+import Icon from '../../../features/nerva/Icon.astro';
+import {photo} from '../../../features/nerva/catalogo';
+
+const processes=[
+  {name:'Fresatura a 5 assi', image:'fresa', alt:'Fresa in lavorazione sulle tasche di un componente in alluminio',
+   info:'Incliniamo il pezzo e l’utensile durante il taglio. Possiamo così seguire il profilo di una pala o raggiungere il fondo di una tasca profonda con una fresa corta.',
+   example:'Per una girante ricavata dal pieno simuliamo ogni passata tra le pale prima di avviare il ciclo.'},
+  {name:'Tornitura CNC',image:'tornio', alt:'Inserto da tornio a contatto con un albero in rotazione',
+   info:'Lavoriamo componenti cilindrici da barra o da grezzo. Se due diametri devono condividere lo stesso asse, cerchiamo di finirli senza mai rimuovere il pezzo dal mandrino.',
+   example:'Su un albero di trasmissione lavoriamo le sedi dei cuscinetti e gli spallamenti che ne determinano la posizione.'},
+  {name:'Finitura e controllo',image:'misura',alt:'Tastatore della macchina di misura sopra una flangia',
+   info:'Eliminiamo le bave, controlliamo gli spigoli e misuriamo le superfici di accoppiamento. Per rettifiche e trattamenti termici coinvolgiamo officine specializzate.',
+   example:'Su un mozzo verifichiamo la sede del cuscinetto e il piano su cui appoggia la ruota.'},
+];
+---
+<Shell page="lavorazioni/" title="Fresatura a 5 assi e tornitura CNC" description="Dalla lettura del disegno alla lavorazione di prototipi e piccole serie in alluminio, acciaio e titanio.">
+  <section class="banner dark">
+    <img src={photo('officina')} alt="Il reparto di lavorazioni CNC di NERVA" width="1536" height="1024" fetchpriority="high"/>
+    <div class="wrap">
+      <span class="kicker">Lavorazioni</span>
+      <h1>Fresatura e<br/>tornitura CNC.</h1>
+      <p>Un prototipo per il banco prova o un lotto di pezzi identici. Definiamo il ciclo di lavoro in base alla geometria, al materiale e alle quantità.</p>
+    </div>
+  </section>
+  <section class="wrap split process">
+    <div>
+      <span class="kicker">In officina</span>
+      <h2>Come lavoriamo il pezzo.</h2>
+      {processes.map((item,i)=><details name="processo" open={i===0}>
+        <summary>{item.name}<Icon name="plus"/></summary>
+        <p>{item.info}</p><p>{item.example}</p>
+      </details>)}
+    </div>
+    <div class="gallery">
+      {processes.map(({image,alt},i)=><img src={photo(image)} loading="lazy" alt={alt} width="1536" height="1024" hidden={i!==0}/>)}
+    </div>
+  </section>
+  <section class="materials silver">
+    <div class="wrap">
+      <span class="kicker">Materiali</span>
+      <h2>Da cosa partiamo.</h2>
+      <dl>
+        <div><dt>Alluminio</dt><dd>6082 e 7075</dd><dd>Per supporti e giranti partiamo da blocchi pieni. Nelle pareti sottili alterniamo sgrossatura e riprese per limitare le deformazioni.</dd></div>
+        <div><dt>Acciai</dt><dd>42CrMo4 e 18NiCrMo5</dd><dd>Per alberi e perni concordiamo con il progettista quali superfici rifinire dopo la bonifica o la cementazione.</dd></div>
+        <div><dt>Titanio</dt><dd>Grado 5</dd><dd>Su mozzi e staffe alleggerite dedichiamo particolare attenzione al raffreddamento durante il taglio e allo stato del filo dell’utensile.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Shell>
+<script>
+  const photos=document.querySelectorAll<HTMLImageElement>('.gallery img');
+  document.querySelectorAll('details').forEach((details,i)=>{
+    details.addEventListener('toggle',()=>{
+      if(details.open)photos.forEach((img,n)=>img.hidden=n!==i);
+    });
+  });
+</script>
+<style>
+  .process{grid-template-columns:45% 48%;gap:7%}
+  h2{margin-bottom:40px}
+  .gallery{height:100%;position:relative;overflow:hidden;border-radius:6px;min-height:475px}
+  .gallery img{position:absolute;height:100%;animation:focus-in .65s ease-out}
+  details{border-top:1px solid var(--line);padding:21px 0}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{display:flex;align-items:center;justify-content:space-between;font:600 clamp(21px,1.8vw,33px)/1.25 var(--display);letter-spacing:-.04em}
+  summary::-webkit-details-marker{display:none}
+  summary:hover, details[open] summary{color:#0a52d7}
+  summary :global(svg){transition:transform .32s}
+  details[open] :global(svg){transform:rotate(45deg)}
+  details p{margin:14px 0 0}
+  .materials{padding-block:var(--space)}
+  dl div{display:grid;grid-template-columns:26% 26% 1fr;border-top:1px solid #becbdb;padding-block:28px;gap:12px}
+  dt{font:600 clamp(24px,2.4vw,40px)/1.25 var(--display);letter-spacing:-.05em}
+  dd{color:var(--steel);font-size:clamp(16px,1.22vw,21px)}
+  dd:first-of-type{font:400 15px Mono,monospace;color:#114fc9;padding-top:7px}
+  @media(max-width:800px){
+    .process,dl div{grid-template-columns:1fr}
+    .process{gap:26px}
+    .gallery{min-height:0;aspect-ratio:1.42}
+    dd:first-of-type{padding-top:0}
+    h2{margin-bottom:26px}
+  }
+</style>

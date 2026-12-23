@@ -1,62 +1,176 @@
 ---
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Link { label: string; href: string }
 interface Props {
-  eyebrow: string;
+  label: string;
+  parent?: Link;
   title: string;
-  emphasis: string;
-  description: string;
-  symbol: '?' | 'Aa' | 'PD' | '↗';
-  action: { href: string; label: string };
+  titleId?: string;
+  emphasis?: string;
+  description?: string;
+  image: string;
+  position?: string;
+  action?: Link;
+  secondary?: Link;
 }
 
-const { eyebrow, title, emphasis, description, symbol, action } = Astro.props;
+const {
+  label, parent, title, titleId = 'titolo-pagina', emphasis, description,
+  image, position = '50% 50%', action, secondary,
+} = Astro.props;
+const items = [{ label: 'Home', href: '/' }, ...(parent ? [parent] : []), { label }];
+const start = emphasis ? title.indexOf(emphasis) : -1;
 ---
 
-<section class="hub-hero">
-  <span class="hub-hero-symbol" aria-hidden="true">{symbol}</span>
-  <div class="wrap hub-hero-content">
-    <p class="hero-location">{eyebrow}</p>
-    <h1>{title}<br /><em>{emphasis}</em></h1>
-    <p class="lead">{description}</p>
-    <a class="plain light" href={action.href}>{action.label} <span aria-hidden="true">↓</span></a>
+<section class="hub-hero" aria-labelledby={titleId}>
+  <div class="hub-hero-art">
+    <img class="hub-hero-image" src={image} alt="" style={{ objectPosition: position }} fetchpriority="high" decoding="async" />
+  </div>
+  <div class="hub-hero-inner">
+    <div class="hub-hero-copy">
+      <Breadcrumbs items={items} />
+      <h1 id={titleId}>{emphasis && start >= 0
+        ? <>{title.slice(0, start)}<em class:list={{ phrase: emphasis.length <= 11 }}>{emphasis}</em>{title.slice(start + emphasis.length)}</>
+        : title}</h1>
+      <div class="hub-hero-description">
+        {description && <p>{description}</p>}
+        <slot />
+      </div>
+      {action && (
+        <div class="actions hub-hero-actions">
+          <a class="button" href={action.href}>{action.label}</a>
+          {secondary && <a class="hub-hero-link" href={secondary.href}>{secondary.label}</a>}
+        </div>
+      )}
+      <slot name="meta" />
+    </div>
   </div>
 </section>
 
 <style>
+  :global(body:has(.hub-hero) .site-header) {
+    background: var(--ink);
+    box-shadow: none;
+    border-bottom: 0;
+  }
+
+  /* La testata fissa occupa i primi pixel. La foto inizia al suo bordo inferiore. */
   .hub-hero {
+    --hero-height: 35rem;
     position: relative;
     isolation: isolate;
-    display: grid;
-    align-items: start;
-    min-block-size: 700px;
-    padding-block: 110px 64px;
-    overflow: hidden;
-    color: white;
-    background: radial-gradient(circle at 78% 22%, #2d5688 0, transparent 31%), var(--ink);
+    padding-top: var(--header-height);
+    color: var(--paper);
+    background: var(--ink);
   }
 
-  .hub-hero-content { position: relative; z-index: 1; margin-block: 0; }
-  .hub-hero-content h1 { max-inline-size: 56rem; margin: 0; }
-  .hub-hero-content h1 em { margin: 0; padding: 0; color: var(--lime); background: transparent; }
-  .hub-hero-content .lead { max-inline-size: 43rem; margin: 24px 0 20px; color: #d0d9e6; }
-  .hub-hero-content .plain { display: inline-block; margin: 0; }
-
-  .hub-hero-symbol {
+  .hub-hero-art {
     position: absolute;
-    inset: 50% clamp(24px, 7vw, 116px) auto auto;
-    transform: translateY(-50%);
-    color: rgb(255 255 255 / .055);
-    font: 600 clamp(180px, 32vw, 480px)/1 var(--serif);
-    letter-spacing: -.08em;
-    white-space: nowrap;
-    pointer-events: none;
+    z-index: -1;
+    inset: var(--header-height) 0 0 auto;
+    width: 54%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / .12) 17%, #000 62%);
   }
 
-  @media (max-width: 680px) {
-    .hub-hero {
-      min-block-size: 590px;
-      padding-block: 52px 48px;
-    }
+  .hub-hero .hub-hero-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-    .hub-hero-symbol { inset-inline-end: 14px; }
+  /* L'altezza resta fissa per ogni formato. min-content protegge il testo ingrandito. */
+  .hub-hero-inner {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(1180px, calc(100% - 80px));
+    height: var(--hero-height);
+    min-height: min-content;
+    margin-inline: auto;
+    padding-block: 44px 24px;
+  }
+
+  .hub-hero-copy { width: 55%; min-width: 0; }
+  .hub-hero :global(.site-breadcrumb) {
+    margin: 0 0 18px;
+    color: var(--label-dark);
+    font: 500 .8125rem/1.5 var(--sans);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .hub-hero :global(.site-breadcrumb ol) { flex-wrap: nowrap; min-width: 0; }
+  .hub-hero :global(.site-breadcrumb li),
+  .hub-hero :global(.site-breadcrumb a) { font: inherit; }
+  .hub-hero :global(.site-breadcrumb li:last-child) { min-width: 0; }
+  .hub-hero :global([aria-current="page"]) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .hub-hero h1 {
+    margin: 0;
+    font: 700 clamp(2.5rem, 4.2vw, 3.5rem)/1.07 var(--sans);
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  .hub-hero h1 em { font: inherit; color: var(--lime); }
+  .hub-hero h1 .phrase { display: inline-block; max-width: 100%; }
+  .hub-hero-description { margin-top: 22px; max-width: 38rem; }
+  .hub-hero .hub-hero-description :global(p) {
+    margin: 0;
+    color: #e2e8f1;
+    font: 400 1.125rem/1.5 var(--sans);
+    text-wrap: pretty;
+  }
+  .hub-hero .hub-hero-description :global(p + p) { margin-top: .65em; }
+  .hub-hero .hub-hero-actions { gap: 8px 24px; margin-top: 26px; }
+  .hub-hero .hub-hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    font: 700 .9375rem/1.35 var(--sans);
+  }
+  .hub-hero .hub-hero-actions .button { padding: 11px 18px; border-radius: 6px; text-align: center; }
+  .hub-hero-link { color: white; text-underline-offset: .3em; }
+  .hub-hero-link:hover { color: var(--lime); }
+  .hub-hero a:focus-visible { outline-color: var(--lime); }
+
+  @media (max-width: 1100px) {
+    .hub-hero-inner { width: calc(100% - 64px); padding-block: 32px 20px; }
+    .hub-hero-copy { width: 59%; }
+    .hub-hero-art { width: 50%; }
+    .hub-hero .hub-hero-description :global(p) { font-size: 1.0625rem; }
+  }
+
+  @media (max-width: 900px) {
+    .hub-hero { --hero-height: 38rem; }
+    .hub-hero-copy { width: 64%; }
+    .hub-hero-art { width: 46%; }
+    .hub-hero .hub-hero-actions { gap: 4px 16px; }
+    .hub-hero .hub-hero-actions a { font-size: .875rem; }
+  }
+
+  @media (max-width: 700px) {
+    .hub-hero { --hero-height: 40rem; overflow: clip; }
+    .hub-hero-inner { width: 100%; padding-block: 36px 20px; }
+    .hub-hero-copy { grid-area: 1 / 1; width: min(calc(100% - 40px), 28rem); margin-left: 20px; }
+    /* La sfumatura segue l'altezza del testo anche quando cambia il numero di righe. */
+    .hub-hero-inner::before {
+      content: '';
+      grid-area: 1 / 1;
+      z-index: -1;
+      margin-block: -36px -112px;
+      background: linear-gradient(180deg, var(--ink), rgb(16 26 45 / .78) 14%, rgb(16 26 45 / .76) calc(100% - 112px), transparent);
+      pointer-events: none;
+    }
+    .hub-hero-inner:has(.hub-hero-actions)::before { margin-bottom: -68px; }
+    .hub-hero-art {
+      width: 100%;
+      mask-image: linear-gradient(108deg, transparent 5%, rgb(0 0 0 / .58) 58%, #000 90%);
+    }
+    .hub-hero h1 { font-size: clamp(2rem, 8.5vw, 2.625rem); }
+    .hub-hero :global(.site-breadcrumb) { margin-bottom: 14px; }
+    .hub-hero-description { margin-top: 18px; }
+    .hub-hero .hub-hero-description :global(p) { font-size: 1rem; line-height: 1.45; }
+    .hub-hero .hub-hero-actions { margin-top: 20px; }
+  }
+
+  @media (max-width: 359px) {
+    .hub-hero { --hero-height: 42rem; }
   }
 </style>

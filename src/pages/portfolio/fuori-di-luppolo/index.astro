@@ -1,0 +1,83 @@
+---
+import Shell from '../../../features/luppolo/Shell.astro';
+import Arrow from '../../../features/luppolo/Arrow.astro';
+import Splash from '../../../features/luppolo/Splash.astro';
+import Foam from '../../../features/luppolo/Foam.astro';
+import Fridge from '../../../features/luppolo/Fridge.astro';
+import {beers, root, image} from '../../../features/luppolo/beers';
+import '../../../features/luppolo/home.css';
+const fridge=root+'birre/';
+const visit=root+'vieni-a-trovarci/';
+---
+<Shell page="home" title="Birrificio artigianale a Padova">
+  <Foam/>
+  <section class="poster">
+    <div class="pitch">
+      <div class="tag"><svg viewBox="0 0 42 36" width="36" aria-hidden="true"><g fill="currentColor"><path d="M37 1c-1 6-7 10-13 12 1-7 6-12 13-12M23 11C19 10 14 6 14 2c5 0 11 2 9 9M24 14c5-3 13-1 16 2-4 4-12 4-16-2M17 9l-2 9-9-3q4-6 11-6M20 11q6 8 0 14l-4-4zM5 17l8 3-6 5-6-2zM15 22l3 5-7 4-3-4zM1 25l5 3 3 5-9 2z"/></g></svg>
+        Birrificio artigianale <b>•</b> Padova</div>
+      <h1><span>Birre serie.</span> <span>Noi un po’</span> <span>meno.<svg viewBox="0 0 124 102" aria-hidden="true"><g fill="currentColor"><path d="M6 57C30 17 45 4 54 8Q69 16 6 57M21 71Q85 12 97 33Q106 43 21 71M27 86Q111 54 110 75Q112 90 27 86"/></g></svg></span></h1>
+      <a class="cta" href={fridge}>Scopri le birre <Arrow/></a>
+    </div>
+    <div class="lineup">
+      <Splash/>
+      {[1,2,0,3,4].map(i=>(
+        <a class={'bottle b-'+i} href={fridge+'#'+beers[i].id} aria-label={'Scopri '+beers[i].name}>
+          <img src={image(beers[i].id)} alt={beers[i].name} width="380" height="1447" fetchpriority="high"/>
+        </a>
+      ))}
+    </div>
+  </section>
+  <div class="ticker" aria-hidden="true">
+    {[0,1,2,3].map(()=> <div>{beers.map((b,i)=><span>
+      <svg viewBox="0 0 50 50" width="32"><path fill="currentColor" d="M25 0l4 15L41 6l-6 14 15 1-13 8 10 11-15-4-1 14-7-13-10 12 2-15-16 4 12-11L0 19l16-1L9 4l13 11Z"/></svg>
+      {i===4?'Edizione limitata':b.style}
+    </span>)}</div>)}
+  </div>
+  <section class="feature origin">
+    <div class="photo">
+      <div class="snap"><img src={image('soci')} alt="Giulia e Leo tra i fermentatori del birrificio" width="756" height="500" loading="lazy"/></div>
+      <img class="buddy" src={image('luppolo')} alt="" loading="lazy"/>
+    </div>
+    <div>
+      <p class="tag">Fuori di Luppolo</p>
+      <h2>Il piano era fare una birra.</h2>
+      <p>Ne sono venute cinque. Siamo Giulia e Leo e nel nostro birrificio a Padova mettiamo le mani in pasta. Anzi, nel malto. Dalla prima cotta alle etichette, qui dentro c’è un po’ di noi.</p>
+      <a href={visit} class="cta">Conoscici meglio <Arrow/></a>
+    </div>
+  </section>
+  <section class="gang">
+    <div class="teaser">
+      <div>
+        <h2>Voci dal frigo.</h2>
+        <p>Quattro presenze fisse e un’ospite con la miccia corta. Scegli chi far uscire per prima.</p>
+        <a class="cta" href={fridge}>Apri il frigorifero <Arrow/></a>
+      </div>
+      <Fridge preview/>
+    </div>
+    <div class="crew">
+      {beers.map(({id,name,color,style})=><a href={fridge+'#'+id} style={'--beer:'+color}>
+        <img src={image(id+'-sticker')} width="512" height="512" alt="" loading="lazy"/>
+        <h3>{name}</h3>
+        <span>{style}</span>
+      </a>)}
+    </div>
+  </section>
+  <section class="feature special">
+    <div>
+      <p class="tag">Edizione limitata · Black IPA</p>
+      <h2>L’Esaurita</h2>
+      <p>Abbiamo battezzato la nostra stagionale prima di contare le bottiglie. Cacao, caffè e un’esplosione di mandarino. Quando finisce, per una volta, sarà proprio il caso di dirlo.</p>
+      <a class="cta" href={fridge+'#esaurita'}>Scopri la stagionale <Arrow/></a>
+    </div>
+    <div class="blast"><img src={image('esaurita')} alt="La Black IPA in bottiglia" loading="lazy"/><img src={image('esaurita-sticker')} alt="" loading="lazy"/></div>
+  </section>
+  <section class="feature meetup">
+    <div class="snap"><img src={image('taproom')} width="756" height="500" alt="I tavoli della taproom a Padova" loading="lazy"/></div>
+    <div>
+      <p class="tag">La taproom</p>
+      <h2>Ci vediamo alla spina?</h2>
+      <p>I tavoloni sono lunghi, la strada dalla sala cotte al bancone è cortissima. Vieni a curiosare tra i tini o fermati per un tagliere con gli amici.</p>
+      <a class="cta" href={visit}>Vieni a trovarci <Arrow/></a>
+    </div>
+  </section>
+</Shell>

@@ -1,0 +1,212 @@
+---
+interface Props { studio: string }
+const { studio } = Astro.props;
+const tools = [
+  {
+    icon: 'clienti',
+    title: 'Gestione clienti e preventivi',
+    text: 'Raccogliere anagrafiche, offerte e storico dei contatti. Chi segue una richiesta può vedere a che punto è e ritrovare il preventivo inviato.',
+  },
+  {
+    icon: 'lavorazioni',
+    title: 'Commesse e lavorazioni',
+    text: 'Seguire gli ordini di lavoro, assegnare attività, registrare le ore e segnalare eventuali problemi durante le lavorazioni.',
+  },
+  {
+    icon: 'agenda',
+    title: 'Appuntamenti e prenotazioni online',
+    text: 'Organizzare il calendario in base alla disponibilità di personale, sale e attrezzature. I clienti possono prenotare online i servizi che scegli di rendere disponibili.',
+  },
+  {
+    icon: 'pratiche',
+    title: 'Pratiche, documenti e scadenze',
+    text: 'Raccogliere i documenti di ogni pratica, assegnare le attività ai collaboratori e vedere quali scadenze si avvicinano.',
+  },
+  {
+    icon: 'calcolo',
+    title: 'Calcolatori e preventivatori personalizzati',
+    text: 'Usare misure, quantità e listini per ottenere un calcolo o preparare un’offerta secondo le regole della tua azienda.',
+  },
+  {
+    icon: 'accesso',
+    title: 'Aree riservate per clienti e collaboratori',
+    text: 'Dare a ciascuno un accesso per consultare i documenti che lo riguardano, inviare richieste o verificare lo stato di un servizio.',
+  },
+];
+---
+
+<section class="apps-band apps-dark apps-tools" aria-labelledby="lavoro-quotidiano">
+  <div class="wrap apps-split">
+    <div>
+      <h2 id="lavoro-quotidiano">Esempi di gestionali e applicazioni web su misura</h2>
+      <div class="apps-keyboard" role="group" aria-labelledby="lavoro-quotidiano">
+        <div class="apps-keys">
+          {tools.map(({ icon, title }, i) => (
+            <button type="button" disabled aria-label={title} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`funzione-${icon}`}>
+              <img src={`${studio}/${icon}.webp`} width="340" height="340" loading="lazy" decoding="async" alt="" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="apps-use-cases">
+      {tools.map(({ icon, title, text }, i) => (
+        <details name="funzioni" id={`funzione-${icon}`} open={i === 0}>
+          <summary>
+            <h3>
+              <img src={`${studio}/${icon}.webp`} width="340" height="340" loading="lazy" decoding="async" alt="" />
+              {title}
+              <span class="apps-toggle" aria-hidden="true"></span>
+            </h3>
+          </summary>
+          <p>{text}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const keyboard = document.querySelector<HTMLElement>('.apps-keyboard');
+  if (keyboard) {
+    for (const key of keyboard.querySelectorAll('button')) {
+      const panel = document.getElementById(key.getAttribute('aria-controls')!);
+      if (!(panel instanceof HTMLDetailsElement)) continue;
+      key.disabled = false;
+      key.addEventListener('click', () => { panel.open = !panel.open; });
+      panel.addEventListener('toggle', () => key.setAttribute('aria-expanded', String(panel.open)));
+      const heading = panel.querySelector('summary')!;
+      for (const [source, target] of [[key, heading], [heading, key]]) {
+        source.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') target.classList.add('is-linked');
+        });
+        source.addEventListener('pointerleave', () => target.classList.remove('is-linked'));
+        source.addEventListener('focus', () => target.classList.toggle('is-focused', source.matches(':focus-visible')));
+        source.addEventListener('blur', () => target.classList.remove('is-focused'));
+      }
+    }
+
+    const pointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    keyboard.addEventListener('pointermove', (event) => {
+      if (!pointer.matches) return;
+      const bounds = keyboard.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      keyboard.style.setProperty('--tilt-x', `${-y * 12}deg`);
+      keyboard.style.setProperty('--tilt-y', `${x * 14}deg`);
+    });
+    keyboard.addEventListener('pointerleave', () => {
+      keyboard.style.removeProperty('--tilt-x');
+      keyboard.style.removeProperty('--tilt-y');
+    });
+  }
+</script>
+
+<style>
+  .apps-tools {
+    --apps-line: rgb(202 218 244 / .25);
+    background: radial-gradient(ellipse 42% 72% at 25% 63%, #223757, transparent), var(--ink);
+  }
+  .apps-tools .wrap { align-items: start; }
+  .apps-tools h2 { font-size: clamp(2.2rem, 3.65vw, 3.25rem); }
+  .apps-keyboard {
+    max-width: 470px;
+    margin-top: 2rem;
+    padding: .8rem 1rem 1rem .5rem;
+    perspective: 80rem;
+    perspective-origin: 50% 30%;
+  }
+  .apps-keys {
+    display: grid;
+    pointer-events: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(.55rem, 1.15vw, 1.1rem);
+    padding: clamp(.9rem, 1.7vw, 1.6rem);
+    border-radius: 9% / 13%;
+    background: linear-gradient(147deg, #485a73, #213149 43%, #263a59);
+    box-shadow:
+      inset 1px 2px 2px #c5d3eb99, inset -1px -2px 2px #0e162a, 0 2px 0 #121b2c,
+      0 10px 0 #0c1525, 0 12px 0 #344561, 0 32px 32px -10px #020713aa;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(23deg + var(--tilt-x, 0deg))) rotateY(calc(10deg + var(--tilt-y, 0deg))) rotateZ(-8deg);
+  }
+  .apps-keys button {
+    display: grid;
+    position: relative;
+    /* I tasti restano davanti alla base anche durante la rotazione in prospettiva. */
+    pointer-events: auto;
+    transform: translateZ(2px);
+    min-width: 0;
+    aspect-ratio: 1;
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+    border-radius: 23%;
+    background: #0c1526;
+    box-shadow: inset 0 5px 8px #081122, 0 1px 2px #a5b8d673;
+    transform-style: preserve-3d;
+  }
+  .apps-keys button::before, .apps-keys button::after {
+    content: '';
+    position: absolute;
+    inset: 3%;
+    border-radius: 22%;
+    pointer-events: none;
+  }
+  .apps-keys button::before {
+    background: linear-gradient(140deg, #f8fafc, #cdd7e3);
+    box-shadow: inset 2px 2px 3px #fff, inset -2px -2px 2px #b1bccb,
+      0 2px 0 #70819b, 0 4px 0 #8e9bb1, 0 6px 0 #526782, 0 10px 7px #040d2199;
+    transform: translateZ(11px) translateY(-4px);
+  }
+  .apps-keys img {
+    width: 90%;
+    place-self: center;
+    transform: translateZ(21px) translateY(-4px);
+    pointer-events: none;
+    filter: drop-shadow(0 5px 2px #0f17293d);
+  }
+  .apps-keys button[aria-expanded=true]::before {
+    background: #354c69;
+    box-shadow: inset 0 0 12px #070d18, 0 0 0 3px var(--lime), 0 0 26px #d7f54a66;
+    transform: translateZ(2px);
+  }
+  .apps-keys button[aria-expanded=true] img { transform: translateZ(10px); }
+  .apps-keys button:active img, .apps-keys button:active::before { transform: translateZ(0) scale(.96); }
+  .apps-keys button:focus-visible { outline: 3px solid white; outline-offset: 6px; }
+  .apps-use-cases { align-self: center; }
+  .apps-use-cases h3 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: clamp(1.2rem, 1.67vw, 1.45rem);
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+  .apps-use-cases h3 img { display: none; }
+  .apps-use-cases details[open] h3 { color: var(--lime); }
+  .apps-use-cases details p { font-size: 1.05rem; }
+  .apps-use-cases h3 { transition: color .2s; }
+  .apps-use-cases summary:is(.is-linked, .is-focused) h3 { color: var(--lime); }
+  .apps-keys button[aria-expanded=false]:is(.is-linked, .is-focused)::before {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .apps-keys { transition: transform .6s var(--ease-out); }
+    .apps-keys button::before, .apps-keys img { transition: transform .34s var(--ease-out), box-shadow .32s; }
+    @media (hover: hover) {
+      .apps-keys button:not(:active):is(:hover, .is-linked) img { transform: translateZ(32px) translateY(-5px) rotate(5deg); }
+    }
+  }
+  @media (max-width: 800px) {
+    .apps-tools { background: var(--ink); }
+    .apps-tools h2 { font-size: clamp(1.875rem, 8.5vw, 2.5rem); }
+    .apps-keyboard { display: none; }
+    .apps-use-cases h3 { gap: .75rem; font-size: clamp(1.0625rem, 4.7vw, 1.25rem); }
+    .apps-use-cases h3 img { display: block; width: clamp(2.8rem, 14vw, 4.2rem); flex: none; }
+    .apps-use-cases .apps-toggle { flex-basis: 1.65rem; height: 1.65rem; }
+    .apps-use-cases summary { padding-block: 1rem; }
+    .apps-use-cases details p { font-size: 1rem; }
+  }
+</style>

@@ -1,0 +1,98 @@
+@import '@fontsource/bodoni-moda/latin-400.css';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@font-face { font-family: DM; src: url('/fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Mono; src: url('/fonts/dm-mono-latin.woff2') format('woff2'); font-display: swap; }
+:root {
+  --paper: #f5f2eb;
+  --sand: #d8cbb8;
+  --wood: #ad8965;
+  --ink: #222220;
+  --type: 'Cormorant Garamond Variable', Georgia, serif;
+  --edge: clamp(24px, 4.25vw, 105px);
+  --top: clamp(22px, 4.7dvh, 60px);
+  --bottom: clamp(20px, 5dvh, 62px);
+  --ease: cubic-bezier(.22,.72,.16,1);
+  font-family: DM, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, figure, dialog, fieldset, legend { margin: 0; padding: 0; }
+body:not(.studio), html:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+body { --chrome: var(--ink); }
+body[data-light="true"] { --chrome: var(--paper); }
+button, a, label { color: inherit; font: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button, dialog, fieldset { border: 0; background: none; padding: 0; }
+button { touch-action: manipulation; }
+button:disabled { cursor: auto; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+::selection { color: var(--ink); background: var(--sand); }
+img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+h1,h2,h3 { font: 400 1em/1 var(--type); letter-spacing: -.05em; }
+.note { font: 400 clamp(10px,.78vw,14px)/1.4 Mono, monospace; letter-spacing: .075em; text-transform: uppercase; }
+.copy { font: 400 clamp(16px,1.18vw,22px)/1.58 DM, sans-serif; letter-spacing: -.015em; max-width: 39ch; text-wrap: pretty; }
+.mast {
+  position: fixed; top: var(--top); left: var(--edge); right: var(--edge);
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--chrome); transition: color .45s; z-index: 4; pointer-events: none;
+}
+.mast>* { pointer-events: auto; }
+.brand { display: inline-flex; flex-direction: column; font: 400 clamp(38px,3.55vw,77px)/.9 'Bodoni Moda', serif; letter-spacing: -.073em; }
+.brand span { font: 500 .217em/1 DM,sans-serif; text-transform: uppercase; letter-spacing: .56em; margin: .87em 0 0 .24em; }
+.toggle { display: flex; align-items: center; gap: 16px; height: 46px; font-size: clamp(15px,1.13vw,20px); }
+.toggle i { display: grid; width: 35px; gap: 7px; }
+.toggle i::before,.toggle i::after { content: ''; height: 1px; background: currentColor; transition: transform .45s var(--ease); }
+.toggle:not(.cross):hover i::before { transform: translateX(4px); }
+.toggle:not(.cross):hover i::after { transform: translateX(-4px); }
+.cross i::before { transform: translateY(4px) rotate(45deg); }
+.cross i::after { transform: translateY(-4px) rotate(-45deg); }
+.cross:hover i { transform: rotate(90deg); transition: transform .6s var(--ease); }
+dialog { width: 100%; max-width: none; height: 100dvh; max-height: none; overflow: hidden; background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: transparent; }
+#navigation { --chrome: var(--ink); }
+#navigation[open] { display: flex; align-items: center; animation: cover .8s var(--ease) both; }
+#navigation.closing { animation: uncover .42s ease-in-out both; }
+@keyframes cover { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes uncover { from { clip-path: inset(0); } to { clip-path: inset(0 0 100%); } }
+.menu-view { position: absolute; width: 32vw; left: 10vw; height: 61dvh; overflow: hidden; }
+.menu-view img { position: absolute; inset: 0; opacity: 0; transition: opacity .65s, transform 1.3s var(--ease); transform: scale(1.09); }
+.menu-view .visible { transform: none; opacity: 1; }
+#navigation nav { margin-left: 48vw; display: grid; justify-items: start; animation: rise .8s .12s both var(--ease); }
+#navigation nav a { display: flex; gap: 1.6vw; font: 400 min(6.6vw,14dvh)/1.25 var(--type); letter-spacing: -.055em; transition: color .35s, translate .6s var(--ease); }
+#navigation sup { font: 12px Mono,monospace; letter-spacing: 0; margin-top: 2.1em; }
+#navigation nav a:hover, #navigation nav a:focus-visible { color: #825d3e; translate: 1.5vw; }
+#navigation [aria-current] sup { text-decoration: underline; text-underline-offset: .4em; }
+.signature { position: absolute; left: var(--edge); bottom: var(--bottom); }
+@keyframes rise { from { transform: translateY(32px); opacity: 0; } }
+.action { display: inline-flex; align-items: center; gap: 20px; font-size: clamp(15px,1.14vw,22px); min-height: 46px; }
+.action::after { content: '↗'; font: 1.35em Arial,sans-serif; transition: transform .45s var(--ease); }
+.action:hover::after { transform: translate(4px,-4px); }
+#pointer { display: none; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 30; mix-blend-mode: difference; }
+.has-pointer, .has-pointer * { cursor: none; }
+.has-pointer #pointer { display: block; }
+#pointer::after { content: ''; position: absolute; translate: -50% -50%; width: 9px; height: 9px; background: white; border: 1px solid white; border-radius: 50%; transition: width .28s, height .28s, background .28s; }
+#pointer.link::after { width: 38px; height: 38px; background: transparent; }
+#pointer.drag::after { width: 20px; height: 20px; background: transparent; }
+@media (max-aspect-ratio: 4/5) {
+  #navigation[open] { flex-direction: column; justify-content: center; align-items: start; gap: 4vh; padding: 5vh var(--edge) 0; }
+  .menu-view { position: relative; width: 100%; height: 31dvh; left: 0; }
+  #navigation nav { margin: 0; }
+  #navigation nav a { font-size: min(12.5vw,9dvh); gap: 4vw; }
+  #navigation sup { font-size: 10px; margin-top: 1.5em; }
+}
+@media (max-width: 650px), (max-height: 540px) {
+  :root { --top: 24px; --bottom: 24px; }
+  .brand { font-size: 35px; }
+  .toggle { gap: 11px; font-size: 14px; }
+  .toggle i { width: 28px; }
+}
+@media (max-height: 540px) {
+  :root { --top: 12px; --bottom: 12px; }
+  #navigation sup { margin-top: 1em; }
+  .brand { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

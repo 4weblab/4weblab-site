@@ -2,41 +2,53 @@
 import '../styles/global.css';
 import '../styles/service-copy.css';
 import '../styles/web-app-service.css';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SoftwareSelector from '../features/software-su-misura/SoftwareSelector.astro';
+import ClarityScreens from '../features/software-su-misura/ClarityScreens.astro';
+import HubHero from '../components/HubHero.astro';
 import SeoHead from '../components/SeoHead.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { SITE, sitePath } from '../config/site';
 
-const name = 'Software su misura per aziende';
-const title = `Sviluppo software su misura per aziende | ${SITE.name}`;
-const description = 'Sviluppo di gestionali personalizzati per aziende. Segui commesse, ore lavorate, interventi e preventivi con un software su misura per il tuo processo.';
+const name = 'Gestionali e software su misura per aziende';
+const title = `Gestionali e software su misura per aziende | ${SITE.name} Padova`;
+const description = 'Sviluppiamo gestionali e applicazioni web su misura per aziende, PMI, studi professionali e negozi. Dai preventivi e dalle prenotazioni alle aree riservate.';
 const pageUrl = sitePath('/software-su-misura/');
 const images = '/images/applicazioni-web-su-misura';
+const studio = images + '/studio';
 const whatsapp = `https://wa.me/${SITE.telephone.slice(1)}`;
 const faqs = [
   {
-    question: 'Quando conviene sviluppare un software su misura?',
-    answer: 'Quando un’attività ricorrente richiede ancora molto lavoro manuale o quando i programmi che usi lasciano scoperto un passaggio importante. Durante il primo confronto valuto anche se il problema si può risolvere configurando meglio uno strumento che hai già.',
+    "question": "Devo sapere già come dovrebbe funzionare il software?",
+    "answer": "Ti basta raccontarci il problema o mostrarci come svolgi oggi quel lavoro. Definiamo insieme le funzionalità durante l’analisi."
   },
   {
-    question: 'Quanto costa un gestionale su misura e quanto tempo serve?',
-    answer: 'Dipende dalle funzioni, da chi userà il software, dai dati da recuperare e dai programmi da collegare. Per un preventivo, raccontami un lavoro da gestire, per esempio come aprite una commessa, come registrate le ore e chi controlla l’avanzamento. Da lì possiamo stimare il costo e i tempi della prima versione.',
+    "question": "Potete sviluppare anche un’applicazione per una singola funzione?",
+    "answer": "Sì. Può servire per fare un calcolo, raccogliere informazioni, gestire gli appuntamenti o svolgere un’altra operazione specifica."
   },
   {
-    question: 'Posso usarlo anche dal telefono? Chi può vedere i dati?',
-    answer: 'Il software si apre dal browser su computer, tablet e smartphone. Gli accessi si definiscono in base al ruolo. Per esempio, un tecnico può vedere i propri interventi, l’ufficio il calendario completo e un cliente i documenti della sua pratica.',
+    "question": "Posso continuare a usare i miei programmi attuali?",
+    "answer": "Sì. Il nuovo software può funzionare in autonomia. Se deve scambiare dati con altri programmi, verifichiamo la compatibilità durante l’analisi."
   },
   {
-    question: 'Come funziona l’assistenza dopo la consegna?',
-    answer: 'Nel preventivo trovi le condizioni di hosting e assistenza, come esportare i dati e come richiedere modifiche. Se in seguito cambia una procedura o vuoi coinvolgere un altro reparto, possiamo valutare come estendere il software.',
+    "question": "Posso recuperare i dati che ho già?",
+    "answer": "Esaminiamo i file e i formati disponibili per capire quali informazioni possiamo importare e come farlo."
   },
+  {
+    "question": "Posso aggiungere funzionalità in futuro?",
+    "answer": "Sì. Quando emerge una nuova esigenza, valutiamo quali modifiche servono e come integrarle nel software esistente."
+  },
+  {
+    "question": "Quanto tempo richiede lo sviluppo?",
+    "answer": "Dipende dalle funzioni concordate e dalla complessità del progetto. Ti diamo una stima insieme al preventivo."
+  }
 ];
 const structuredData = [{
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'BreadcrumbList',
+      '@id': pageUrl + '#breadcrumb',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: sitePath('/') },
         { '@type': 'ListItem', position: 2, name, item: pageUrl },
@@ -50,7 +62,9 @@ const structuredData = [{
       url: pageUrl,
       inLanguage: 'it-IT',
       isPartOf: { '@id': `${SITE.url}/#website` },
-      mainEntity: { '@id': `${pageUrl}#service` },
+      mainEntity: { '@id': pageUrl + '#service' },
+      breadcrumb: { '@id': pageUrl + '#breadcrumb' },
+      hasPart: { '@id': pageUrl + '#domande' },
     },
     {
       '@type': 'Service',
@@ -58,9 +72,23 @@ const structuredData = [{
       name,
       description,
       url: pageUrl,
-      serviceType: 'Sviluppo software su misura',
+      serviceType: 'Sviluppo di gestionali e applicazioni web su misura',
+      mainEntityOfPage: { '@id': pageUrl + '#webpage' },
       provider: { '@id': `${SITE.url}/#business` },
       areaServed: { '@type': 'Country', name: 'Italia' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': pageUrl + '#domande',
+      url: pageUrl + '#domande',
+      name: 'Domande frequenti sui gestionali e software su misura',
+      inLanguage: 'it-IT',
+      isPartOf: { '@id': pageUrl + '#webpage' },
+      mainEntity: faqs.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
     },
   ],
 }];
@@ -78,126 +106,90 @@ const structuredData = [{
   </head>
   <body class="web-app-body">
     <a class="skip" href="#contenuto">Vai al contenuto</a>
-    <SiteHeader contactTarget="#parliamo" />
+    <SiteHeader />
     <main id="contenuto" class="service-page-copy web-app-page">
-      <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: name }]} /></div></div>
+      <HubHero
+        label={name}
+        title={name}
+        emphasis="su misura"
+        image="/images/applicazioni-web-su-misura/agenda.svg"
+        action={{ href: "#parliamo", label: "Parliamo del tuo progetto" }}
+        secondary={{ href: "#lavoro-quotidiano", label: "Scopri cosa possiamo realizzare ↓" }}
+      >
+        <p>Realizziamo gestionali e applicazioni web per aziende, PMI, studi professionali e negozi. Possiamo sviluppare uno strumento che più persone usano ogni giorno oppure un’applicazione per una singola operazione, come un calcolo, una prenotazione o la raccolta di dati.</p>
+        <p>Partiamo da come lavori oggi e da quello che vorresti semplificare.</p>
+      </HubHero>
 
-      <section class="apps-hero" aria-labelledby="titolo-pagina">
-        <div class="wrap apps-hero-grid">
-          <div class="apps-hero-copy">
-            <h1 id="titolo-pagina">Software <span>su misura</span> per aziende</h1>
-            <p>Sviluppo gestionali personalizzati per aziende che oggi seguono commesse, ore lavorate o interventi tra fogli Excel, email e programmi diversi. Possiamo partire dal passaggio che crea più lavoro: registrare le ore di una commessa, aggiornare un intervento dal telefono o vedere quali preventivi aspettano un’approvazione.</p>
-            <p>Sono Carlo Fullin, titolare di 4 Web Lab. Seguo aziende, studi professionali e altre attività, anche da remoto.</p>
-            <div class="actions">
-              <a class="button" href="#parliamo">Raccontami come lavorate</a>
-              <a class="apps-text-link" href="#clarity">Guarda Clarity <span aria-hidden="true">↓</span></a>
-            </div>
-          </div>
-          <figure class="apps-hero-visual">
-            <div class="apps-device-stage">
-              <div class="apps-desktop-frame">
-                <img src={`${images}/dettaglio-desktop-1200.webp`} srcset={`${images}/dettaglio-desktop-600.webp 600w, ${images}/dettaglio-desktop-1200.webp 1200w`} sizes="(max-width: 760px) 78vw, (max-width: 1228px) 40vw, 495px" width="1200" height="521" alt="Clarity su desktop, dettaglio di una commessa con fasi di lavorazione e cronologia" fetchpriority="high" />
-              </div>
-              <div class="apps-phone-frame">
-                <img src={`${images}/commesse-mobile-480.webp`} srcset={`${images}/commesse-mobile-240.webp 240w, ${images}/commesse-mobile-480.webp 480w`} sizes="(max-width: 760px) 28vw, 145px" width="480" height="800" alt="Clarity su smartphone, elenco delle commesse e stato dei lavori" decoding="async" />
-              </div>
-            </div>
-            <figcaption>Clarity su computer e smartphone, con dati dimostrativi.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="apps-band apps-dark" aria-labelledby="dato-unico">
-        <div class="wrap apps-split apps-data">
-          <div>
-            <h2 id="dato-unico">Inserisci i dati una volta sola</h2>
-            <p>Un tecnico finisce un intervento, compila il rapportino e manda le foto all’ufficio. Il giorno dopo qualcuno riapre il messaggio, cerca la scheda del cliente e trascrive tutto nel gestionale. L’intervento è già concluso, ma resta da riportare informazioni che qualcuno ha già scritto.</p>
-            <p>Un software su misura può raccogliere quei dati nel momento in cui vengono registrati e renderli subito disponibili a chi deve usarli. Lo stesso vale per un ordine, una richiesta o una pratica che passa da una persona all’altra.</p>
-          </div>
-          <ol class="apps-workflow" data-apps-reveal>
-            <li><h3>Sul posto</h3><p>Il tecnico compila il rapportino dal telefono e allega le foto direttamente alla scheda dell’intervento.</p></li>
-            <li><h3>In ufficio</h3><p>Chi segue il lavoro trova nella scheda l’esito dell’intervento, le ore impiegate e il materiale usato.</p></li>
-            <li><h3>Nel gestionale che usi già</h3><p>Se il gestionale può ricevere quei dati, possiamo trasferirli in automatico.</p></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="apps-band apps-white" aria-labelledby="passaggio-lavoro">
-        <div class="wrap">
-          <h2 id="passaggio-lavoro" class="apps-wide-heading">Richieste e preventivi, anche quando il lavoro passa di mano</h2>
-          <div class="apps-reading-pair">
-            <article><h3>Richieste condivise</h3><p>Una richiesta arriva nella casella condivisa. Una persona risponde e un collega deve occuparsi del passaggio successivo. Se gli aggiornamenti restano sparsi tra le email, per capire che cosa manca bisogna ricostruire la conversazione.</p><p>In una scheda condivisa si vede chi segue la richiesta, che cosa è già stato fatto e quando va chiusa. Se una persona è assente, un collega può riprendere il lavoro dall’ultimo aggiornamento.</p></article>
-            <article><h3>Approvazione dei preventivi</h3><p>Il software può preparare l’offerta usando il tuo listino. Se serve autorizzare uno sconto, invia la richiesta a chi può approvarlo. La persona che ha preparato il preventivo vede quando può inviarlo al cliente.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="apps-band apps-tint" aria-labelledby="lavoro-quotidiano">
-        <div class="wrap">
-          <h2 id="lavoro-quotidiano" class="apps-wide-heading">Un gestionale su misura per il lavoro di tutti i giorni</h2>
-          <ul class="apps-use-cases">
-            <li><h3>Appuntamenti e disponibilità</h3><p>Per fissare un appuntamento può servire verificare che siano libere la persona che svolge il servizio e la sala o l’attrezzatura necessaria. Il software può incrociare le disponibilità, mostrare gli orari prenotabili e aggiornare il calendario quando cambia un appuntamento.</p></li>
-            <li><h3>Pratiche e scadenze</h3><p>In uno studio professionale il gestionale può tenere insieme pratiche, documenti e rinnovi, con un promemoria prima della scadenza per chi deve occuparsene. Il cliente può accedere alla propria area riservata per consultare i documenti che lo riguardano e vedere a che punto è la pratica.</p></li>
-            <li><h3>Gestione delle commesse e delle ore lavorate</h3><p>Chi lavora su una commessa può aggiornare le fasi completate, segnalare un materiale mancante e registrare le ore per attività. Chi deve rispondere al cliente vede a che punto è il lavoro. Chi prepara il consuntivo trova le ore già associate alla commessa. <a href="#clarity">Vedi come funziona in Clarity</a>.</p></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="apps-band apps-white" aria-labelledby="programmi-esistenti">
+      <section class="apps-band apps-data" aria-labelledby="dato-unico">
         <div class="wrap apps-split">
-          <h2 id="programmi-esistenti">Dai fogli Excel al software, con i programmi che usi già</h2>
-          <ul class="apps-integration">
-            <li><h3>Recuperare i dati dai fogli Excel</h3><p>Parto dai fogli che usi per capire quali dati tenere e quali formule riprodurre. Se hai tre copie dello stesso elenco clienti, scegliamo insieme quale fa fede prima di importarlo. Possiamo recuperare anche lo storico utile, dopo aver verificato come sono organizzati i dati e come riconoscere i duplicati.</p></li>
-            <li><h3>Collegare il software al gestionale esistente</h3><p>Puoi continuare a fatturare con il programma che usi oggi e affidare al nuovo software un compito preciso, come raccogliere le ore. Prima verifico se il gestionale offre un collegamento diretto o consente di importare ed esportare file. Se può esportare le anagrafiche, per esempio, valutiamo se riusarle nell’app per evitare di riscriverle. Se lo scambio di dati non è possibile, definiamo insieme quali passaggi restano manuali.</p></li>
-          </ul>
+          <div>
+            <h2 id="dato-unico">Quando conviene sviluppare un software su misura?</h2>
+            <p>Se per preparare un preventivo devi cercare informazioni in più file, ricopiare gli stessi dati o rifare ogni volta gli stessi calcoli, può avere senso sviluppare un’applicazione dedicata.</p>
+            <p>Possiamo partire da quel passaggio e valutare se affiancare il nuovo strumento ai programmi che usi già. Se serve uno scambio di dati, verifichiamo prima quali integrazioni sono possibili.</p>
+          </div>
+          <video class="apps-quote" width="1200" height="1032" muted playsinline preload="none" aria-hidden="true"
+            poster={studio + '/preventivo.webp'} data-movie={studio + '/preventivo.mp4'}></video>
+        </div>
+      </section>
+
+      <SoftwareSelector studio={studio} />
+
+      <section class="apps-band apps-access" aria-labelledby="programmi-esistenti">
+        <div class="wrap apps-split">
+          <div class="apps-devices" aria-hidden="true">
+            <img src={studio + '/tablet.webp'} width="1296" height="960" alt="" loading="lazy" decoding="async" />
+            <img src={studio + '/telefono.webp'} width="624" height="1000" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div>
+            <h2 id="programmi-esistenti">Applicazioni web accessibili da PC, tablet e smartphone</h2>
+            <p>Le applicazioni web si usano dal browser su computer, tablet e smartphone, senza installare un programma su ogni dispositivo. Possiamo prevedere accessi e permessi diversi in base a chi deve consultare, inserire o modificare le informazioni.</p>
+            <p>Se parti da fogli di calcolo o da altri programmi, esaminiamo i dati a disposizione per capire quali possiamo recuperare e come integrarli nel nuovo strumento.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="apps-band apps-method" aria-labelledby="prima-versione">
+        <div class="wrap">
+          <h2 id="prima-versione">Le quattro fasi dello sviluppo di un software personalizzato</h2>
+          <ol class="apps-process">
+            <li><h3>Analizziamo come lavori</h3><p>Ci racconti cosa vorresti gestire meglio e come lo fai oggi. Individuiamo le funzioni che servono, chi userà il software e quali informazioni dovrà poter consultare.</p></li>
+            <li><h3>Ti mostriamo le schermate</h3><p>Ti presentiamo una proposta delle schermate e del funzionamento. Così puoi dirci se i passaggi rispecchiano il tuo modo di lavorare prima che inizi lo sviluppo.</p></li>
+            <li><h3>Sviluppiamo le funzioni concordate</h3><p>Partiamo dalle funzioni indispensabili. Durante lo sviluppo puoi vedere come prende forma l’applicazione e confrontarti con noi su quello che stiamo realizzando.</p></li>
+            <li><h3>Proviamo il software insieme</h3><p>Prima della messa in funzione proviamo l’applicazione con situazioni che rappresentano il tuo lavoro quotidiano. Dopo la consegna possiamo aiutarti a usarla e valutare eventuali ampliamenti.</p></li>
+          </ol>
         </div>
       </section>
 
       <section id="clarity" class="apps-band apps-dark apps-clarity" aria-labelledby="esempio-clarity">
         <div class="wrap">
           <div class="apps-split apps-clarity-intro">
-            <h2 id="esempio-clarity"><span>Clarity</span>, un esempio di gestione delle commesse tra ufficio e reparto</h2>
-            <div>
-              <p>Un cliente chiama per sapere quando sarà pronto il suo ordine. Se gli aggiornamenti si danno a voce, chi risponde deve cercare in reparto qualcuno che sappia a che punto è il lavoro.</p>
-              <p>Ho progettato <strong>Clarity</strong> per quel passaggio. Quando una commessa viene presa in carico, compare nel programma. Chi lavora in reparto aggiorna le fasi e può lasciare una nota se la lavorazione si ferma. Dall’ufficio si vede l’ultima fase completata, quale lavorazione è in corso e se c’è un problema da risolvere prima di proseguire.</p>
-            </div>
+            <h2 id="esempio-clarity"><span>Clarity</span>, un gestionale per collegare ufficio e produzione</h2>
+            <p>Clarity mostra come un’azienda produttiva può condividere le informazioni tra reparto e ufficio. Chi lavora in reparto aggiorna lo stato delle lavorazioni e registra le ore. Dall’ufficio si può consultare l’avanzamento da un’unica schermata.</p>
           </div>
-          <div class="apps-clarity-gallery">
-            <figure>
-              <img src={`${images}/commesse-desktop-1200.webp`} srcset={`${images}/commesse-desktop-600.webp 600w, ${images}/commesse-desktop-1200.webp 1200w`} sizes="(max-width: 760px) 90vw, (max-width: 1228px) 67vw, 850px" width="1200" height="475" alt="Elenco commesse in Clarity su desktop, con referente, venditore e stato di ogni lavoro" loading="lazy" decoding="async" />
-              <figcaption><strong>In ufficio</strong> · Elenco delle commesse e stato dei lavori</figcaption>
-            </figure>
-            <figure>
-              <img src={`${images}/dettaglio-mobile-520.webp`} srcset={`${images}/dettaglio-mobile-260.webp 260w, ${images}/dettaglio-mobile-520.webp 520w`} sizes="(max-width: 760px) 245px, 185px" width="520" height="1565" alt="Dettaglio di una commessa in Clarity su smartphone, con avanzamento di ciascuna lavorazione e cronologia" loading="lazy" decoding="async" />
-              <figcaption><strong>In reparto</strong> · Dettaglio delle fasi di lavorazione</figcaption>
-            </figure>
-          </div>
-          <p class="apps-gallery-note">Schermate di Clarity con dati dimostrativi.</p>
+          <ClarityScreens images={images} />
         </div>
       </section>
 
-      <section class="apps-band apps-tint" aria-labelledby="prima-versione">
-        <div class="wrap">
-          <h2 id="prima-versione" class="apps-wide-heading">La prima versione parte dal lavoro che ti porta via più tempo</h2>
-          <ol class="apps-process">
-            <li><h3>Vediamo come lavorate oggi</h3><p>Mi fai vedere come gestite un ordine, una pratica, un intervento o un’altra attività che si ripete spesso. La seguiamo dall’inizio alla fine per capire dove si aspetta un’informazione, dove si rifà un lavoro già fatto e quali passaggi richiedono una conferma.</p></li>
-            <li><h3>Decidiamo che cosa deve fare il software</h3><p>Mettiamo a fuoco le funzioni che servono per gestire quel lavoro. Nel preventivo trovi le funzioni concordate, i tempi e gli eventuali collegamenti con i programmi che usi già.</p></li>
-            <li><h3>Lo proviamo su un caso reale</h3><p>Prima di introdurre il software nel lavoro quotidiano, chi lo userà lo prova su un caso che conosce. Così vediamo se fa risparmiare un passaggio e se gestisce anche le eccezioni che capitano in azienda.</p></li>
-          </ol>
+      <section class="apps-band apps-price" aria-labelledby="preventivo-software">
+        <div class="wrap apps-split">
+          <h2 id="preventivo-software">Quanto costa sviluppare un software su misura?</h2>
+          <div>
+            <p>Il preventivo dipende dalle funzioni richieste, dal numero di utenti e dagli eventuali collegamenti con altri programmi. Indichiamo cosa svilupperemo, i tempi stimati, le verifiche previste e le condizioni di consegna. Eventuali spese ricorrenti per hosting, assistenza e manutenzione sono indicate a parte.</p>
+            <p>Se il progetto è ampio, possiamo preventivare una prima versione con le funzioni essenziali e valutare le altre in seguito.</p>
+          </div>
         </div>
       </section>
 
-      <section class="apps-band apps-white" aria-labelledby="domande">
+      <section class="apps-band apps-questions" aria-labelledby="domande">
         <div class="wrap apps-split apps-faq">
-          <h2 id="domande">Domande frequenti</h2>
+          <h2 id="domande">Domande frequenti sui gestionali e software su misura</h2>
           <div>
             {faqs.map(({ question, answer }) => (
               <details>
-                <summary>{question}<span aria-hidden="true"></span></summary>
+                <summary>{question}<span aria-hidden="true" class="apps-toggle"></span></summary>
                 <p>{answer}</p>
               </details>
             ))}
-            <p>Hai un’azienda in zona? Scopri come seguiamo lo <a href="/servizi-digitali/padova/#software-gestionale">sviluppo di gestionali su misura a Padova</a>.</p>
           </div>
         </div>
       </section>
@@ -205,9 +197,16 @@ const structuredData = [{
       <section id="parliamo" class="apps-band apps-dark apps-contact" aria-labelledby="contatto-app">
         <div class="wrap apps-split">
           <div>
-            <h2 id="contatto-app">Quale lavoro vorresti semplificare?</h2>
-            <p>Può essere un foglio che aggiornate in tre, un ordine che ricopiate a mano o una pratica che resta sempre in attesa della stessa approvazione. Raccontami come funziona oggi e vediamo quale passaggio si può semplificare.</p>
-            <a class="apps-text-link apps-contact-alternative" href={`${whatsapp}?text=${encodeURIComponent('Ciao Carlo, vorrei parlarti di un software su misura per la mia attività.')}`}>Preferisci WhatsApp? Scrivimi lì</a>
+            <h2 id="contatto-app">Richiedi un preventivo per il tuo software su misura</h2>
+            <p>Descrivici come lavori oggi e quale passaggio vorresti semplificare. Se usi già fogli di calcolo o altri programmi, dicci quali. Partiamo da lì per capire cosa può servirti.</p>
+            <a class="apps-text-link apps-contact-alternative" href={`${whatsapp}?text=${encodeURIComponent('Ciao Carlo, vorrei parlarti di un software su misura per la mia attività.')}`}>Scrivici su WhatsApp</a>
+            <div class="apps-flight" aria-hidden="true">
+              <svg viewBox="0 0 450 160" fill="none">
+                <path d="M1 122C63 136 120 122 163 89C224 42 167 20 149 53C116 116 218 175 353 61"
+                  stroke="currentColor" stroke-dasharray="6 8" stroke-linecap="round" stroke-width="1.8" />
+              </svg>
+              <img src={studio + '/aereo.webp'} width="640" height="496" loading="lazy" decoding="async" alt="" />
+            </div>
           </div>
           <form id="apps-contact-form" method="post" action="https://api.web3forms.com/submit">
             <input type="hidden" name="access_key" value={SITE.web3FormsFormId} />
@@ -222,25 +221,15 @@ const structuredData = [{
             </div>
             <label>Quale lavoro vorresti semplificare?<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
             <p class="apps-form-privacy">Uso i dati per rispondere alla tua richiesta. <a href="/privacy/">Informativa privacy</a>.</p>
-            <button class="button" type="submit">Invia la richiesta</button>
+            <button class="button" type="submit">Richiedi un preventivo</button>
             <p class="form-status" aria-live="polite"></p>
           </form>
         </div>
       </section>
     </main>
     <SiteFooter />
+    <script>
+      import '../features/software-su-misura/motion';
+    </script>
   </body>
 </html>
-
-<script>
-  const workflow = document.querySelector('[data-apps-reveal]');
-  if (workflow && 'IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('apps-workflow-in-view');
-        observer.disconnect();
-      }
-    }, { threshold: .25 });
-    observer.observe(workflow);
-  }
-</script>

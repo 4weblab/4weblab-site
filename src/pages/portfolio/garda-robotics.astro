@@ -1,0 +1,173 @@
+---
+import SocialPreview from '../../components/SocialPreview.astro';
+import '../../features/garda/garda.css';
+import Enquiry from '../../features/garda/Enquiry.astro';
+import {models, euros, specs} from '../../features/garda/range';
+const path = '/portfolio/garda-robotics/';
+const nav = [['tecnologia','Tecnologia'],['modelli','Modelli'],['servizi','Servizi'],['faq','FAQ'],['contatti','Contatti']];
+const chapters = [
+  ['Garda Robotics', 'Dalla riva', 'alla collina.', 'Siamo rivenditori e installatori AERIS sul Lago di Garda. Prima di scegliere il robot, percorriamo con te il giardino. Misuriamo i dislivelli, osserviamo i passaggi tra gli alberi e definiamo le zone da tagliare.'],
+  ['AERIS Pro · Navigazione', 'Una mappa', 'senza fili.', 'Il ricevitore RTK usa le correzioni di una base satellitare per seguire i confini virtuali. Sotto gli olivi, dove il segnale può indebolirsi, il LiDAR misura la distanza da tronchi e muretti.'],
+  ['AERIS Pro · Visione', 'Uno sguardo', 'sul prato.', 'Due telecamere osservano il terreno davanti al robot. Il sistema di visione con IA interpreta le immagini e ricalcola il percorso intorno agli ostacoli che riconosce.'],
+  ['AERIS Pro · Taglio', 'Pochi millimetri', 'alla volta.', 'Tre lame mobili su un disco da 24 cm accorciano spesso i fili d’erba. I piccoli frammenti restano sul prato, dove si decompongono naturalmente.']
+];
+const services = [
+  ['Sopralluogo gratuito', 'Misuriamo la parte di giardino da tagliare, controlliamo il segnale e scegliamo con te la posizione della stazione di ricarica.'],
+  ['Installazione e prima mappa', 'Consegniamo il robot, montiamo la base e tracciamo i confini. Intorno alla piscina e alle aiuole definiamo insieme le zone da escludere.'],
+  ['Configurazione e formazione', 'Impostiamo il calendario di taglio e ti mostriamo come cambiare gli orari, fermare il robot e richiamarlo alla base.'],
+  ['Assistenza e manutenzione', 'Controlliamo ruote, sensori e lame. Quando il tuo robot deve restare in officina, possiamo organizzare un modello sostitutivo.'],
+  ['Rimessaggio invernale', 'A fine stagione ritiriamo il robot, lo puliamo e controlliamo la batteria. In primavera lo riportiamo in giardino e verifichiamo la mappa.']
+];
+const faqs = [
+  ['Serve un filo lungo il perimetro?', 'No. Tutti i modelli AERIS utilizzano confini virtuali. Durante il sopralluogo controlliamo la copertura del segnale, soprattutto vicino a edifici e alberi.'],
+  ['Cosa succede quando piove?', 'Il sensore di pioggia può interrompere il taglio e richiamare il robot alla base. Impostiamo insieme il tempo di attesa prima della ripartenza.'],
+  ['Quale modello può lavorare in pendenza?', 'One gestisce pendenze fino al 20%, Air al 30%, Pro al 40% e Max al 50%. Verifichiamo sul posto il punto più ripido, la tenuta del terreno e la distanza dai bordi.'],
+  ['Come organizzo il taglio se ho animali o bambini?', 'Programma il taglio quando il prato è libero e ferma il robot prima di entrare in giardino. I sensori possono aiutare a rilevare ostacoli, ma non riconoscono ogni situazione.'],
+  ['Quanto spesso devo cambiare le lame?', 'Dipende dalle ore di taglio e dal terreno. Se le punte dell’erba sono sfilacciate o il taglio diventa irregolare, è il momento di far controllare il disco e le lame.']
+];
+const ranges = [['area','Superficie del prato',100,5000,50,800,'m²'],['slope','Pendenza massima',0,50,1,15,'%'],['trees','Alberi e ostacoli',0,8,1,2,''],['zones','Zone di taglio',1,4,1,2,'']] as const;
+const pageTitle = `Garda Robotics — Robot tagliaerba AERIS sul Lago di Garda`;
+const pageDescription = "Scopri la gamma AERIS e configura il robot tagliaerba per il tuo giardino. Sito dimostrativo di fantasia.";
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{pageTitle}</title>
+  <SocialPreview title={pageTitle} description={pageDescription} image={`/images/portfolio/${Astro.url.pathname.split("/")[2]}.webp`} imageAlt={`Anteprima del progetto dimostrativo ${pageTitle}`} />
+  <meta name="description" content={pageDescription} />
+  <link rel="icon" href={path+'gr.svg'} />
+</head>
+<body id="inizio">
+  <header>
+    <div class="wrap bar">
+      <a href="#inizio" class="brand"><img src={path+'gr.svg'} width="53" height="36" alt=""/>Garda Robotics</a>
+      <nav id="menu">{nav.map(([key,label])=><a href={'#'+key}>{label}</a>)}</nav>
+      <a class="pill" href="#configura">Configura<span class="long">&nbsp;il tuo robot</span><span aria-hidden="true">↗</span></a>
+      <button id="toggle" aria-expanded="false" aria-label="Menu" aria-controls="menu"><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <div class="sequence">
+      <div class="stage">
+        <section class="hero">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset={path+'mobile.webp'} />
+            <img src={path+'garda.webp'} alt="AERIS Pro sul prato di una villa affacciata sul Lago di Garda" fetchpriority="high" />
+          </picture>
+          <div class="wrap lead">
+            <p class="kicker">Robot tagliaerba · Lago di Garda</p>
+            <h1>Il prato perfetto.<br /><em>Il tempo per viverlo.</em></h1>
+            <a class="pill hero-cta" href="#modelli">Scopri la gamma AERIS <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="wrap baseline">
+            <a href="#tecnologia"><span aria-hidden="true">↓</span> Scorri per esplorare</a>
+            <a href="#modelli"><i></i>AERIS Pro</a>
+          </div>
+        </section>
+        <div class="wrap breakdown">
+          <div class="chapters">
+            {chapters.map(([label,title,em,copy],i)=><section class="chapter">
+              <p class="kicker">{label}</p>
+              <h2>{title}<br/><em>{em}</em></h2>
+              <p>{copy}</p>
+            </section>)}
+          </div>
+          <div class="drawing"><canvas id="cut" aria-label="Vista esplosa di AERIS Pro"></canvas></div>
+          <div class="ticks">{chapters.map(([name],i)=><a aria-label={name} href={i===0?'#tecnologia':'#fase-'+i}>0{i+1}</a>)}</div>
+        </div>
+      </div>
+      {chapters.map((_,i)=><div class="marker" id={i===0?'tecnologia':'fase-'+i} style={'--i:'+i}></div>)}
+    </div>
+    <section class="wrap space" id="modelli">
+      <div class="heading">
+        <div><p class="kicker">La gamma AERIS</p><h2>Quattro modi di <em>tagliare.</em></h2></div>
+        <a class="link" href="#confronto">Confronta i modelli ↓</a>
+      </div>
+      <div class="showroom">
+        <div class="turntable">
+          <canvas id="product" aria-label="Vista del robot ruotabile trascinando"></canvas>
+          <div class="spin"><button aria-label="Ruota a sinistra" data-turn="-1">←</button><span>360° · Trascina</span><button aria-label="Ruota a destra" data-turn="1">→</button></div>
+        </div>
+        <div class="model-info">
+          <div class="choices">{models.map(m=><button aria-pressed={m.name==='Pro'}>{m.name}</button>)}</div>
+          <div aria-live="polite">
+            <h3 id="name">AERIS Pro</h3><p id="about">{models[2].copy}</p>
+            <dl>{[0,1,3].map(i=><div><dt>{specs[i][0]}</dt><dd data-spec={i}></dd></div>)}</dl>
+            <strong id="price">{euros(2499)}</strong><small>Installazione esclusa</small>
+          </div>
+          <a class="pill dark" href="#configura">Trova il modello adatto <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div id="confronto">
+        <h3>Modelli a confronto</h3>
+        <table>
+          <thead><tr><th scope="col">Caratteristiche</th>{[1,2].map((n,j)=><th scope="col"><select aria-label={'Modello '+(j+1)}>{models.map((m,i)=><option value={i} selected={i===n}>AERIS {m.name}</option>)}</select></th>)}</tr></thead>
+          <tbody>{specs.map(([label])=><tr><th scope="row">{label}</th><td></td><td></td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+    <section id="servizi">
+      <img src={path+'olivi.webp'} loading="lazy" alt="Un giardino terrazzato tra gli ulivi del Garda" width="1122" height="1402" />
+      <div>
+        <p class="kicker">Garda Robotics · Servizi</p>
+        <h2>Al tuo fianco,<br/><em>ogni stagione.</em></h2>
+        {services.map(([title,text],i)=><details name="support" open={i===0}><summary>{title}</summary><p>{text}</p></details>)}
+      </div>
+    </section>
+    <section id="configura" class="wrap space">
+      <p class="kicker">Configuratore 3D</p>
+      <h2>Com’è fatto <em>il tuo giardino?</em></h2>
+      <p>Regola i valori per vedere il modello consigliato e una stima dell’installazione.</p>
+      <div class="planner">
+        <div class="plot">
+          <canvas id="garden" aria-label="Giardino tridimensionale con robot in movimento"></canvas>
+          <button id="pause">Pausa</button>
+          <span>Vista indicativa · Trascina per ruotare</span>
+        </div>
+        <div class="sliders">
+          {ranges.map(([key,title,min,max,step,value,unit])=><div>
+            <label for={key}>{title} <output for={key} data-unit={unit}></output></label>
+            <input id={key} type="range" min={min} max={max} step={step} value={value}/>
+          </div>)}
+          <small>Conta separatamente le aree collegate da passaggi stretti. Oltre otto ostacoli, imposta il massimo.</small>
+        </div>
+      </div>
+      <div class="quote">
+        <div aria-live="polite"><p class="kicker">Il tuo AERIS</p><h3 id="result"></h3><p id="why"></p></div>
+        <div>
+          <dl><div><dt>Robot</dt><dd id="robot-cost"></dd></div><div><dt>Installazione base</dt><dd id="base"></dd></div><div><dt>Adattamenti al terreno</dt><dd id="extra"></dd></div>
+          <div class="total"><dt>Totale stimato</dt><dd id="total"></dd></div></dl>
+          <details><summary>Come calcoliamo la stima?</summary><p>La base varia per modello, da 150 € per One a 220 € per Air, 320 € per Pro e 480 € per Max. Si aggiungono 50 € per zona oltre la prima, 10 € per ostacolo e 80 € per pendenze oltre il 20%. Importi dimostrativi.</p></details>
+          <button class="pill" id="request">Richiedi un sopralluogo gratuito <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="wrap split space">
+      <div><p class="kicker">FAQ</p><h2>Domande <em>frequenti.</em></h2></div>
+      <div>{faqs.map(([title,text])=><details><summary>{title}</summary><p>{text}</p></details>)}</div>
+    </section>
+    <section id="contatti">
+      <div class="wrap space split">
+        <div><p class="kicker">Sopralluogo gratuito</p><h2>Vediamoci<br/><em>in giardino.</em></h2><p>Preferisci partire da una visita? Raccontaci dove si trova il tuo prato sul Garda e quali aspetti vuoi valutare insieme.</p></div>
+        <Enquiry />
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="modal-title">
+    <button class="close" aria-label="Chiudi">×</button>
+    <h3 id="modal-title">Sopralluogo gratuito</h3>
+    <Enquiry quote />
+  </dialog>
+  <footer>
+    <div class="wrap">
+      <a href="#inizio" class="brand"><img src={path+'gr.svg'} width="53" height="36" alt=""/>Garda Robotics</a>
+      <small>Progetto dimostrativo. Azienda, prodotti e prezzi sono di fantasia.</small>
+      <a href="#inizio">Torna in alto ↑</a>
+    </div>
+  </footer>
+  <script>import '../../features/garda/main.js';</script>
+</body>
+</html>

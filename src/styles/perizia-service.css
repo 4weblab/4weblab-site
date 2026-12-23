@@ -27,7 +27,7 @@
 .perizia-direction .inspection-check:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
 .perizia-direction .inspection-check:nth-child(3n) { padding-right: 0; }
 .perizia-direction .inspection-check:nth-child(-n + 3) { border-bottom: 1px solid var(--line); }
-.perizia-direction .inspection-check-icon { display: block; width: 36px; height: 36px; color: var(--ink); padding: 3px; border-radius: 5px; background: rgb(215 245 74 / .22); }
+.perizia-direction .inspection-check-icon { display: block; width: 36px; height: 36px; color: var(--ink); padding: 3px; border-radius: 5px; background: color-mix(in srgb, var(--lime) 22%, transparent); }
 .perizia-direction .inspection-check h3 { margin: 0 0 12px; letter-spacing: -.025em; }
 .perizia-direction .inspection-check p { margin: 0; }
 .perizia-direction .inspection-checks-note { margin: 24px 0 0; padding: 18px 22px; border-left: 3px solid var(--lime); background: #eceee5; }

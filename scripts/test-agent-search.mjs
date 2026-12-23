@@ -11,18 +11,18 @@ const canonicalOrigin = 'https://4weblab.it';
 const cases = [
   {
     path: '/',
-    query: 'Quali servizi offre 4 Web Lab e lavorate anche da remoto?',
-    expected: 'Per i siti web lavoriamo anche da remoto in tutta Italia.',
+    query: 'Quali servizi offre 4 Web Lab alle aziende e PMI di Padova e provincia?',
+    expected: 'Realizziamo siti per aziende e PMI, studi professionali e negozi.',
   },
   {
     path: '/software-su-misura/',
     query: 'Software su misura per gestire le commesse tra ufficio e reparto come Clarity',
-    expected: 'Clarity, un esempio di gestione delle commesse tra ufficio e reparto',
+    expected: 'Clarity, un gestionale per collegare ufficio e produzione',
   },
   {
-    path: '/servizi-digitali/padova/',
-    query: 'Gestione campagne Google Ads a Padova e misurazione delle richieste',
-    expected: 'Partiamo dal servizio che vuoi promuovere e dalla zona in cui puoi offrirlo.',
+    path: '/creazione-siti-web-padova/',
+    query: 'Creazione siti web a Padova per aziende e professionisti',
+    expected: 'Creazione siti web a Padova per aziende e professionisti',
   },
 ];
 
@@ -78,7 +78,7 @@ test('Corpus, documentation and HTTP boundaries', async () => {
   assert.deepEqual(new Set(stored.map(({ kind }) => kind)), new Set(['home', 'service', 'local']));
   assert.ok(stored.every(({ url }) => !/\/(?:blog\/|faq(?:[-/]))/.test(new URL(url).pathname)));
 
-  for (const path of ['/blog/', '/faq-realizzazione-siti-web/']) {
+  for (const path of ['/blog/', '/faq/']) {
     const $ = load(await getHtml(path));
     assert.equal($('head meta[name^="agent:"]').length, 0);
   }
@@ -102,8 +102,8 @@ test('Corpus, documentation and HTTP boundaries', async () => {
   const typo = await request(searchUrl('gestinale su misura'));
   assert.match(await typo.text(), /\]\(https:\/\/4weblab\.it\/software-su-misura\//);
 
-  const accents = await request(searchUrl('Google Ads a Ponte San Nicolò'));
-  assert.match(await accents.text(), /\]\(https:\/\/4weblab\.it\/servizi-digitali\/ponte-san-nicolo\//);
+  const accents = await request(searchUrl('Creazione siti web a Ponte San Nicolò'));
+  assert.match(await accents.text(), /\]\(https:\/\/4weblab\.it\/creazione-siti-web-ponte-san-nicolo\//);
 
   const post = await request(searchUrl('Google Ads'), { method: 'POST' });
   assert.equal(post.status, 405);
@@ -115,6 +115,6 @@ test('The shared website service ranks first for each customer type', async () =
     const response = await request(searchUrl(query));
     assert.equal(response.status, 200);
     const firstResult = (await response.text()).split(/^## /m)[1] ?? '';
-    assert.match(firstResult, /\]\(https:\/\/4weblab\.it\/realizzazione-siti-web\/(?:#[^)]+)?\)/, query);
+    assert.match(firstResult, /\]\(https:\/\/4weblab\.it\/creazione-siti-web\/(?:#[^)]+)?\)/, query);
   }
 });

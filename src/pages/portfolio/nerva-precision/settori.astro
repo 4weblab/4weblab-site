@@ -1,0 +1,86 @@
+---
+import Shell from '../../../features/nerva/Shell.astro';
+import {parts,photo} from '../../../features/nerva/catalogo';
+---
+<Shell page="settori/" title="Componenti per aerospazio, motorsport e automotive" description="Tre esempi di particolari meccanici su disegno. La lavorazione di una girante, un mozzo da gara e un albero pignone.">
+  <div class="industries">
+    <section class="dark sector-top" aria-label="Settori di applicazione">
+      {parts.map(({industry},i)=><img src={photo(industry.toLowerCase())} width="1672" height="941" fetchpriority={i===0?'high':'low'} alt="" hidden={i!==0}/>)}
+      <div class="wrap">
+        <span class="kicker">Settori</span>
+        <h1>Dal progetto al<br/>componente.</h1>
+        <div class="selector" role="group" aria-label="Scegli il settore">
+          {parts.map(({industry,id},i)=><button aria-pressed={i===0} aria-controls={id}>{industry}</button>)}
+        </div>
+      </div>
+    </section>
+    <div aria-live="polite">
+      {parts.map((part,i)=><article id={part.id} hidden={i!==0}>
+        <div class="split wrap">
+          <div class="product">
+            <img src={photo(part.id)} alt={part.name} loading="lazy" width="1536" height="1024"/>
+            <span>Ø {part.size} mm</span>
+          </div>
+          <div class="story">
+            <span class="kicker">{part.industry}</span>
+            <h2>{part.name}</h2>
+            <p>{part.intro}</p>
+            <dl>
+              <div><dt>Materiale</dt><dd>{part.material}</dd></div>
+              <div><dt>Lavorazione</dt><dd>{part.process}</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="silver">
+          <div class="wrap phases">
+            <div><h3>In macchina</h3><p>{part.work}</p></div>
+            <div><h3>Al collaudo</h3><p>{part.test}</p></div>
+            <div><h3>Cosa produciamo</h3><p>{part.examples}</p></div>
+          </div>
+        </div>
+      </article>)}
+    </div>
+  </div>
+</Shell>
+<script>
+  const choices=document.querySelectorAll<HTMLButtonElement>('.selector button');
+  const covers=document.querySelectorAll<HTMLImageElement>('.sector-top img');
+  const examples=document.querySelectorAll<HTMLElement>('.industries article');
+  choices.forEach((button,index)=>button.addEventListener('click',()=>{
+    choices.forEach((b,i)=>{
+      b.setAttribute('aria-pressed',String(i===index));
+      covers[i].hidden=examples[i].hidden=i!==index;
+    });
+  }));
+</script>
+<style>
+  .sector-top{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(80px,8vw,140px)}
+  .sector-top img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:70% 50%;mask-image:linear-gradient(90deg,transparent 0%,#0004 35%,#000 85%);animation:focus-in .85s both}
+  .selector{display:flex;gap:clamp(24px,5vw,120px);margin-top:clamp(72px,8vw,130px)}
+  .selector button{position:relative;color:#cbd6ea;font-size:clamp(17px,1.45vw,22px);font-weight:600;padding:22px 0}
+  .selector button::after{content:'';position:absolute;bottom:0;height:4px;left:0;right:0;background:#246fff;transform:scaleX(0);transition:transform .3s}
+  .selector button:is(:hover,[aria-pressed=true]){color:white}
+  .selector button[aria-pressed=true]::after{transform:none}
+  article{animation:swap .4s}
+  @keyframes swap{from{opacity:.55;transform:translateY(7px)}}
+  .product{position:relative;overflow:hidden;border-radius:5px;background:var(--night)}
+  .product img{aspect-ratio:1.32;object-position:center}
+  .product span{position:absolute;bottom:20px;right:24px;color:white;font:14px Mono,monospace}
+  dl{margin-top:32px}
+  dl div{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;padding-block:15px}
+  dt{color:var(--steel)}
+  dd{font-weight:600;text-align:right}
+  .phases{padding-block:clamp(65px,7vw,128px);display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+  .phases p{margin-top:18px}
+  @media(max-width:800px){
+    .sector-top{padding-top:55px}
+    .sector-top img{mask-image:linear-gradient(0deg,transparent,#000a 38%,#0003 100%);object-position:74% center}
+    h1{font-size:clamp(41px,10.2vw,70px)}
+    .selector{gap:0;justify-content:space-between;margin-top:118px}
+    .selector button{font-size:clamp(14px,3.8vw,20px)}
+    .split{padding-block:54px}
+    .product span{font-size:12px;bottom:12px;right:14px}
+    .phases{grid-template-columns:1fr;gap:32px}
+    .phases p{margin-top:12px}
+  }
+</style>

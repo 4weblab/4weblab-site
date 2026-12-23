@@ -1,35 +1,57 @@
 ---
+import HubHero from './HubHero.astro';
 import copyData from '../data/service-copy.json';
 import ResponsiveImage from './ResponsiveImage.astro';
+import GoogleAdsConsole from './GoogleAdsConsole.astro';
 
-interface Props { content: typeof copyData.google }
-const { content } = Astro.props;
+interface Props { label: string; content: typeof copyData.google }
+const { label, content } = Astro.props;
 const [suitability, setup, management, landing] = content.sections;
 // Rearrange only complete source blocks: preserve every word and reading order.
 const blocks = (html: string) => [...html.matchAll(/<p\b[^>]*>.*?<\/p>|<ul>.*?<\/ul>/gs)].map(match => match[0]);
 const setupBlocks = blocks(setup.html);
+const setupList = setupBlocks.findIndex(block => block.startsWith('<ul>'));
+const activities = [...setupBlocks[setupList].matchAll(/<li>(.*?)<\/li>/gs)];
+const illustrations = ['obiettivo', 'chiave', 'ingranaggio', 'annunci', 'collegamenti', 'calendario'];
+const assets = '/images/google-ads-direction-1';
+const highlight = (title: string, phrase: string) => title.replace(phrase, '<i>$&</i>');
 const managementBlocks = blocks(management.html);
+const managementList = managementBlocks.findIndex(block => block.startsWith('<ul>'));
 ---
-<section class="google-hero">
-  <div class="wrap google-hero-grid">
-    <div class="google-hero-copy">
-      <p class="hero-location">{content.eyebrow}</p>
-      <h1 set:html={content.h1.replace('Google Ads', '<span>Google Ads</span>')} />
-      <div class="google-prose" set:html={content.heroHtml} />
-      <div class="actions"><a class="button" href={`#${content.contactId}`}>{content.primary}</a><a class="google-secondary" href="#avvio-google-ads">{content.secondary}</a></div>
-    </div>
-    <figure class="google-hero-figure" data-visual-caption>
-      <div class="google-screen-frame"><ResponsiveImage src="/images/google-ads-direction-1/interfaccia-google-ads-it.webp" width={1600} height={1035} sizes="(max-width: 900px) calc(100vw - 64px), 48vw" alt="Adattamento in italiano dell’interfaccia dimostrativa Google Ads: menu delle campagne e panoramica." loading="eager" fetchpriority="high" /></div>
-      <figcaption>Interfaccia dimostrativa · Adattamento in italiano da <a href="https://support.google.com/google-ads/answer/14846754?hl=it">Google</a></figcaption>
-    </figure>
-  </div>
-</section>
+<HubHero
+  label={label}
+  title={content.h1}
+  emphasis="Google Ads"
+  image="/images/home-test/campagne-google.webp"
+  position="42% 50%"
+  action={{ href: "#" + content.contactId, label: content.primary }}
+  secondary={{ href: "#avvio-google-ads", label: content.secondary }}
+>
+  <Fragment set:html={content.heroHtml} />
+</HubHero>
 
 <section id={suitability.id} class="google-section google-suitability">
-  <div class="wrap google-suitability-grid">
-    <div><h2>{suitability.title}</h2><div class="google-prose" set:html={suitability.html} /></div>
+  <div class="wrap google-split">
+    <div>
+      <h2 set:html={highlight(suitability.title, 'Google Ads?')} />
+      <div class="google-prose" set:html={suitability.html} />
+    </div>
     <figure class="google-search-figure" data-visual-caption>
-      <ResponsiveImage src="/images/google-ads-direction-1/ricerca-google.webp" width={908} height={908} sizes="(max-width: 680px) 280px, (max-width: 900px) 340px, 30vw" alt="Immagine ufficiale Google che illustra un annuncio nella rete di ricerca." />
+      <div class="google-search" data-ads-motion>
+        <svg viewBox="0 0 540 456" fill="none" aria-hidden="true">
+          <circle cx="270" cy="228" r="220" stroke="#cad4df" />
+          <circle cx="270" cy="228" r="188" stroke="#cad4df" stroke-dasharray="3 7"/>
+          <path d="M66 158a220 220 0 0 1 381-61m23 221a220 220 0 0 1-327 89" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9" />
+          <circle cx="404" cy="54" r="6" fill="var(--blue)" />
+          <circle cx="129" cy="398" r="9" fill="var(--lime)" />
+        </svg>
+        <div class="google-search-ad">
+          <ResponsiveImage src="/images/google-ads-direction-1/ricerca-google.webp" width={908} height={908} sizes="(max-width: 680px) 62vw, 360px" alt="Immagine ufficiale Google che illustra un annuncio nella rete di ricerca." />
+          <div class="google-search-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <img class="google-glass" src={assets + '/lente-3d.webp'} alt="" width="600" height="545" decoding="async" loading="lazy" />
+        <img class="google-pin" src={assets + '/posizione-3d.webp'} alt="" width="600" height="545" decoding="async" loading="lazy" />
+      </div>
       <figcaption>Immagine illustrativa · <a href="https://business.google.com/it/ad-solutions/search/">Fonte: Google</a></figcaption>
     </figure>
   </div>
@@ -37,46 +59,85 @@ const managementBlocks = blocks(management.html);
 
 <section id={setup.id} class="google-section google-setup">
   <span id="metodo-google-ads" aria-hidden="true"></span>
-  <div class="wrap google-ruled">
-    <h2>{setup.title}</h2>
-    <div class="google-prose" set:html={setupBlocks.slice(0, 2).join('')} />
-    <div class="google-inclusions" set:html={setupBlocks[2].replace('<ul>', '<ul role="list">')} />
-    <div class="google-prose google-setup-notes" set:html={setupBlocks.slice(3).join('')} />
-    <div class="google-prose">
-      <h3>Cosa comprende il preventivo Google Ads?</h3>
-      <p>Il costo del servizio copre il lavoro concordato per configurare e gestire le campagne. La spesa per gli annunci si imposta nel tuo account Google Ads. Se serve una landing page, la valutiamo a parte. Per preparare il preventivo ci aiutano il servizio che vuoi promuovere, le aree in cui operi e, se hai già fatto pubblicità, lo storico delle campagne.</p>
+  <div class="wrap">
+    <div class="google-split google-setup-intro">
+      <h2 set:html={highlight(setup.title, 'primo mese di gestione')} />
+      <div class="google-prose" set:html={setupBlocks.slice(0, setupList).join('')} />
+    </div>
+    <ul class="google-inclusions" role="list">
+      {activities.map(([, html], index) => (
+        <li data-ads-motion>
+          <div class="google-activity" aria-hidden="true">
+            {illustrations[index] && <img src={`${assets}/${illustrations[index]}-3d.webp`} alt="" width="400" height="364" loading="lazy" decoding="async" />}
+          </div>
+          <div set:html={html} />
+        </li>
+      ))}
+    </ul>
+    <div class="google-prose google-setup-notes" set:html={setupBlocks.slice(setupList + 1).join('')} />
+  </div>
+  <div class="google-budget">
+    <div class="wrap google-split">
+      <div class="google-budget-title">
+        <img src={assets + '/budget-3d.webp'} width="600" height="545" loading="lazy" decoding="async" alt="" data-ads-motion />
+        <h3>Cosa comprende il <i>preventivo Google Ads?</i></h3>
+      </div>
+      <div class="google-prose">
+        <p>Il preventivo distingue il costo del nostro servizio dal budget destinato agli annunci. La spesa pubblicitaria viene concordata con te e pagata direttamente a Google attraverso il tuo account.</p>
+        <p>Valutiamo l'investimento in base ai servizi che vuoi promuovere, alle zone in cui operi e alla concorrenza. Eventuali interventi sul sito o la realizzazione di una landing page vengono preventivati separatamente.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section id={management.id} class="google-section google-management">
-  <div class="wrap">
-    <h2>{management.title}</h2>
-    <div class="google-management-grid">
-      <div class="google-prose google-management-intro" set:html={managementBlocks.slice(0, 2).join('')} />
-      <div class="google-management-actions" set:html={managementBlocks[2].replace('<ul>', '<ul role="list">')} />
-      <div class="google-prose google-management-notes" set:html={managementBlocks.slice(3).join('')} />
+  <div class="wrap google-split">
+    <div>
+      <h2 set:html={highlight(management.title, 'ottimizzazione mensile')} />
+      <div class="google-prose" set:html={managementBlocks.slice(0, managementList).join('')} />
+      <div class="google-management-actions" set:html={managementBlocks[managementList].replace('<ul>', '<ul role="list">')} />
+    </div>
+    <div class="google-report">
+      <GoogleAdsConsole />
+      <div class="google-prose google-management-notes" set:html={managementBlocks.slice(managementList + 1).join('')} />
     </div>
   </div>
 </section>
 
 <section id={landing.id} class="google-section google-landing">
-  <div class="wrap">
-    <h2>{landing.title}</h2>
-    <div class="google-landing-grid">
-      <figure class="google-landing-figure" data-visual-caption>
+  <div class="wrap google-split">
+    <figure class="google-landing-figure" data-visual-caption data-ads-motion>
+      <div class="google-devices">
         <div class="google-landing-browser">
           <div class="google-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
           <ResponsiveImage src="/images/google-ads-direction-1/landing-finestra.webp" width={1100} height={733} sizes="(max-width: 900px) calc(100vw - 64px), 35vw" alt="Finestra moderna in un ambiente luminoso: illustrazione dell’esempio di campagna descritto nel testo." />
           <div class="google-browser-body" aria-hidden="true"><span></span><span></span><span></span><b></b></div>
         </div>
-        <figcaption>Esempio illustrativo di landing · Immagine generata</figcaption>
-      </figure>
-      <div class="google-prose google-landing-copy">
-        <Fragment set:html={landing.html} />
-        <p><a href="/realizzazione-landing-page/">Scopri il servizio di realizzazione landing page</a>.</p>
-        <p>Se promuovi un’attività in zona, scopri come seguiamo la <a href="/servizi-digitali/padova/#google-ads">gestione delle campagne Google Ads a Padova</a>.</p>
+        <div class="google-landing-phone" aria-hidden="true">
+          <img src={assets + '/landing-finestra-400.webp'} width="400" height="267" alt="" loading="lazy" decoding="async" />
+          <div class="google-browser-body"><span></span><span></span><span></span><b></b></div>
+        </div>
       </div>
+      <figcaption>Esempio illustrativo di landing · Immagine generata</figcaption>
+    </figure>
+    <div class="google-prose google-landing-copy">
+      <h2 set:html={highlight(landing.title, 'Landing page')} />
+      <Fragment set:html={landing.html} />
+      <p><a href="/realizzazione-landing-page/">Scopri il servizio di realizzazione landing page</a>.</p>
     </div>
   </div>
 </section>
+
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('ads-visible');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .18 });
+
+    document.querySelectorAll('[data-ads-motion]').forEach((item) => observer.observe(item));
+  }
+</script>

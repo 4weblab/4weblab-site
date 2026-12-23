@@ -1,0 +1,16 @@
+---
+const { quote=false } = Astro.props;
+---
+<form autocomplete="off" method="dialog" novalidate>
+  {quote && <p class="selection"></p>}
+  <p class="notice">Simulazione. Usa dati di fantasia. Nessuna informazione viene salvata o inviata.</p>
+  <div class="fields">
+    <label>Nome<input required maxlength="45" /></label>
+    <label>Cognome<input required maxlength="45" /></label>
+    <label>Email<input type="email" required maxlength="90" /></label>
+    <label>Telefono (facoltativo)<input type="tel" maxlength="24" /></label>
+  </div>
+  <label>Messaggio (facoltativo)<textarea rows="2" maxlength="500"></textarea></label>
+  <button type="button" class="pill simulate">Simula la richiesta <span aria-hidden="true">↗</span></button>
+  <p role="status"></p>
+</form>

@@ -1,104 +1,97 @@
 ---
+import HubHero from './HubHero.astro';
 import copyData from '../data/service-copy.json';
 import CompanyStructure from './CompanyStructure.astro';
-import ResponsiveImage from './ResponsiveImage.astro';
+import CompanyPageMap from './CompanyPageMap.astro';
 
-interface Props { content: typeof copyData.aziende }
-const { content } = Astro.props;
-const [audience, research, materials, architecture, enquiries, process, price] = content.sections;
-// Split only at existing paragraph/list boundaries. Every original word is rendered once.
-const paragraphs = (html: string) => [...html.matchAll(/<p\b[^>]*>(.*?)<\/p>/gs)].map(match => match[1]);
-const audienceParagraphs = paragraphs(audience.html);
-const researchParagraphs = paragraphs(research.html);
-const enquiryParagraphs = paragraphs(enquiries.html);
-const processItems = [...process.html.matchAll(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/gs)].map(match => ({ title: match[1], body: match[2] }));
-const priceHtml = price.html;
-const priceBlocks = [...priceHtml.matchAll(/<p\b[^>]*>.*?<\/p>|<ul>.*?<\/ul>/gs)].map(match => match[0]);
-const priceListIndex = priceBlocks.findIndex(block => block.startsWith('<ul>'));
-const priceIntro = priceBlocks.slice(0, priceListIndex).join('');
-const priceDetails = priceBlocks.slice(priceListIndex).join('');
+interface Props { label: string; content: typeof copyData.aziende; estimateIntro?: string; localDesign?: boolean }
+const { label, content, estimateIntro, localDesign = false } = Astro.props;
+const [scope, redesign, process, estimate] = content.sections;
+const { hosting } = content;
+const annualPrice = hosting.annualEur.toLocaleString('it-IT', { minimumFractionDigits: 2 });
+const [question, answer] = redesign.title.split('? ');
 ---
-<section class="company-hero">
-  <div class="wrap company-hero-grid">
-    <div class="company-hero-copy">
-      <p class="hero-location">{content.eyebrow}</p>
-      <h1>{content.h1}</h1>
-      <div class="company-hero-text" set:html={content.heroHtml} />
-      <div class="actions"><a class="button" href={`#${content.contactId}`}>{content.primary}</a><a class="plain" href={`#${process.id}`}>{content.secondary}</a></div>
+<HubHero
+  label={label}
+  title={content.h1}
+  emphasis="siti web"
+  image="/images/aziendali-hero-background.webp"
+  action={{ href: "#" + content.contactId, label: content.primary }}
+  secondary={{ href: "#" + process.id, label: content.secondary }}
+>
+  <Fragment set:html={content.heroHtml} />
+</HubHero>
+
+<section id={scope.id} class="wrap studio-intro studio-space">
+  <div class="studio-pair">
+    <div>
+      <h2>{scope.title}</h2>
+      <div class="studio-text" set:html={scope.html} />
     </div>
-    <div class="company-hero-art" aria-hidden="true">
-      <ResponsiveImage src="/images/aziende-direction-3/architettura-pagine.webp" width={1200} height={1200} sizes="(max-width: 900px) calc(100vw - 40px), 46vw" alt="" loading="eager" fetchpriority="high" />
+    <CompanyPageMap withPhone={localDesign} />
+  </div>
+  {!localDesign && <nav class="studio-work" id="progetti-online" aria-label="Progetti online">
+    <span>Due siti che abbiamo realizzato</span>
+    <a href="https://rb-snc.it/">Edilizia <span aria-hidden="true">↗</span></a>
+    <a href="https://elitrainer.it/">Personal training <span aria-hidden="true">↗</span></a>
+  </nav>}
+</section>
+
+<section id={redesign.id} class="studio-refit">
+  <div class="refit-photo">
+    <img src={localDesign ? "/servizi-digitali/assets/padova/hero-editoriale.webp" : "/servizi-digitali/assets/ponte-san-nicolo/hero-editoriale.webp"} width="762" height="506" alt="" loading="lazy" decoding="async" />
+  </div>
+  <div class="wrap">
+    <div class="refit-copy studio-space">
+      <h2><span>{question}? </span>{answer}</h2>
+      <div class="studio-text" set:html={redesign.html} />
     </div>
   </div>
 </section>
 
-<section id={audience.id} class="company-audience company-section">
-  <div class="wrap">
-    <h2>{audience.title}</h2>
-    <p class="company-question" set:html={audienceParagraphs[0]} />
-    <div class="company-reading-pair">{audienceParagraphs.slice(1).map(paragraph => <p set:html={paragraph} />)}</div>
-  </div>
-</section>
+<CompanyStructure process={process} steps={content.steps} />
 
-<section id={research.id} class="company-research company-section">
+<section id={estimate.id} class="studio-estimate studio-space">
   <div class="wrap">
-    <h2>{research.title}</h2>
-    <div class="company-research-grid">{researchParagraphs.map((paragraph, index) => <div class="company-research-part">
-      <div class="company-research-sign" aria-hidden="true">
-        {index === 0 ? <svg viewBox="0 0 120 72" fill="none"><rect x="12" y="13" width="58" height="33" rx="3" stroke="currentColor" /><path d="M24 46V57L39 46M50 26H108V58H92L80 68V58H50V26Z" fill="#F5F4EF" stroke="currentColor" /><path d="M24 24H56M24 31H44M63 38H94M63 45H84" stroke="currentColor" /></svg>
-        : index === 1 ? <svg viewBox="0 0 120 72" fill="none"><rect x="6" y="22" width="37" height="43" rx="2" stroke="currentColor" /><rect x="41" y="8" width="38" height="57" rx="2" fill="#F5F4EF" stroke="currentColor" /><rect x="77" y="22" width="37" height="43" rx="2" fill="#F5F4EF" stroke="currentColor" /><path d="M49 20H71M49 28H71M14 33H34M86 33H106" stroke="currentColor" /><rect x="49" y="39" width="22" height="17" fill="#D7F54A" /></svg>
-        : <svg viewBox="0 0 120 72" fill="none"><rect x="7" y="13" width="106" height="44" rx="4" stroke="currentColor" /><circle cx="30" cy="33" r="10" stroke="currentColor" /><path d="M37 40L45 48M58 27H98M58 36H86M58 45H94" stroke="currentColor" /><rect x="98" y="13" width="15" height="44" rx="3" fill="#D7F54A" /></svg>}
+    <h2>{estimate.title}</h2>
+    {estimateIntro && <div class="studio-text" set:html={estimateIntro} />}
+    <div class="scope-pair">
+      {content.estimate.map((item, index) => (
+        <div>
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            {index === 0 ? <>
+              <path d="M5 10h34v27H5zM5 17h34M11 24h10m-10 6h6" />
+              <circle cx="35" cy="33" r="10.5" fill="var(--lime)" />
+              <path d="m30 33 3.5 3.5L40 30" />
+            </> : <>
+              <path d="M4 13h40M4 25h40M4 37h40" />
+              <g fill="var(--paper)"><circle cx="15" cy="13" r="5" /><circle cx="32" cy="25" r="5" fill="var(--lime)" /><circle cx="20" cy="37" r="5" /></g>
+            </>}
+          </svg>
+          <h3>{item.title}</h3>
+          <div class="studio-text" set:html={item.html} />
+          {localDesign && index === 1 && <img class="quote-file" src="/images/professionisti-direction-3/dossier-progetto-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async" />}
+        </div>
+      ))}
+    </div>
+    <div id="hosting" class="studio-hosting">
+      <div class="hosting-rate">
+        <h3>{hosting.title}</h3>
+        <p><strong>{annualPrice} €</strong> <span>+ IVA all’anno</span></p>
+        <small>Servizio facoltativo</small>
       </div>
-      <p set:html={paragraph} />
-    </div>)}</div>
-  </div>
-</section>
-
-<section id={materials.id} class="company-materials company-section">
-  <div class="wrap company-materials-grid">
-    <div class="company-materials-art" aria-hidden="true"><ResponsiveImage src="/images/aziende-direction-3/materiali-contenuti.webp" width={1440} height={960} sizes="(max-width: 900px) calc(100vw - 40px), 52vw" alt="" /></div>
-    <div class="company-materials-copy"><h2>{materials.title}</h2><div class="company-prose" set:html={materials.html} /></div>
-  </div>
-</section>
-
-<CompanyStructure title={architecture.title} html={architecture.html} id={architecture.id} />
-
-<section id="rifacimento-sito-web" class="company-section">
-  <div class="wrap">
-    <h2>Rifacimento di un sito web esistente</h2>
-    <div class="company-prose">
-      <p>Se il sito è già online, prima di rifarlo vediamo quali pagine portano visite, quali contenuti conviene recuperare e dove chi vi cerca incontra difficoltà. Possiamo partire da un aggiornamento mirato oppure rivedere struttura, testi e design quando il sito deve servire un’offerta diversa.</p>
-      <p>Se avete dubbi su cosa recuperare, potete partire da una <a href="/perizia-sito-web/">perizia tecnica del sito</a>. Se avete già deciso di rifarlo, inviateci l’indirizzo del sito e spiegateci che cosa vorreste ottenere. Sono le prime informazioni utili per un preventivo.</p>
-      <p id="progetti-online">Visita <a href="https://rb-snc.it/">il sito di R.B. s.n.c.</a>, riorganizzato per presentare le lavorazioni e facilitare la richiesta di preventivo. Sul <a href="https://elitrainer.it/">sito di Elisa Piovan</a> puoi vedere il quiz che orienta le persone tra i percorsi e il contatto via WhatsApp.</p>
+      <div class="studio-text">
+        <p>{hosting.description}</p>
+        <p>{hosting.support}</p>
+        <p>{hosting.independent}</p>
+      </div>
+    </div>
+    <div class="studio-after">
+      <div>
+        <h3>Assistenza e aggiornamenti</h3>
+        <div class="studio-text" set:html={estimate.html} />
+      </div>
+      <p class="studio-ownership">{content.ownership}</p>
     </div>
   </div>
-</section>
-
-<section id={enquiries.id} class="company-enquiries company-section">
-  <div class="wrap company-enquiries-grid">
-    <div><h2>{enquiries.title}</h2><div class="company-prose">{enquiryParagraphs.map(paragraph => <p set:html={paragraph} />)}</div></div>
-    <div class="company-form-visual" aria-hidden="true">
-      <svg viewBox="0 0 600 490" fill="none">
-        <path d="M60 76H540M300 36V450" stroke="#CFD7CC" stroke-dasharray="3 6" />
-        <rect x="132" y="43" width="350" height="419" rx="8" fill="#101A2D" opacity=".06" />
-        <rect x="125" y="36" width="350" height="419" rx="8" fill="#FFFFFF" stroke="#BCC9BC" />
-        <path d="M125 67H475" stroke="#DAE1D5" /><circle cx="143" cy="52" r="2" fill="#899B86" /><circle cx="153" cy="52" r="2" fill="#899B86" /><circle cx="163" cy="52" r="2" fill="#899B86" />
-        <rect x="154" y="94" width="170" height="10" rx="2" fill="#101A2D" /><rect x="154" y="115" width="218" height="4" rx="1" fill="#A2B09E" />
-        <rect x="154" y="145" width="119" height="37" rx="3" fill="#F5F7F2" stroke="#D8E0D2" /><rect x="285" y="145" width="161" height="37" rx="3" fill="#F5F7F2" stroke="#D8E0D2" />
-        <rect x="154" y="196" width="292" height="37" rx="3" fill="#F5F7F2" stroke="#D8E0D2" /><rect x="154" y="247" width="292" height="84" rx="3" fill="#F5F7F2" stroke="#D8E0D2" />
-        <rect x="154" y="352" width="292" height="41" rx="3" fill="#D7F54A" /><path d="M280 372H321M314 365L321 372L314 379" stroke="#101A2D" stroke-width="2" />
-        <rect x="154" y="414" width="213" height="3" rx="1" fill="#B2BFAE" />
-        <path d="M477 341L508 395L488 394L479 414L461 406L470 387L453 377L477 341Z" fill="#101A2D" stroke="#FFFFFF" stroke-width="3" />
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section id={process.id} class="company-process company-section">
-  <div class="wrap"><h2>{process.title}</h2><ol>{processItems.map(item => <li><h3 set:html={item.title} /><p set:html={item.body} /></li>)}</ol></div>
-</section>
-
-<section id={price.id} class="company-offer company-section">
-  <div class="wrap"><h2>{price.title}</h2><div class="company-offer-grid"><div class="company-offer-price" set:html={priceIntro} /><div class="company-offer-details" set:html={priceDetails} /></div></div>
-  <div class="wrap"><p>Lavori a Padova o in provincia? Vedi come seguiamo la <a href="/servizi-digitali/padova/#siti-web">realizzazione di siti web a Padova</a>.</p></div>
 </section>

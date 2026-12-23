@@ -1,0 +1,219 @@
+---
+interface Props { images: string }
+const { images } = Astro.props;
+const screens = [
+  {
+    file: 'commesse-desktop', width: 1200, height: 475,
+    alt: 'Elenco commesse in Clarity su desktop, con referente, venditore e stato di ogni lavoro',
+    where: 'In ufficio', caption: 'Elenco delle commesse e stato dei lavori',
+    sizes: '(max-width: 800px) 85vw, (max-width: 1228px) 65vw, 820px',
+  },
+  {
+    file: 'dettaglio-mobile', width: 520, height: 1565,
+    alt: 'Dettaglio di una commessa in Clarity su smartphone, con avanzamento di ciascuna lavorazione e cronologia',
+    where: 'In reparto', caption: 'Dettaglio delle fasi di lavorazione',
+    sizes: '(max-width: 800px) 172px, (max-width: 1228px) 14vw, 174px',
+  },
+];
+---
+
+<div class="apps-clarity-gallery">
+  {screens.map(({ file, width, height, alt, where, caption, sizes }) => (
+    <figure>
+      <a class="apps-screen" href={`${images}/${file}-${width}.webp`} aria-label={`Ingrandisci la schermata “${where}”`}>
+        <img src={`${images}/${file}-${width}.webp`}
+          srcset={`${images}/${file}-${width/2}.webp ${width/2}w, ${images}/${file}-${width}.webp ${width}w`}
+          sizes={sizes} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.5" /><path d="m15 15 6 6M7 10h6m-3 3V7" />
+        </svg>
+      </a>
+      <figcaption><strong>{where}</strong> · {caption}</figcaption>
+    </figure>
+  ))}
+</div>
+<p class="apps-gallery-note">Schermate di Clarity con dati dimostrativi.</p>
+<dialog class="apps-zoom" aria-label="Schermata di Clarity">
+  <div class="apps-zoom-controls">
+    <button class="apps-fit" type="button" aria-label="Adatta allo schermo" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M7 9h10v6H7Z"/>
+      </svg>
+    </button>
+    <button class="apps-close" type="button" aria-label="Chiudi l’ingrandimento" autofocus>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="m5 5 14 14m0-14L5 19"/>
+      </svg>
+    </button>
+  </div>
+  <div class="apps-zoom-pane" tabindex="0" role="region" aria-label="Schermata ingrandita"></div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.apps-zoom');
+  if (viewer?.showModal) {
+    const pane = viewer.querySelector<HTMLElement>('.apps-zoom-pane')!;
+    const fit = viewer.querySelector<HTMLButtonElement>('.apps-fit')!;
+    function setFit(active: boolean) {
+      pane.classList.toggle('is-fit', active);
+      fit.setAttribute('aria-pressed', String(active));
+      pane.scrollTo(0, 0);
+    }
+    fit.addEventListener('click', () => setFit(!pane.classList.contains('is-fit')));
+    document.querySelectorAll<HTMLAnchorElement>('.apps-screen').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        const image = new Image();
+        image.src = link.href;
+        const preview = link.querySelector('img')!;
+        image.alt = preview.alt;
+        viewer.classList.toggle('is-landscape', preview.width > preview.height);
+        pane.replaceChildren(image);
+        setFit(false);
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('.apps-close')!.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+</script>
+
+<style>
+  :global(.apps-clarity) { overflow: clip; background: #101a2d; }
+  :global(.apps-clarity-intro h2) { font-size: clamp(2rem, 3.65vw, 3.2rem); }
+  :global(.apps-clarity-intro h2 span) { color: var(--lime); }
+  :global(.apps-clarity-intro p) { margin-top: 0; }
+  .apps-clarity-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18%;
+    align-items: center;
+    gap: 5.5%;
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+    padding: 3.5% 5%;
+    isolation: isolate;
+    position: relative;
+    perspective: 80rem;
+    border-radius: 1.6rem;
+    background: linear-gradient(135deg, #324862, #1d2d47 70%);
+    border: 1px solid #ffffff24;
+  }
+  .apps-clarity-gallery::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(circle, #ffffff42 1px, transparent 1.5px) center / 20px 20px;
+    mask-image: linear-gradient(115deg, black, transparent 85%);
+  }
+  .apps-screen {
+    position: relative;
+    display: block;
+    padding: .6rem;
+    cursor: zoom-in;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px #ffffff90, inset 0 0 0 3px #626b77, 0 24px 38px -12px #080f1fcc;
+    background: #090f19;
+    border-radius: 1.2rem;
+  }
+  .apps-screen img { border-radius: .65rem; }
+  .apps-screen svg {
+    display: block;
+    position: absolute;
+    bottom: .1rem;
+    right: .1rem;
+    border-radius: 50%;
+    padding: .5rem;
+    color: var(--ink);
+    background-color: var(--lime);
+    box-shadow: 0 6px 12px #101a2d42;
+    transform: translate(22%, 22%);
+  }
+  figure:first-child .apps-screen { padding-top: 2rem; }
+  figure:first-child .apps-screen::before {
+    content: '';
+    position: absolute;
+    left: 1.3rem;
+    top: .86rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #687889;
+    box-shadow: 13px 0 #687889, 26px 0 #687889;
+  }
+  figure:last-child .apps-screen { padding: .55rem; border-radius: 1.45rem; }
+  figure:last-child img { border-radius: 1rem; }
+  figcaption { margin-top: 1.2rem; font-size: .9rem; line-height: 1.38; color: var(--apps-dark-text); }
+  figcaption strong { color: white; }
+  .apps-gallery-note { margin-top: .9rem; font-size: .9rem; color: #b7c8df; }
+  :global(html:has(.apps-zoom[open])) { overflow: hidden; }
+  .apps-zoom {
+    position: fixed;
+    max-width: 94vw;
+    max-height: 94dvh;
+    padding: 0;
+    margin: auto;
+    border: 0;
+    background: transparent;
+  }
+  .apps-zoom::backdrop { background: rgb(5 11 22 / .91); }
+  .apps-zoom-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    margin-bottom: .75rem;
+  }
+  .apps-zoom button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    background: var(--lime);
+    color: var(--ink);
+    border: 0;
+    border-radius: 50%;
+  }
+  .apps-zoom .apps-fit { display: none; background-color: white; }
+  .apps-zoom .apps-fit[aria-pressed="true"] { background-color: var(--lime); }
+  .apps-zoom-pane {
+    max-height: calc(93dvh - 60px);
+    max-width: 94vw;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: .75rem;
+  }
+  .apps-zoom :is(div, button):focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+  .apps-zoom-pane :global(img) { width: auto; max-width: 94vw; }
+  @media (max-width: 1000px) {
+    .apps-zoom.is-landscape .apps-fit { display: grid; }
+    .apps-zoom.is-landscape .apps-zoom-pane:not(.is-fit) :global(img) { max-width: max(45rem, 120vw); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .apps-clarity-gallery.in-view figure:first-child { animation: apps-desktop 1.1s var(--ease-out); }
+    .apps-clarity-gallery.in-view figure:last-child { animation: apps-mobile 1s .12s var(--ease-out) backwards; }
+    @keyframes apps-desktop { from { transform: rotateX(10deg) rotateY(9deg) translateZ(-120px); } }
+    @keyframes apps-mobile { from { transform: translateY(3.5rem) rotateZ(6deg); } }
+    .apps-screen, .apps-screen svg { transition: transform .48s var(--ease-out); }
+    @media (hover: hover) {
+      .apps-screen:hover { transform: translateY(-.4rem); }
+      .apps-screen:hover svg { transform: translate(22%, 22%) scale(1.13); }
+    }
+  }
+  @media (max-width: 800px) {
+    .apps-clarity-gallery {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding: 2rem 5%;
+      border-radius: 1.125rem;
+    }
+    figure:first-child .apps-screen { padding: 1.5rem .4rem .4rem; border-radius: .87rem; }
+    figure:first-child .apps-screen::before { top: .6rem; width: 5px; height: 5px; }
+    figure:last-child { max-width: 190px; justify-self: center; }
+    figcaption { text-align: center; text-wrap: balance; }
+    .apps-gallery-note { text-align: center; }
+  }
+</style>

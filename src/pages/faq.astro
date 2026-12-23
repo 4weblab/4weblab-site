@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import HubHero from "../components/HubHero.astro";
+import { SITE } from '../config/site';
+
+const pageUrl = `${SITE.url}/faq/`;
+const groups = [
+  { label: "Primo contatto", title: "Da dove<br /><em>partiamo?</em>", questions: [
+    ["Come faccio a capire quale servizio mi serve?","Raccontaci cosa vuoi ottenere. Se vuoi presentare l’azienda e i suoi servizi, possiamo partire da un sito web. Se vuoi promuovere un’offerta precisa, valutiamo una landing page e una campagna Google Ads. Se invece il problema è gestire le richieste che ricevi, possiamo studiare un’applicazione su misura."],
+    ["Cosa vi serve per preparare un preventivo?","Ci aiutano esempi concreti. Puoi mandarci il link del sito che vuoi rifare, raccontarci quali richieste vorresti ricevere dagli annunci oppure mostrarci come prepari oggi un preventivo. Insieme definiamo il lavoro da fare e quali materiali o accessi servono."],
+    ["Come distinguo le spese iniziali da quelle ricorrenti?","Nel preventivo separiamo il lavoro iniziale dalle voci che si ripetono nel tempo, come il rinnovo di dominio e hosting, l’assistenza concordata o la gestione mensile delle campagne. Per Google Ads indichiamo a parte anche il budget degli annunci."],
+    ["Lavorate anche fuori Padova?","Sì, seguiamo clienti in tutta Italia. Possiamo incontrarci nella tua sede oppure lavorare da remoto. Per le revisioni ti inviamo le proposte via email, così puoi condividerle con chi segue il progetto in azienda."],
+  ] },
+  { label: "Presenza online", title: "Siti web su misura<br /><em>ed economici</em>", questions: [
+    ["Che differenza c’è tra un sito economico e uno su misura?","Per un sito semplice puoi scegliere l’offerta da una, tre o cinque pagine. Usiamo l’IA per lo sviluppo e controlliamo e perfezioniamo ogni sito prima della pubblicazione. Se ti servono un catalogo, più lingue o sezioni che vuoi aggiornare in autonomia, valutiamo con te un progetto su misura."],
+    ["Quanto costa un sito web economico?","La realizzazione costa 149 € per una pagina, 199 € per tre pagine e 299 € per cinque pagine, IVA esclusa. Paghi la realizzazione una sola volta. L’eventuale gestione di dominio e hosting ha un prezzo annuale separato."],
+    ["Potete intervenire su un sito realizzato da altri?","Prima controlliamo come è costruito il sito e quali accessi hai a disposizione. Se basta una modifica mirata, ti spieghiamo come intervenire. Se occorre rifarlo, decidiamo quali contenuti recuperare e quali indirizzi conservare o reindirizzare."],
+    ["Devo preparare io testi e fotografie?","Possiamo partire da brochure, schede tecniche, fotografie e appunti. Se mancano materiali, concordiamo nel preventivo cosa produrre direttamente, anche con l’aiuto dell’IA, e quando coinvolgere un professionista. Tu verifichi che i testi descrivano correttamente la tua attività."],
+    ["Quando potrò vedere il sito su misura?","Prima ti inviamo una proposta grafica. Poi ti mostriamo una versione in cui puoi già navigare tra alcune pagine. Raccogliamo le tue osservazioni, completiamo lo sviluppo e verifichiamo il sito su computer e smartphone. Lo pubblichiamo dopo la tua conferma."],
+  ] },
+  { label: "Campagne e promozioni", title: "Landing page<br /><em>e Google Ads</em>", questions: [
+    ["Per una campagna mi serve una landing page?","Dipende da dove arriva chi clicca sull’annuncio. Se la pagina esistente spiega già l’offerta e permette di chiedere un preventivo facilmente, possiamo usarla. Se rimanda a molti servizi diversi, può convenire una pagina dedicata alla singola proposta."],
+    ["Posso commissionarvi solo la landing page?","Sì, anche se gestisci gli annunci in autonomia o con un’altra agenzia. Possiamo pubblicare la pagina sul tuo sito, se la configurazione lo permette, oppure realizzarla come progetto indipendente."],
+    ["Quanto tempo serve per realizzare una landing page?","Indicativamente da 14 a 28 giorni. Per stimare i tempi del tuo progetto valutiamo i contenuti da preparare, le funzionalità richieste e gli eventuali collegamenti con altri strumenti."],
+    ["A chi pago gli annunci e cosa comprende la gestione di Google Ads?","Paghi gli annunci direttamente a Google tramite il tuo account. Concordiamo il budget in base ai servizi da promuovere, alle zone e alla concorrenza. Il nostro servizio iniziale comprende la configurazione e il primo mese di gestione e ottimizzazione dalla pubblicazione degli annunci."],
+    ["Ho già una campagna attiva. Potete verificare come sta andando?","Sì. Ci autorizzi ad accedere al tuo account, che resta tuo. Prima di modificare la campagna esaminiamo lo storico, le ricerche che attivano gli annunci, la spesa e le richieste registrate."],
+    ["Come capisco se i contatti ricevuti sono utili?","Nel report mensile trovi la spesa, le azioni registrate e gli interventi effettuati. Un clic sul numero di telefono, per esempio, non dice se la chiamata è andata a buon fine. Il tuo riscontro ci aiuta a capire quali annunci portano richieste pertinenti e dove conviene intervenire."],
+    ["Che differenza c’è tra SEO e pubblicità su Google?","Con Google Ads paghi per mostrare annunci. La SEO riguarda la presenza del sito nei risultati di ricerca organici. Nella realizzazione del sito curiamo struttura, titoli, collegamenti e impostazioni tecniche. Un lavoro continuativo di posizionamento si concorda a parte."],
+  ] },
+  { label: "Organizzazione aziendale", title: "Gestionali e software<br /><em>su misura</em>", questions: [
+    ["Da dove si parte per realizzare un gestionale?","Mostraci come lavorate oggi. Per esempio, quando arriva una richiesta, chi la registra? Chi prepara l’offerta? Dove si vede se il cliente ha risposto? Da questi passaggi capiamo quali informazioni condividere, chi deve poterle modificare e quali attività si possono automatizzare."],
+    ["Potete sviluppare un’applicazione per una sola attività?","Sì. Possiamo realizzare un’agenda per gli appuntamenti, un preventivatore che usa i tuoi listini o un’area riservata per scambiare documenti. Se in seguito ti servono altre funzioni, valutiamo come aggiungerle."],
+    ["Posso continuare a usare i programmi che ho già?","Sì, l’applicazione può funzionare anche da sola. Se vuoi scambiare dati con il gestionale che usi già, prima verifichiamo quali collegamenti consente e quali informazioni può inviare o ricevere."],
+    ["Potete recuperare i dati dai miei fogli di calcolo?","Esaminiamo come sono organizzati i file e quali formati hai a disposizione. Possiamo così dirti quali dati si possono importare e se prima occorre sistemare voci duplicate o informazioni incomplete."],
+    ["Quanto tempo richiede lo sviluppo di un software su misura?","Dipende dalle funzioni, dai dati da recuperare e dai collegamenti con altri programmi. Dopo aver definito questi aspetti ti diamo una stima dei tempi insieme al preventivo."],
+  ] },
+  { label: "Gestione del sito", title: "Dominio, hosting<br /><em>e assistenza</em>", questions: [
+    ["Posso mantenere dominio, hosting ed email aziendale?","Nella maggior parte dei casi sì. Verifichiamo che l’hosting sia adatto al progetto e pianifichiamo il passaggio tenendo conto delle caselle email già attive. Se serve cambiare fornitore, ne parliamo prima della pubblicazione."],
+    ["Quanto costano dominio e hosting gestiti da 4 Web Lab?","Per un sito su misura il servizio facoltativo costa 99,90 € + IVA all’anno. Per un sito economico o una landing page che richiede dominio e hosting dedicati, la tariffa è di 49,90 € + IVA all’anno. Il dominio resta intestato a te."],
+    ["Posso aggiornare testi, immagini e news in autonomia?","Sì. Per un sito su misura concordiamo prima dello sviluppo quali sezioni vuoi gestire. Prepariamo gli strumenti necessari e ti mostriamo come usarli con una breve formazione."],
+    ["Se dopo la pubblicazione ho bisogno di modifiche, come funziona?","Con la tua approvazione e la pubblicazione si conclude il progetto del sito. Restiamo disponibili per aggiornamenti e nuove pagine. Se le richieste sono occasionali valutiamo i singoli interventi. Se sono frequenti, possiamo concordare un canone annuale."],
+    ["Se cambio fornitore posso trasferire il sito?","Sì. Il dominio è intestato a te e ti consegniamo i sorgenti e i materiali necessari per trasferire il sito. Se gestiamo noi l’hosting, l’accesso tecnico al pannello del server può restare a 4 Web Lab."],
+  ] },
+];
+const faqs = groups.flatMap((group) => group.questions);
+const structuredData = [{ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'FAQ sui servizi di 4 Web Lab', item: pageUrl }] },
+  { '@type': 'FAQPage', '@id': pageUrl + '#faq', url: pageUrl, name: 'Domande frequenti sui servizi di 4 Web Lab', inLanguage: 'it-IT', mainEntity: faqs.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+] }];
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <SeoHead title="FAQ su siti web, landing page, Google Ads e software | 4 Web Lab" description="Come scegliere tra sito web e landing page, definire il budget Google Ads e progettare un gestionale su misura. Risposte su prezzi, tempi e assistenza." image="/images/og/faq-realizzazione-siti-web.webp" structuredData={structuredData} />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <SiteHeader />
+    <main id="contenuto">
+      <HubHero
+        label="FAQ"
+        title="Domande frequenti sui servizi di 4 Web Lab"
+        emphasis="4 Web Lab"
+        description="Quanto costa un sito? Per fare pubblicità su Google serve una landing page? Un nuovo gestionale può usare i dati che hai già? Qui trovi le risposte e le condizioni dei nostri servizi."
+        image="/images/professionisti-direction-3/materiali-testi.webp"
+        action={{ href: "#domande", label: "Vai alle domande" }}
+      />
+
+      <section class="faq-hub-intro section wrap"><div><p class="eyebrow">Prima di iniziare</p><h2>Da dove vuoi<br /><em>partire?</em></h2></div><div><p class="statement">Se ricevi poche richieste dal sito, il primo passo è capire dove si fermano i clienti. Trovano il servizio che cercano? Riescono a contattarti dal telefono?</p><p>Se invece le richieste arrivano ma si perdono tra email e fogli di calcolo, può servirti un modo per assegnarle ai colleghi e seguirle fino alla risposta. Nel primo incontro partiamo da quello che succede nella tua azienda.</p></div></section>
+
+      <section id="domande" class="faq-hub-groups">{groups.map((group, groupIndex) => <div class:list={['faq-hub-group', groupIndex % 2 === 1 && 'dark']}><div class="faq-hub-group-wrap"><div class="faq-hub-group-heading"><p class:list={['eyebrow', groupIndex % 2 === 1 && 'light']}>{String(groupIndex + 1).padStart(2, '0')} / {group.label}</p><h2 set:html={group.title} /></div><div class="faq-hub-list">{group.questions.map(([question, answer], index) => <details><summary><small>{String(index + 1).padStart(2, '0')}</small><span>{question}</span><b aria-hidden="true">+</b></summary><p>{answer}</p></details>)}</div></div></div>)}</section>
+
+      <section id="faq-contatti" class="contact faq-contact"><div class="wrap perizia-contact"><div><p class="eyebrow light">Contatti</p><h2>Hai altre<br /><em>domande?</em></h2><p>Indicaci il servizio che ti interessa e cosa vorresti chiarire. Ti rispondiamo senza impegno.</p><a class="plain lime" href="https://wa.me/393514656042">WhatsApp ↗</a></div><form id="faq-form" method="post" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value={SITE.web3FormsFormId} /><input type="hidden" name="subject" value="Nuova domanda dal sito – FAQ" /><input type="hidden" name="from_name" value="4 Web Lab – FAQ" /><input type="hidden" name="source_page" value="faq" /><label>Nome e cognome *<input name="name" required autocomplete="name" /></label><label>Email *<input name="email" type="email" required autocomplete="email" /></label><label>Azienda o attività<input name="business" autocomplete="organization" /></label><label>La tua domanda *<textarea name="message" required rows="4" placeholder="Scrivi qui ciò che vuoi chiarire"></textarea></label><label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label><button class="button" type="submit">Invia la domanda →</button><p class="privacy">I dati sono usati solo per rispondere alla richiesta. <a href="/privacy/">Privacy policy</a>.</p><p id="faq-form-status" class="form-status" aria-live="polite"></p></form></div></section>
+    </main>
+    <SiteFooter />
+    <script is:inline>
+      const form = document.querySelector('#faq-form');
+      const status = document.querySelector('#faq-form-status');
+      form?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (form.website.value) return;
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true; button.textContent = 'Invio in corso…'; status.textContent = '';
+        try {
+          const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+          const data = await response.json();
+          if (!response.ok || !data.success) throw new Error('send');
+          form.reset(); status.textContent = 'Domanda inviata. Ti rispondiamo entro 24 ore lavorative.';
+        } catch { status.textContent = 'Invio non riuscito. Riprova tra poco o contattaci su WhatsApp.'; }
+        finally { button.disabled = false; button.textContent = 'Non hai ancora la tua risposta? Contattaci →'; }
+      });
+    </script>
+  </body>
+</html>

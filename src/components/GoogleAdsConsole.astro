@@ -1,0 +1,70 @@
+---
+const base = '/images/google-ads-direction-1/';
+const faders = [
+  { x: 17.1, y: 62, start: 15, offset: -7 },
+  { x: 30.55, y: 71, start: -17, offset: 5 },
+  { x: 44, y: 56, start: 11, offset: 7 },
+  { x: 57.4, y: 66, start: 9, offset: -11 },
+];
+---
+<div class="ads-desk" aria-hidden="true" data-ads-motion>
+  <div class="ads-instrument">
+    <img src={base + 'console-3d.webp'} alt="" width="1200" height="960" loading="lazy" decoding="async" />
+    <svg viewBox="0 0 650 520" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M92 154 123 168 157 136 190 153 224 145 258 174 292 147 326 171 359 144 389 158"
+        stroke="#79c8ff" stroke-width="4" pathLength="1" />
+      <path d="M92 192 123 150 157 167 190 126 224 165 258 139 292 155 326 114 359 137 389 122"
+        stroke="var(--lime)" stroke-width="4" pathLength="1" />
+      <circle cx="326" cy="114" r="6" fill="var(--lime)" stroke="#101a2d" stroke-width="2" />
+      <circle class="ads-ring" cx="326" cy="114" r="12" stroke="var(--lime)" stroke-width="2" />
+    </svg>
+    {faders.map(({ x, y, start, offset }, i) => (
+      <div class="ads-track" style={{ left: x + '%', top: y + '%', '--start': start + '%', '--offset': offset + '%', '--delay': i * .12 + 's' }}>
+        <img src={base + (i === 2 ? 'cursore-lime-3d.webp' : 'cursore-3d.webp')} alt="" width="192" height="156" loading="lazy" decoding="async" />
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ads-desk { width: 100%; max-width: 35rem; margin-inline: auto; perspective: 65rem; }
+  .ads-instrument {
+    position: relative;
+    overflow: clip;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 22px 18px #1625443b);
+  }
+  .ads-instrument svg { position: absolute; width: 100%; top: 0; left: 0; }
+  .ads-track {
+    position: absolute;
+    width: 16%;
+    height: 100%;
+    margin-left: -8%;
+    pointer-events: none;
+  }
+  .ads-track img { transform: translateY(-50%); filter: drop-shadow(0 5px 3px #030c1dba); }
+  .ads-ring { transform-origin: 326px 114px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ads-instrument { transition: transform 1s var(--ease-out); }
+    .ads-visible .ads-track { animation: ads-mix 3.8s ease-in-out var(--delay) both; }
+    .ads-visible path { stroke-dasharray: 1; animation: ads-plot 1.8s ease-in-out both; }
+    .ads-visible path + path { animation-delay: .32s; }
+    .ads-visible circle { animation: ads-point .4s ease 1.6s both; }
+    .ads-visible .ads-ring { animation: ads-signal 1.4s ease-out 1.7s 2 backwards; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .ads-desk:hover .ads-instrument { transform: rotateX(5deg) rotateY(-7deg) rotate(-2deg); }
+  }
+  @keyframes ads-mix {
+    from { transform: translateY(var(--start)); }
+    30%, 49%, to { transform: none; }
+    67%, 76% { transform: translateY(var(--offset)); }
+  }
+  @keyframes ads-plot { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes ads-point { from { opacity: 0; } }
+  @keyframes ads-signal {
+    from { transform: scale(.55); opacity: 0; }
+    35% { opacity: 1; }
+    to { transform: scale(2); opacity: 0; }
+  }
+</style>

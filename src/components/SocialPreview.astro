@@ -1,0 +1,39 @@
+---
+import { SITE, sitePath } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, image, imageAlt, type = 'website' } = Astro.props;
+const canonical = sitePath(Astro.url.pathname);
+const socialImage = new URL(image || '/images/og/home.webp', SITE.url);
+const descriptions: Record<string, string> = {
+  '/images/og/home.webp': '4 Web Lab – Siti web e applicazioni su misura',
+  '/images/og/creazione-siti-web.webp': '4 Web Lab – Siti web aziendali',
+  '/images/og/contatti.webp': 'Modulo di contatto su computer e smartphone',
+  '/images/og/faq-realizzazione-siti-web.webp': 'Sito web su monitor e smartphone',
+  '/images/og/pubblicita-su-google.webp': '4 Web Lab – Gestione Google Ads',
+  '/images/landing-page/luce-forma-sequenza.webp': 'Luce Forma, dalla pagina della lampada alla conferma della richiesta',
+  '/images/home-test/siti-web-per-tutti.webp': 'Sito di un laboratorio di ceramica su computer e smartphone',
+  '/images/blog/covers/blog-eu-code-week-2026.webp': 'Computer con codice e stelle europee per EU Code Week',
+};
+const socialAlt = imageAlt || descriptions[socialImage.pathname] || title;
+---
+<meta property="og:type" content={type} />
+<meta property="og:locale" content="it_IT" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={socialImage.href} />
+<meta property="og:image:alt" content={socialAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage.href} />
+<meta name="twitter:image:alt" content={socialAlt} />

@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { load } from 'cheerio';
 import { pages, local, excludedSelectors } from '../search/manifest.mjs';
@@ -46,7 +46,7 @@ function collectPassages($, main, page) {
     passages.push({
       heading: headings.map(({ text }) => text).join(' › '),
       fragment: headings.at(-1)?.fragment || sectionAnchor,
-      topic: page.kind === 'local' ? sectionAnchor : '',
+      topic: page.kind === 'local' && !sectionAnchor ? 'siti-web' : '',
       content: blocks.join('\n\n'),
     });
     blocks = [];
@@ -146,24 +146,14 @@ function collectPassages($, main, page) {
 
 const sitemap = load(await readFile(join(outputDir, 'sitemap.xml'), 'utf8'), { xml: true });
 const canonicalUrls = new Set(sitemap('loc').map((_, element) => cleanText(sitemap(element).text())).get());
-const localDir = join(outputDir, local.path.slice(1));
-const localPages = [];
-for (const entry of await readdir(localDir, { withFileTypes: true })) {
-  if (!entry.isDirectory() || !/^[a-z0-9-]+$/.test(entry.name)) continue;
-
-  const html = await readFile(join(localDir, entry.name, 'index.html'), 'utf8').catch((error) => {
-    if (error.code === 'ENOENT') return null;
-    throw error;
-  });
-  if (html !== null) {
-    localPages.push({
-      ...local,
-      path: local.path + entry.name + '/',
-      location: entry.name.replaceAll('-', ' '),
-      html,
-    });
-  }
-}
+const localPages = [...canonicalUrls]
+  .map(url => new URL(url).pathname)
+  .filter(path => path.startsWith(local.path))
+  .map(path => ({
+    ...local,
+    path,
+    location: path.slice(local.path.length, -1).replaceAll('-', ' '),
+  }));
 const redirects = getForcedRedirectPaths(await readFile(join(outputDir, '_redirects'), 'utf8'));
 const observedPaths = new Set();
 const documents = [];

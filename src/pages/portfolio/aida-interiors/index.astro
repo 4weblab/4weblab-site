@@ -1,0 +1,108 @@
+---
+import Frame from '../../../features/aida/Frame.astro';
+import Reader from '../../../features/aida/Reader.astro';
+import { base, photo, projects } from '../../../features/aida/projects';
+import '../../../features/aida/home.css';
+const chapters = [
+  { title: 'Filosofia', lead: 'Prima di disegnare una stanza, ci sediamo ad ascoltare.', body: 'A Milano progettiamo case, alberghi e luoghi di lavoro. Partiamo da un gesto quotidiano. Dove si appoggia il libro, da che lato entra il sole, chi arriva per primo a tavola.', image:'corte-3', inset:'corte-4', project:'corte' },
+  { title: 'Materia', lead: 'Ci sono superfici che chiedono di essere toccate.', body: 'Il poro della pietra, una venatura che piega, il bordo irregolare di una ciotola. Accostiamo i campioni sul tavolo e li osserviamo fino a sera.', image:'argilla-2', inset:'argilla-4', project:'argilla' },
+  { title: 'Luce', lead: 'A ogni ora, una casa diversa.', body: 'Lasciamo che una tenda raccolga il chiarore del mattino e che un muro bianco trattenga gli ultimi riflessi del lago.', image:'riva-4', inset:'duna-3', project:'riva' },
+  { title:'Spazio', lead:'Quanto spazio occupa il silenzio?', body:'Tra la fine del divano e il vetro lasciamo un tratto di pavimento libero. Lì, quando cala la sera, entra il bosco.', image:'bosco-1', inset:'bosco-3' }
+];
+---
+<Frame page="home" title="Architettura e interni a Milano">
+  <Fragment slot="head">
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem('aida-visit')) document.documentElement.classList.add('returning');
+        sessionStorage.setItem('aida-visit', '1');
+      } catch {}
+    </script>
+  </Fragment>
+  <main>
+    <Reader count={9} label="AÏDA Interiors, racconto orizzontale">
+      <section class="opening active" data-light>
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset={photo('mobile')} />
+          <img src={photo('hero')} alt="Salotto in rovere e travertino nella luce del pomeriggio" fetchpriority="high"/>
+        </picture>
+        <div class="opening-text">
+          <p>Architettura e interni <i></i> Milano</p>
+          <h1>Abitare il silenzio.<br/><em>Dare forma alla luce.</em></h1>
+        </div>
+      </section>
+      {chapters.map(({title,lead,body,image,inset,project},i)=>{
+        const work=projects.find(p=>p.id===project);
+        return <>
+          <section class={'chapter chapter-'+i} data-light={i===3? 'true':undefined}>
+            <div class="plates">
+              <img src={photo(image)} alt="" loading={i===0?'eager':'lazy'}/>
+              <img src={photo(inset)} alt="" loading="lazy"/>
+            </div>
+            <div class="text">
+              <h2>{title}</h2><p>{lead}</p><p class="copy">{body}</p>
+            </div>
+          </section>
+          {work && <section class={'selection selection-'+i} data-light>
+            <img class="setting" src={photo(work.id+'-1')} loading="lazy" alt={work.views[0]}/>
+            <div>
+              <p class="note">{work.type} &nbsp; / &nbsp; {work.place}</p>
+              <h2>{work.name}</h2>
+              <a class="action" href={base+'progetti/#'+work.id}>Esplora il progetto</a>
+            </div>
+          </section>}
+        </>;
+      })}
+      <section class="finale">
+        <img src={photo('arco-1')} alt="" loading="lazy"/>
+        <img src={photo('sumi-1')} alt="" loading="lazy"/>
+        <img src={photo('nido-1')} alt="" loading="lazy"/>
+        <h2><a href={base+'progetti/'}>Tutti i progetti<sup>09</sup></a></h2>
+        <a class="action" href={base+'studio/'}>Studio e contatti</a>
+      </section>
+    </Reader>
+  </main>
+  <div id="intro" aria-hidden="true">
+    <svg width="100%" height="100%">
+      <defs>
+        <mask id="reveal">
+          <rect width="100%" height="100%" fill="white"/>
+          <text x="50%" y="50%" dy=".38em" text-anchor="middle" fill="black">AÏDA</text>
+        </mask>
+      </defs>
+      <rect width="100%" height="100%" fill="#F5F2EB" mask="url(#reveal)"/>
+    </svg>
+  </div>
+  <script>
+    import { reader } from '../../../features/aida/reader';
+    reader(document.querySelector<HTMLElement>('[data-reader]')!);
+    const intro = document.querySelector<HTMLElement>('#intro')!;
+    const letters = intro.querySelector('text')!;
+    // Zoom through the stem of the Ï, at the actual font position for this screen.
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const short = document.documentElement.classList.contains('returning');
+      const duration = short ? 1000 : 4000;
+      const start = performance.now();
+      const finish = () => {
+        intro.remove();
+        document.documentElement.classList.add('entered');
+        for(const t of ['pointerdown','wheel','keydown']) window.removeEventListener(t, finish);
+      };
+      for(const t of ['pointerdown','wheel','keydown']) window.addEventListener(t,finish,{passive:true});
+      const draw = (time:number) => {
+        if(!intro.isConnected) return;
+        const t = Math.max(0, (time-start)/duration);
+        if(t>=1) { finish(); return; }
+        const stem = letters.getExtentOfChar(1);
+        const x = stem.x+stem.width*.5;
+        const y = innerHeight*.5;
+        const v = Math.max(0,(t-.31)/.69);
+        const zoom = .94+.22*t+Math.pow(v,4)*2+Math.pow(v,12)*52;
+        letters.setAttribute('transform','translate('+x+' '+y+') scale('+zoom+') translate('+-x+' '+-y+')');
+        intro.style.opacity=String(Math.min(1,(1-t)*5));
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    } else intro.remove();
+  </script>
+</Frame>

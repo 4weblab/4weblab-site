@@ -8,18 +8,13 @@ export const pages = [
     kind: 'home',
     aliases: ['4 Web Lab', '4WebLab', 'studio web indipendente', 'servizi di 4 Web Lab', 'offerta di 4 Web Lab'],
     exclude: ['.home-news', '.test-trust', '.laboratory-devices', '.hero-logos'],
-    cards: '.home-start-list a > span',
+    cards: '.home-start-list a > .home-start-copy',
     extraBlocks: '.board-top strong, .test-perizia-notes > span, .local-strip a',
   },
   {
-    path: '/realizzazione-siti-web/',
+    path: '/creazione-siti-web/',
     kind: 'service',
-    aliases: ['realizzazione siti web', 'sviluppo siti web', 'siti web aziendali', 'sito web per aziende', 'sito web per PMI', 'siti web per negozi', 'sito web per negozi', 'sito per attività locale', 'sito per negozio fisico', 'siti web per professionisti', 'sito web per professionisti', 'sito per libero professionista', 'sito per studio professionale'],
-  },
-  {
-    path: '/perizia-sito-web/',
-    kind: 'service',
-    aliases: ['perizia tecnica sito web', 'verifica tecnica del sito', 'audit tecnico sito web', 'analisi tecnica del sito'],
+    aliases: ['creazione siti web', 'realizzazione siti web', 'sviluppo siti web', 'siti web aziendali', 'sito web per aziende', 'sito web per PMI', 'siti web per negozi', 'sito web per negozi', 'sito per attività locale', 'sito per negozio fisico', 'siti web per professionisti', 'sito web per professionisti', 'sito per libero professionista', 'sito per studio professionale'],
   },
   {
     path: '/realizzazione-landing-page/',
@@ -32,11 +27,6 @@ export const pages = [
     aliases: ['pubblicità su Google', 'Google Ads', 'gestione campagne Google Ads'],
   },
   {
-    path: '/pubblicita-su-chatgpt/',
-    kind: 'service',
-    aliases: ['pubblicità su ChatGPT', 'annunci su ChatGPT', 'OpenAI Ads Manager'],
-  },
-  {
     path: '/software-su-misura/',
     kind: 'service',
     aliases: ['software su misura', 'gestionale su misura', 'web app su misura', 'applicazioni web su misura'],
@@ -44,9 +34,9 @@ export const pages = [
 ];
 
 export const local = {
-  path: '/servizi-digitali/',
+  path: '/creazione-siti-web-',
   kind: 'local',
-  exclude: ['#servizi', '.digital-services-all'],
+  exclude: ['.studio-demo'],
 };
 
 export const excludedSelectors = [

@@ -1,0 +1,53 @@
+---
+import { number } from './projects';
+interface Props { count: number; label: string }
+const {count,label}=Astro.props;
+---
+<div class="reader" data-reader>
+  <div class="track" role="region" aria-label={label} tabindex="0">
+    <slot/>
+  </div>
+  <div class="controls">
+    <div class="meter" aria-live="polite" aria-atomic="true">
+      <span class="number">01</span><i style={'--pages:'+count}></i><span>{number(count)}</span>
+    </div>
+    <div class="steps">
+      <button class="prev" aria-label="Precedente" disabled>
+        <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10H30M21 1L30 10L21 19"/></svg>
+      </button>
+      <button class="next" aria-label="Successiva">
+        <span>Scorri per esplorare</span>
+        <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10H30M21 1L30 10L21 19"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+<style is:global>
+  .reader { position: relative; height: 100dvh; }
+  .track { height: 100%; display: flex; overflow: auto hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; user-select: none; touch-action: pan-x pinch-zoom; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline-offset: -3px; outline-color: var(--chrome); }
+  .track.grabbing { scroll-snap-type: none; cursor: grabbing; }
+  .track>section { flex: 0 0 100%; min-width: 0; height: 100%; overflow: hidden; position: relative; scroll-snap-align: start; scroll-snap-stop: always; }
+  .controls { position: absolute; bottom: var(--bottom); left: var(--edge); right: var(--edge); display: flex; align-items: center; justify-content: space-between; pointer-events: none; color: var(--chrome); transition: color .45s; }
+  .meter, .steps, .steps button { display: flex; align-items: center; }
+  .meter { font: 400 clamp(12px,.93vw,17px) Mono,monospace; gap: clamp(12px,1.3vw,26px); }
+  .meter i { width: clamp(76px,10.8vw,210px); height: 1px; background: color-mix(in srgb,currentColor 40%,transparent); }
+  .meter i::before { content:''; display: block; background: currentColor; height: 2px; width: calc(100% / var(--pages)); translate: calc(100% * var(--position,0)) 0; transition: translate .6s var(--ease); }
+  .meter span:last-child { opacity: .8; }
+  .steps { gap: 12px; }
+  .steps button { pointer-events: auto; gap: 20px; font-size: clamp(14px,1.04vw,18px); }
+  .steps svg { width: clamp(50px,4.2vw,72px); aspect-ratio: 1; padding: 0 13px; border: 1px solid color-mix(in srgb,currentColor 65%, transparent); border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 1.25; transition: background .4s, border-color .4s; }
+  .steps path { transition: transform .45s var(--ease); }
+  .steps button:hover svg { background: #ad896539; border-color: currentColor; }
+  .steps button:hover path { transform: translateX(2px); }
+  .prev svg { transform: rotate(180deg); }
+  .steps button:disabled, .steps:has(.prev:enabled) .next span { display: none; }
+  @media(max-width:650px), (max-height:540px) {
+    .steps svg { width: 44px; padding: 0 10px; }
+    .steps button { gap: 12px; font-size: 13px; }
+    .meter { gap: 9px; font-size: 11px; }
+    .meter i { width: 13vw; }
+  }
+  @media(max-width:360px) { .steps .next span { display:none; } }
+</style>

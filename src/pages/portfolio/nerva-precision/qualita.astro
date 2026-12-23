@@ -1,0 +1,97 @@
+---
+import Shell from '../../../features/nerva/Shell.astro';
+import {photo} from '../../../features/nerva/catalogo';
+
+const readings=[
+  {label:'A',value:35004,note:'Il primo pezzo misura 4 millesimi di millimetro in più rispetto alla quota nominale. Possiamo proseguire con la serie.'},
+  {label:'B',value:34994,note:'Il secondo pezzo misura 6 millesimi in meno. Il diametro rientra ancora nei limiti del disegno.'},
+  {label:'C',value:35015,note:'Il terzo pezzo supera il limite superiore di 5 millesimi. Lo separiamo dal lotto e verifichiamo se è possibile riprenderlo in rettifica.'},
+];
+---
+<Shell page="qualita/" title="Controllo qualità e metrologia" description="Come controlliamo le quote di un componente meccanico, dal piano di controllo al rapporto dimensionale.">
+  <section class="banner dark">
+    <img src={photo('misura')} alt="Misura a contatto con tastatore a rubino" fetchpriority="high" width="1536" height="1024"/>
+    <div class="wrap">
+      <span class="kicker">Qualità</span>
+      <h1>Il controllo<br/>dimensionale.</h1>
+      <p>Quali quote determinano il montaggio? Le individuiamo sul disegno e decidiamo come controllarle prima di lavorare il primo pezzo.</p>
+    </div>
+  </section>
+  <section class="wrap split">
+    <div>
+      <span class="kicker">Rapporto di controllo</span>
+      <h2>Dieci millesimi per lato.</h2>
+      <p>Prendiamo la sede di un cuscinetto su un albero. Il disegno indica un diametro di 35 mm con una tolleranza di ±0,010 mm. Sono accettabili le misure da 34,990 a 35,010 mm.</p>
+      <p>Seleziona un campione per confrontare la misura con i limiti del disegno.</p>
+    </div>
+    <div class="report">
+      <div role="group" aria-label="Campione da controllare" class="choices">
+        {readings.map(({label},i)=><button aria-pressed={i===0} data-value={readings[i].value}>Pezzo {label}</button>)}
+      </div>
+      <div class="gauge" aria-hidden="true">
+        <div class="limits"><span>34,990</span><span>35,010</span></div>
+        <span class="needle"></span>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {readings.map(({value,note},i)=>
+          <div class="result" hidden={i!==0}>
+            <strong>Ø {(value/1000).toFixed(3).replace('.',',')} mm</strong>
+            <span class:list={['status',{warning:Math.abs(value-35000)>10}]}>
+              {Math.abs(value-35000)>10?'Fuori tolleranza':'In tolleranza'}
+            </span>
+            <p>{note}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+  <section class="silver">
+    <div class="wrap controls">
+      <h2>Dal materiale alla consegna.</h2>
+      <ol>
+        <li><h3>In accettazione</h3><p>Registriamo il lotto della materia prima e verifichiamo che la lega corrisponda a quella del disegno. Se richiesto, associamo alla commessa il certificato del materiale.</p></li>
+        <li><h3>In produzione</h3><p>Controlliamo il primo pezzo prima di avviare la serie. Sui successivi ripetiamo le misure alla frequenza concordata, con particolare attenzione alle quote che risentono dell’usura dell’utensile.</p></li>
+        <li><h3>Al collaudo</h3><p>In sala metrologica confrontiamo le misure con la revisione del disegno in uso. Nel rapporto riportiamo il riferimento del lotto, le quote richieste, i valori rilevati e l’esito di ogni controllo.</p></li>
+      </ol>
+    </div>
+  </section>
+</Shell>
+<script>
+  const buttons=document.querySelectorAll<HTMLButtonElement>('.choices button');
+  const results=document.querySelectorAll<HTMLElement>('.result');
+  const gauge=document.querySelector<HTMLElement>('.gauge')!;
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+    const microns=Number(button.dataset.value)-35000;
+    gauge.style.setProperty('--reading',(50+microns*2.5)+'%');
+    gauge.classList.toggle('outside',Math.abs(microns)>10);
+    buttons.forEach((b,i)=>{
+      b.setAttribute('aria-pressed',String(i===index));
+      results[i].hidden=i!==index;
+    });
+  }));
+</script>
+<style>
+  .report{background:var(--ice);padding:clamp(22px,3vw,55px);border-radius:8px}
+  .choices{display:flex;padding:5px;background:#dce4ef;border-radius:6px}
+  .choices button{flex:1;padding:13px 0;font-weight:600;border-radius:4px;transition:background .22s}
+  .choices button:hover{background:#ffffff80}
+  .choices button[aria-pressed=true]{background:var(--blue);color:white}
+  .gauge{--reading:60%;position:relative;margin:44px auto 55px;height:50px;background:repeating-linear-gradient(90deg,#1d355554 0 1px,transparent 1px 2.5%) bottom /100% 12px no-repeat,linear-gradient(90deg,#d2dbe6 25%,#a7cafd 25% 75%,#d2dbe6 75%)}
+  .limits{position:absolute;inset:calc(100% + 8px) 25% auto;display:flex;justify-content:space-between;font:13px Mono,monospace}
+  .limits span:first-child{transform:translateX(-50%)}
+  .limits span:last-child{transform:translateX(50%)}
+  .needle{position:absolute;left:var(--reading);inset-block:-4px;width:3px;background:currentColor;color:#084ada;transition:left .65s cubic-bezier(.16,.77,.3,1),color .4s}
+  .outside .needle,.warning{color:#aa3e0c}
+  .needle::before{content:'';position:absolute;top:-8px;left:-6px;border-inline:7px solid transparent;border-top:9px solid}
+  .result strong{display:block;font:400 clamp(23px,2.4vw,48px)/1.4 Mono,monospace;letter-spacing:-.05em}
+  .status{font-weight:600}
+  .status:not(.warning){color:#006653}
+  .result p{margin:12px 0 0;font-size:16px;min-height:6.4em}
+  .controls{display:grid;grid-template-columns:40% 1fr;gap:8%;padding-block:var(--space)}
+  ol{padding:0;list-style:none}
+  li{padding-left:30px;position:relative;border-left:1px solid #aebed3;padding-bottom:38px}
+  li:last-child{border:none;padding-bottom:0}
+  li::before{content:'';position:absolute;top:0;left:-6px;width:11px;height:11px;background:var(--blue);border-radius:50%}
+  li p{margin-top:14px}
+  @media(max-width:800px){.controls{grid-template-columns:1fr;gap:40px}.choices button{font-size:14px}.result p{min-height:8em}}
+</style>

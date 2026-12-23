@@ -1,0 +1,15 @@
+<div class="eco-globe" aria-hidden="true">
+  <canvas width="600" height="420" hidden></canvas>
+</div>
+
+<style>
+  .eco-globe { aspect-ratio: 10 / 7; }
+  canvas:not([hidden]) { display: block; width: 100%; height: auto; }
+</style>
+
+<script>
+  import { renderHostingGlobe } from './hosting-globe';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.eco-globe canvas');
+  if (canvas) renderHostingGlobe(canvas);
+</script>

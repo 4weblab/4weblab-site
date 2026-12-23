@@ -1,0 +1,123 @@
+<div class="lp-compare">
+  {['sketch', 'photo'].map((version) => (
+    <div class:list={['lp-scene', version]} aria-hidden="true">
+      {version === 'photo' && (
+        <img class="lp-studio" src="/images/negozi-direction-1/bottega-ceramica-800.webp" loading="lazy" decoding="async" width="800" height="533" alt="" />
+      )}
+      <div class="lp-phone">
+        <svg viewBox="0 0 220 450" fill="none">
+          <rect x="78" y="9" width="64" height="15" rx="8" fill="currentColor" />
+          <path d="M22 40h18c-6 10 5 10 2 19-1 3-4 5-7 6h-8c-3-1-6-3-7-6-3-9 8-9 2-19Z" fill="var(--clay)" />
+          <path d="M21 57q11-10 20-3M20 61q10-10 21-4" stroke="var(--sheet)" />
+          <path d="M181 49h22m-15 6h15" stroke="currentColor" stroke-width="2"/>
+          <path d="M0 79h220v157H0zM0 79l220 157M0 236 220 79" stroke="var(--line-art)" />
+          <rect x="18" y="256" width="154" height="14" rx="3" fill="currentColor"/>
+          <rect x="18" y="278" width="99" height="14" rx="3" fill="currentColor"/>
+          <path d="M18 311h178M18 322h135" stroke="var(--line-art)" stroke-width="5"/>
+          <g stroke="var(--clay)" stroke-width="2">
+            <rect x="18" y="342" width="16" height="15" rx="2" />
+            <path d="M22 339v6m8-6v6m-12 3h16" />
+            <circle cx="123" cy="349" r="8" />
+            <path d="M123 344v5l4 2"/>
+          </g>
+          <path d="M44 349h50m46 0h44" stroke="var(--line-art)" stroke-width="5"/>
+          <rect x="18" y="377" width="184" height="40" rx="20" fill="var(--clay)" />
+          <path d="M98 397h24m-8-8 8 8-8 8" stroke="white" stroke-width="2"/>
+          <path d="M76 440h68" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        {version === 'photo' && (
+          <img class="lp-clay" src="/images/negozi-direction-1/lavorazione-ceramica-400.webp" loading="lazy" decoding="async" width="400" height="267" alt="" />
+        )}
+      </div>
+    </div>
+  ))}
+  <input type="range" min="0" max="100" value="65" aria-label="Confronta la grafica su smartphone con la bozza" />
+  <div class="lp-divider" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
+  </div>
+</div>
+
+<style>
+  .lp-compare {
+    --split: 65%;
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+    border-radius: 1.3rem;
+    overflow: hidden;
+  }
+  .lp-scene, .lp-studio, .lp-compare input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sketch {
+    --clay: #8296b4;
+    --line-art: #b6c3d6;
+    --sheet: #f7fbff;
+    color: #64799a;
+    background-color: #e2eaf5;
+    background-image: linear-gradient(#5f789c24 1px, transparent 1px), linear-gradient(90deg, #5f789c24 1px, transparent 1px);
+    background-size: 7% 7%;
+  }
+  .photo {
+    --clay: #a74821;
+    --line-art: #c7b9aa;
+    --sheet: #fffaf1;
+    color: #20150f;
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  }
+  .lp-phone {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40%;
+    transform: translate(-50%, -50%) rotate(-9deg);
+    border-radius: 16% / 8%;
+    overflow: hidden;
+    background: var(--sheet);
+    box-shadow: 0 0 0 2px currentColor;
+  }
+  .photo .lp-phone {
+    box-shadow: 0 0 0 5px #111, 0 0 0 7px #c5bdb4, 2px 2px 0 8px #2c2624, 15px 26px 34px 3px #2b150a7a;
+  }
+  .lp-phone svg { display: block; width: 100%; }
+  .lp-clay { position: absolute; top: 17.45%; left: 0; width: 100%; height: 35.2%; object-fit: cover; }
+  .lp-compare input { margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; z-index: 1; }
+  .lp-compare input::-webkit-slider-thumb { width: 0; }
+  .lp-compare input::-moz-range-thumb { width: 0; border: 0; }
+  .lp-divider {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+  }
+  .lp-divider::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: var(--split);
+    width: 3px;
+    background: white;
+    box-shadow: 0 0 7px #101a2d4d;
+  }
+  .lp-divider svg {
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    left: clamp(24px, var(--split), 100% - 24px);
+    box-sizing: border-box;
+    width: 46px;
+    padding: 11px;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--lime);
+    box-shadow: 0 4px 14px #101a2d4d;
+  }
+  .lp-compare:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .lp-compare:not([data-ready]) :is(input, .lp-divider) { display: none; }
+</style>

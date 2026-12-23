@@ -1,0 +1,57 @@
+---
+import Frame from '../../../features/aida/Frame.astro';
+import Brief from '../../../features/aida/Brief.astro';
+import { base, photo } from '../../../features/aida/projects';
+import '../../../features/aida/studio.css';
+const founders=[
+  ['Ada Riva','Architetta, cofondatrice','Ada comincia da una pianta a matita. Segue il progetto dal primo rilievo al cantiere, con una predilezione per le case di corte e i piccoli alberghi.'],
+  ['Elia Mori','Interior designer, cofondatore','Elia disegna gli arredi dello studio. In falegnameria prova incastri e finiture insieme agli artigiani, spesso su un primo pezzo in scala reale.']
+];
+---
+<Frame page="studio" title="Studio e contatti">
+  <main>
+    <section class="atelier">
+      <div>
+        <h1>Lo <em>studio</em></h1>
+        <p class="copy">Siamo Ada ed Elia. A Milano, attorno a un lungo tavolo di legno, disegniamo case, boutique hotel e spazi commerciali.</p>
+        <a class="action" href="#contatti">Raccontaci il tuo progetto</a>
+      </div>
+      <figure><img src={photo('studio-atelier')} alt="Tavoli di lavoro e modelli nello studio milanese" fetchpriority="high"/>
+        <figcaption class="note">AÏDA Interiors &nbsp; / &nbsp; Milano, Italia</figcaption>
+      </figure>
+    </section>
+    <section class="method">
+      <img src={photo('studio-modello')} alt="Mani al lavoro su un modello di architettura" loading="lazy"/>
+      <div>
+        <h2>Una stanza <br/><em>in miniatura.</em></h2>
+        <p class="copy">Ritagliamo una finestra nel cartone. Poi portiamo il modello vicino al vetro e guardiamo dove cade l’ombra. A volte basta spostare un’apertura di pochi centimetri per trovare il posto giusto per un tavolo.</p>
+        <p class="copy">Nell’incontro tra il rigore delle case giapponesi e il calore degli interni nordici abbiamo trovato un modo di lavorare. Lo chiamiamo Japandi. Qui a Milano prende forma con le mani di chi taglia la pietra, cuce il lino e lavora il legno.</p>
+      </div>
+    </section>
+    <section class="team">
+      <h2>I fondatori</h2>
+      <div>
+        {founders.map(([name,role,bio],i)=>(
+          <article>
+            <img src={photo('studio-ritratto-'+(i+1))} alt={name} loading="lazy"/>
+            <h3>{name}</h3>
+            <p class="note">{role}</p>
+            <p class="copy">{bio}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <Brief/>
+  </main>
+  <footer class="signature-row">
+    <a class="brand" href={base} aria-label="AÏDA Interiors, home">AÏDA<span>Interiors</span></a>
+    <span class="note">Milano, Italia</span>
+    <button class="action" id="back-up">Torna in alto</button>
+  </footer>
+  <script>
+    document.querySelector('#back-up')!.addEventListener('click',()=>{
+      window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      document.querySelector<HTMLElement>('header a')!.focus({preventScroll:true});
+    });
+  </script>
+</Frame>

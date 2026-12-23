@@ -18,7 +18,7 @@ const latestArticles = orderedBlogArticles.slice(0, 3);
             <a class="home-news-card" href={`/blog/${article.slug}/`}>
               <ResponsiveImage
                 src={getArticleVisual(article).image}
-                alt=""
+                alt={getArticleVisual(article).alt}
                 width={1536}
                 height={1024}
                 sizes="(max-width: 680px) calc(100vw - 80px), 33vw"
@@ -53,8 +53,9 @@ const latestArticles = orderedBlogArticles.slice(0, 3);
 
   .home-news-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    /* Each column is 75% of its former share of the row, excluding the old gaps. */
+    grid-template-columns: repeat(3, minmax(0, calc(25% - 8px)));
+    justify-content: space-between;
     padding: 0;
     margin: 0;
     list-style: none;
@@ -67,10 +68,11 @@ const latestArticles = orderedBlogArticles.slice(0, 3);
     flex-direction: column;
     justify-content: end;
     inline-size: 100%;
-    min-block-size: max(100%, 260px);
+    min-block-size: max(100%, 195px);
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: 12px;
+    box-shadow: 5px 8px 14px rgb(16 26 45 / .36);
     background: var(--ink);
     color: white;
     text-decoration: none;
@@ -115,13 +117,14 @@ const latestArticles = orderedBlogArticles.slice(0, 3);
     .home-news-list {
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: calc(100% - 40px);
-      gap: 12px;
+      grid-auto-columns: calc(75% - 30px);
+      justify-content: start;
+      gap: 24px;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
       scrollbar-width: thin;
-      padding-block-end: 8px;
+      padding-block-end: 24px;
     }
 
     .home-news-list li {

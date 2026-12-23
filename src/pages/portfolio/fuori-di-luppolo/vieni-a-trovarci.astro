@@ -1,0 +1,127 @@
+---
+import Shell from '../../../features/luppolo/Shell.astro';
+import Arrow from '../../../features/luppolo/Arrow.astro';
+import { image } from '../../../features/luppolo/beers';
+import '../../../features/luppolo/visit.css';
+---
+<Shell page="visita" title="Vieni a trovarci a Padova">
+  <section class="welcome">
+    <div>
+      <span class="tag">Dentro il birrificio • Padova</span>
+      <h1>Vieni a<br/>trovarci!</h1>
+      <p>Un capannone, cinque birre e un bancone a pochi passi dai tini. Benvenuti a casa nostra.</p>
+      <a class="cta" href="#prenota">Organizza la visita <Arrow/></a>
+    </div>
+    <div class="snap">
+      <img src={image('taproom')} width="756" height="500" alt="Il bancone della taproom, con i tavoloni e le travi gialle del birrificio" fetchpriority="high"/>
+    </div>
+  </section>
+  <div class="strip">
+    <figure class="frame"><img src={image('svampita-sticker')} alt="La Svampita"/><figcaption>Scusate, è qui la riunione?</figcaption></figure>
+    <figure class="frame"><img src={image('bianca-sticker')} alt="Bianca Follia"/><figcaption>Era qui. Ieri.</figcaption></figure>
+    <figure class="frame"><img src={image('svampita-sticker')} alt="La Svampita"/><figcaption>Perfetto, per domani sono in anticipo!</figcaption></figure>
+  </div>
+  <section class="visit-story">
+    <div class="snap">
+      <img src={image('soci')} alt="Leo e Giulia, fondatori del birrificio" width="756" height="500" loading="lazy"/>
+    </div>
+    <div>
+      <span class="tag">Giulia e Leo</span>
+      <h2>Colpa di una pentola.</h2>
+      <p>La prima cotta l’abbiamo fatta nella cucina di Leo. Giulia prendeva appunti, Leo teneva d’occhio il termometro. Nessuno dei due guardava la schiuma.</p>
+      <p>Dopo aver ridipinto il soffitto ci siamo messi a cercare un posto più grande. L’abbiamo trovato a Padova. Oggi Giulia segue le ricette e Leo si divide tra i fermentatori e la taproom.</p>
+    </div>
+  </section>
+  <section class="choices">
+    <h2>Da che parte cominci?</h2>
+    <div class="places">
+      <article>
+        <div class="snap"><img src={image('impianto')} alt="La sala cotte con i fermentatori in acciaio" width="756" height="500" loading="lazy"/></div>
+        <h3>Tra i tini</h3>
+        <p>Apriamo un sacco di malto, annusiamo il luppolo e seguiamo il viaggio della birra fino alla bottiglia. A fine giro ci sediamo insieme per un assaggio guidato.</p>
+        <strong>Sabato alle 11 o alle 16 · Circa un’ora</strong>
+        <a class="cta" href="#prenota" data-kind="tour">Prenota la visita <Arrow/></a>
+      </article>
+      <article>
+        <div class="snap"><img src={image('spina')} alt="Una birra dorata spillata al bancone" width="756" height="500" loading="lazy"/></div>
+        <h3>Al bancone</h3>
+        <p>Scegli una spina o chiedici cosa è appena uscito dai tini. In taproom trovi anche taglieri, panini e qualche gioco da tavolo a cui Leo sostiene di essere imbattibile.</p>
+        <strong>Da giovedì a domenica · Dalle 18 alle 23</strong>
+        <a class="cta" href="#prenota" data-kind="table">Prenota un tavolo <Arrow/></a>
+      </article>
+    </div>
+  </section>
+  <section id="prenota" class="booking">
+    <div>
+      <h2>Ti teniamo un posto?</h2>
+      <p>Questo birrificio è di fantasia. Puoi provare la prenotazione senza inviare dati o riservare un posto reale.</p>
+      <figure class="frame"><img src={image('rissosa-sticker')} loading="lazy" alt="La Rissosa"/><figcaption>Io a briscola non perdo mai.</figcaption></figure>
+    </div>
+    <div class="ticket">
+      <div id="request">
+        <h3>Organizza la visita</h3>
+        <fieldset><legend>Scegli l’esperienza</legend>
+          <label><input type="radio" name="experience" value="tour" checked/> Visita guidata</label>
+          <label><input type="radio" name="experience" value="table"/> Tavolo in taproom</label>
+        </fieldset>
+        <label>Giorno<select id="day"></select></label>
+        <div class="fields">
+          <label>Ora<select id="hour"></select></label>
+          <label>Persone<select id="guests">{Array.from({length:8},(_,i)=><option selected={i===1}>{i+1}</option>)}</select></label>
+        </div>
+        <button class="cta" id="simulate">Simula la prenotazione <Arrow/></button>
+      </div>
+      <div id="result" hidden role="status">
+        <h3 tabindex="-1">Prova riuscita!</h3>
+        <p></p><p>È una simulazione. Nessuna prenotazione è stata inviata.</p>
+        <button class="cta" id="again">Riprova <Arrow/></button>
+      </div>
+    </div>
+  </section>
+  <script>
+    const ticket=document.querySelector<HTMLElement>('.ticket')!;
+    const day=ticket.querySelector<HTMLSelectElement>('#day')!;
+    const hour=ticket.querySelector<HTMLSelectElement>('#hour')!;
+    const guests=ticket.querySelector<HTMLSelectElement>('#guests')!;
+    const request=ticket.querySelector<HTMLElement>('#request')!;
+    const result=ticket.querySelector<HTMLElement>('#result')!;
+    const selected=()=>ticket.querySelector<HTMLInputElement>('input:checked')!;
+    function populate(){
+      const tour=selected().value==='tour';
+      const dates=[];
+      const date=new Date();
+      date.setHours(12,0,0,0);
+      for(let d=0;d<42;d++){
+        date.setDate(date.getDate()+1);
+        if(tour?date.getDay()===6:[0,4,5,6].includes(date.getDay())){
+          dates.push(new Option(date.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})));
+        }
+      }
+      day.replaceChildren(...dates);
+      hour.replaceChildren(...(tour?['11:00','16:00']:['18:00','19:00','20:00','21:00','22:00']).map(t=>new Option(t)));
+    }
+    function reset(){
+      request.hidden=false;
+      result.hidden=true;
+      guests.value='2';
+      result.querySelector('p')!.textContent='';
+      populate();
+    }
+    document.querySelectorAll<HTMLAnchorElement>('[data-kind]').forEach(a=>a.onclick=()=>{
+      ticket.querySelector<HTMLInputElement>('input[value="'+a.dataset.kind+'"]')!.checked=true;
+      reset();
+    });
+    ticket.querySelectorAll('input').forEach(input=>input.onchange=populate);
+    ticket.querySelector<HTMLButtonElement>('#simulate')!.onclick=()=>{
+      const what=selected().value==='tour'?'Visita guidata':'Tavolo in taproom';
+      result.querySelector('p')!.textContent=what+' per '+guests.value+(guests.value==='1'?' persona':' persone')+', '+day.value+' alle '+hour.value+'.';
+      request.hidden=true;
+      result.hidden=false;
+      result.querySelector('h3')!.focus({preventScroll:true});
+      ticket.scrollIntoView({block:'center'});
+    };
+    ticket.querySelector<HTMLButtonElement>('#again')!.onclick=()=>{reset();selected().focus()};
+    populate();
+    window.addEventListener('pageshow',populate);
+  </script>
+</Shell>

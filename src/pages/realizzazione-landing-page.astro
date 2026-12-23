@@ -1,14 +1,21 @@
 ---
 import '../styles/global.css';
 import '../styles/landing-page-service.css';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import HubHero from '../components/HubHero.astro';
 import SeoHead from '../components/SeoHead.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { SITE, sitePath } from '../config/site';
+import LandingPreview from '../features/landing-page/LandingPreview.astro';
+import ConversionPaths from '../features/landing-page/ConversionPaths.astro';
 
-const title = 'Realizzazione landing page per campagne e offerte | 4 Web Lab';
-const description = 'Progettiamo landing page per promuovere offerte, lanciare prodotti e raccogliere richieste. Curiamo struttura, testi, design e sviluppo.';
+import { managedHostingPrice } from '../features/sito-web-economico/offer';
+
+const name = 'Realizzazione landing page per campagne e promozioni';
+const title = name + ' | 4 Web Lab Padova';
+const description = 'Realizziamo landing page per campagne Google Ads, lancio di prodotti, offerte ed eventi. Curiamo testi, design, sviluppo e monitoraggio delle conversioni.';
+const hosting = `Se servono un dominio e un hosting gestiti da noi, il costo è di ${managedHostingPrice} + IVA all’anno.`;
+const delivery = 'Per realizzare una landing page occorrono indicativamente dai 14 ai 28 giorni.';
 const pageUrl = sitePath('/realizzazione-landing-page/');
 const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Landing page' }];
 const imageRoot = '/images/landing-page';
@@ -20,25 +27,30 @@ const campaignStages = [
 ];
 
 const steps = [
-  { title: 'Partiamo dalla proposta', text: 'Ci racconti cosa vuoi promuovere, a chi ti rivolgi e da dove arriveranno le persone. Se hai già un annuncio, una pagina o dei materiali, li guardiamo insieme.' },
-  { title: 'Prepariamo struttura e testi', text: 'Organizziamo dettagli, immagini e risposte ai dubbi che possono frenare una richiesta. Ti mostriamo come sarà presentata l’offerta prima dello sviluppo.' },
-  { title: 'Sviluppiamo e proviamo la pagina', text: 'Controlliamo la resa da smartphone, il funzionamento del modulo o del collegamento concordato e quello che succede dopo l’invio o il clic.' },
-  { title: 'Concordiamo cosa misurare', text: 'Se il progetto prevede il tracciamento, definiamo l’azione da registrare, per esempio l’invio di un modulo, e verifichiamo che venga rilevata.' },
+  { title: 'Definiamo l’obiettivo', text: 'Partiamo dalla tua offerta, dalle persone a cui ti rivolgi e dai canali attraverso i quali intendi promuoverla. Stabiliamo insieme quale azione vorresti che il visitatore completasse.' },
+  { title: 'Prepariamo i testi e la proposta grafica', text: 'Definiamo la struttura della pagina, elaboriamo i contenuti e ti presentiamo una proposta grafica. Possiamo partire dalle immagini, dai materiali commerciali e dagli annunci che utilizzi già.' },
+  { title: 'Sviluppiamo la landing page', text: 'Realizziamo la pagina e predisponiamo i collegamenti necessari per ricevere le richieste, gestire le iscrizioni o indirizzare i visitatori verso il sistema di prenotazione o acquisto concordato.' },
+  { title: 'Verifichiamo e pubblichiamo', text: 'Prima della pubblicazione controlliamo la pagina su computer, tablet e smartphone. Proviamo i moduli, i pulsanti e i collegamenti, verificando anche cosa succede dopo l’invio di una richiesta.' },
 ];
 
 const faqs = [
-  { question: 'Posso chiedervi solo la landing page?', answer: 'Sì. Se segui già le campagne in autonomia o con un’altra persona, possiamo partire dagli annunci e dai materiali che usi per costruire una pagina coerente.' },
-  { question: 'Devo avere già tutti i testi pronti?', answer: 'Puoi partire dai dettagli dell’offerta, dalle condizioni e dai materiali che hai. Li usiamo per scrivere la pagina e rispondere alle domande di chi la visiterà.' },
-  { question: 'Ho già una pagina. Ha senso rifarla?', answer: 'Prima guardiamo cosa promette l’annuncio e cosa trova chi apre la pagina da telefono. Se l’offerta è già chiara e il problema è arrivare al modulo o capire come inviarlo, può bastare un intervento sulla pagina esistente.' },
-  { question: 'Quanto costa una landing page?', answer: 'Il preventivo dipende dal lavoro sui contenuti, da dove va pubblicata la pagina e da cosa deve succedere quando una persona risponde all’offerta. Un modulo, una prenotazione e un preordine richiedono configurazioni diverse.' },
+  { question: 'Che differenza c’è tra una landing page e un sito web?', answer: 'Un sito web presenta la tua attività nel suo insieme, con pagine dedicate all’azienda, ai prodotti e ai servizi. Una landing page si concentra su una proposta precisa e sull’azione che desideri ottenere dal visitatore.' },
+  { question: 'Devo avere già un sito web?', answer: 'No. Possiamo realizzare una landing page all’interno del tuo sito oppure come progetto indipendente, in base alle tue esigenze.' },
+  { question: 'Devo acquistare un nuovo dominio e un hosting?', answer: 'Non sempre. Prima verifichiamo se possiamo pubblicare la pagina sul tuo sito. ' + hosting },
+  { question: 'Posso commissionarvi soltanto la landing page?', answer: 'Sì. Puoi affidarti a noi per la realizzazione della pagina anche se gestisci autonomamente le campagne pubblicitarie o collabori con un’altra agenzia.' },
+  { question: 'Devo avere già testi e immagini pronti?', answer: 'Non necessariamente. Partiamo dalle informazioni relative alla tua offerta e dal materiale che hai a disposizione per elaborare i contenuti della pagina.' },
+  { question: 'Posso migliorare una landing page che utilizzo già?', answer: 'Sì. Possiamo analizzare la pagina esistente, verificare la coerenza con gli annunci e individuare eventuali difficoltà nella consultazione o nella compilazione dei moduli. In alcuni casi può essere sufficiente un intervento mirato.' },
+  { question: 'Quanto tempo serve per realizzare una landing page?', answer: delivery },
+  { question: 'Effettuate anche test A/B dopo la pubblicazione?', answer: 'Sì. Possiamo rivedere periodicamente la pagina in base alle conversioni registrate e confrontare due versioni per valutare quale genera più richieste a parità di visite.' },
+  { question: 'Quanto costa realizzare una landing page?', answer: 'Il costo dipende dal lavoro richiesto per i contenuti, dalla progettazione grafica, dalle funzionalità e dalle eventuali integrazioni. Una volta definito l’obiettivo, possiamo preparare un preventivo dettagliato.' },
 ];
 
 const structuredData = [{
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map(({ label, href }, index) => ({ '@type': 'ListItem', position: index + 1, name: label, item: href ? sitePath(href) : pageUrl })) },
-    { '@type': 'Service', '@id': `${pageUrl}#service`, name: 'Realizzazione landing page per campagne e offerte', description, url: pageUrl, provider: { '@id': `${SITE.url}/#business` }, areaServed: { '@type': 'Country', name: 'Italia' } },
-    { '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+    { '@type': 'Service', '@id': `${pageUrl}#service`, name, description, url: pageUrl, provider: { '@id': `${SITE.url}/#business` }, areaServed: { '@type': 'Country', name: 'Italia' } },
+    { '@type': 'FAQPage', '@id': pageUrl + '#landing-faq', inLanguage: 'it-IT', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
   ],
 }];
 ---
@@ -50,37 +62,83 @@ const structuredData = [{
   </head>
   <body>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
-    <SiteHeader contactTarget="#contatti-landing" />
+    <SiteHeader />
     <main id="contenuto" class="launch-page">
-      <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={breadcrumbs} /></div></div>
-
-      <section class="launch-hero" aria-labelledby="landing-title">
-        <div class="wrap launch-hero-grid">
-          <h1 id="landing-title">Landing page per <em>campagne e offerte.</em></h1>
-          <div class="launch-copy">
-            <p>Realizziamo landing page per lanciare un prodotto, promuovere un servizio o presentare un’offerta a chi arriva da un annuncio, un’email o un post.</p>
-            <div class="launch-actions"><a class="button" href="#contatti-landing">Raccontaci cosa vuoi promuovere</a></div>
-          </div>
-        </div>
-        <figure class="wrap launch-campaign">
-          <figcaption>Il lancio di Luce Forma <span>· Esempio dimostrativo</span></figcaption>
-          <ol class="launch-stage-grid" role="list">
-            {campaignStages.map(({ file, width, label, alt }, index) => (
-              <li>
-                <img src={`${imageRoot}/${file}`} width={width} height={841} loading="eager" fetchpriority={index === 1 ? 'high' : undefined} decoding="async" alt={alt} />
-                <span>{label}</span>
-              </li>
-            ))}
-          </ol>
-        </figure>
-      </section>
+      <HubHero
+        label={breadcrumbs[1].label}
+        titleId="landing-title"
+        title={name}
+        emphasis="campagne e promozioni"
+        image="/images/landing-page/luce-forma-landing.webp"
+        action={{ href: "#contatti-landing", label: "Parliamo della tua landing page" }}
+      >
+        <p>Realizziamo landing page per aziende, professionisti e negozi che vogliono promuovere un servizio, lanciare un prodotto o raccogliere nuove richieste di contatto.</p>
+        <p>Progettiamo ogni pagina in funzione del pubblico che vuoi raggiungere e del risultato che desideri ottenere. Ci occupiamo dei testi, del design, dello sviluppo e dei collegamenti necessari per le tue iniziative promozionali.</p>
+      </HubHero>
 
       <section class="launch-example launch-section" aria-labelledby="landing-example">
-        <div class="wrap launch-hero-grid">
-          <h2 id="landing-example">Chi clicca deve ritrovare la tua offerta.</h2>
+        <div class="wrap launch-split">
           <div class="launch-copy">
-            <p>Nell’esempio, la lampada vista nell’annuncio è la stessa che ritrovi sulla landing. Lì puoi preordinarla e, dopo l’invio, sapere come riceverai conferma.</p>
-            <p>In un’altra campagna potresti voler raccogliere iscrizioni o richieste di preventivo. <strong>Scegliamo un’azione principale e organizziamo la pagina intorno a quella.</strong></p>
+            <h2 id="landing-example">Quando conviene creare una <i>landing page?</i></h2>
+            <p>Se stai investendo in pubblicità per promuovere un servizio della tua azienda, indirizzare le persone alla homepage del sito potrebbe essere poco efficace. Chi ha cliccato sul tuo annuncio si aspetta di trovare subito le informazioni che hanno attirato il suo interesse.</p>
+          </div>
+          <figure class="launch-campaign">
+            <ol class="launch-stage-grid" role="list">
+              {campaignStages.map(({ file, width, label, alt }, index) => (
+                <li>
+                  <button type="button" disabled aria-labelledby={`stage-${index}`} aria-describedby={`screen-${index}`}>
+                    <img id={`screen-${index}`} src={`${imageRoot}/${file}`} width={width} height={841} loading="lazy" decoding="async" draggable="false" alt={alt} />
+                    <span id={`stage-${index}`}>{label}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <figcaption>Il lancio di Luce Forma <span>· Esempio dimostrativo</span></figcaption>
+          </figure>
+          <div class="launch-copy">
+            <p>Immagina di promuovere un nuovo corso di formazione. Chi arriva sulla pagina vuole conoscere il programma, le date, il prezzo e le modalità di iscrizione, senza dover cercare queste informazioni tra le altre pagine del sito.</p>
+            <p>Una landing page permette di presentare la tua offerta in uno spazio dedicato e accompagnare il potenziale cliente verso una richiesta di informazioni, un preventivo, una prenotazione o un acquisto.</p>
+            <p>Se una pagina del tuo sito svolge già bene questa funzione, possiamo partire da quella e valutare insieme quali miglioramenti apportare.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="launch-uses launch-section" aria-labelledby="landing-uses">
+        <div class="wrap">
+          <h2 id="landing-uses">Cosa puoi <i>promuovere</i> con una landing page?</h2>
+          <div class="launch-cases">
+            <div>
+              <img src="/images/landing-page/campagne-3d.webp" loading="lazy" decoding="async" width="620" height="520" alt="" />
+              <h3>Campagne pubblicitarie su Google Ads e social</h3>
+              <p>Una pagina dedicata al prodotto o al servizio che pubblicizzi, con testi, immagini e proposte coerenti con il messaggio del tuo annuncio.</p>
+            </div>
+            <div>
+              <img src="/images/landing-page/lancio-3d.webp" loading="lazy" decoding="async" width="620" height="520" alt="" />
+              <h3>Lancio di nuovi prodotti e servizi</h3>
+              <p>Uno spazio in cui presentare una novità, illustrarne le caratteristiche, spiegare a chi è destinata e raccogliere richieste di informazioni o preordini.</p>
+            </div>
+            <div>
+              <img src="/images/landing-page/offerte-3d.webp" loading="lazy" decoding="async" width="620" height="520" alt="" />
+              <h3>Offerte e promozioni commerciali</h3>
+              <p>Una pagina per comunicare sconti, iniziative stagionali, condizioni particolari o promozioni a tempo, da condividere anche tramite email o WhatsApp.</p>
+            </div>
+            <div>
+              <img src="/images/landing-page/eventi-3d.webp" loading="lazy" decoding="async" width="620" height="520" alt="" />
+              <h3>Eventi, iscrizioni e prenotazioni</h3>
+              <p>Una pagina dedicata a un evento, un corso, una presentazione o un appuntamento, con tutte le informazioni necessarie per iscriversi o prenotare.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="launch-design launch-section" aria-labelledby="landing-design">
+        <div class="wrap launch-split">
+          <LandingPreview />
+          <div class="launch-copy">
+            <h2 id="landing-design">Come progettiamo una <span>landing page</span> <i>efficace?</i></h2>
+            <p>Prima di contattarti o effettuare un acquisto, il potenziale cliente vuole capire cosa gli stai proponendo, quali vantaggi può ottenere, quali sono le condizioni e come aderire alla tua offerta.</p>
+            <p>Organizziamo testi e immagini affinché queste informazioni siano facili da trovare. Mettiamo in evidenza i vantaggi della proposta, le caratteristiche che la distinguono e gli elementi che possono aiutare il visitatore a prendere una decisione.</p>
+            <p>Progettiamo la landing page anche per chi la visita da smartphone, curando la velocità di caricamento, la leggibilità dei contenuti e la semplicità con cui può compilare un modulo, effettuare una prenotazione o contattarti.</p>
           </div>
         </div>
       </section>
@@ -88,35 +146,78 @@ const structuredData = [{
       <section class="launch-process launch-section" aria-labelledby="landing-process">
         <div class="wrap launch-process-grid">
           <div class="launch-copy">
-            <h2 id="landing-process">Come realizziamo la tua landing.</h2>
-            <p>Possiamo seguire il progetto da remoto. Possiamo progettare la pagina per la campagna che stai già preparando o affiancarti con la <a href="/pubblicita-su-google/">gestione Google Ads</a>.</p>
+            <h2 id="landing-process">Come realizziamo la <i>tua landing page</i></h2>
+            <p>{delivery}</p>
           </div>
-          <ol class="launch-steps">
+          <ol class="launch-steps" role="list">
             {steps.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
           </ol>
         </div>
       </section>
 
+      <section class="launch-ads launch-section" aria-labelledby="landing-ads">
+        <div class="wrap launch-split">
+          <div class="launch-copy">
+            <h2 id="landing-ads">Landing page per <span>Google Ads</span> e monitoraggio delle <i>conversioni</i></h2>
+            <p>Se utilizzi la landing page per una campagna pubblicitaria, possiamo configurare il tracciamento delle azioni che vuoi misurare, come l’invio di un modulo, una richiesta di preventivo o una prenotazione.</p>
+            <p>Questi dati ti aiutano a capire quante visite si traducono in richieste e a valutare il rendimento della tua campagna pubblicitaria.</p>
+            <p>Dopo la pubblicazione possiamo rivedere periodicamente la pagina in base ai risultati. Con un test A/B possiamo confrontare, ad esempio, due versioni del modulo per capire quale porta più visitatori a completare la richiesta.</p>
+            <p>Possiamo occuparci direttamente della gestione delle campagne Google Ads oppure collaborare con chi le gestisce già per la tua azienda.</p>
+            <p><a href="/pubblicita-su-google/">Scopri il nostro servizio di gestione Google Ads</a></p>
+          </div>
+          <ConversionPaths />
+        </div>
+      </section>
+
+      <section class="launch-price launch-section" aria-labelledby="landing-price">
+        <div class="wrap launch-split">
+          <div class="launch-copy">
+            <h2 id="landing-price">Quanto costa realizzare una <i>landing page?</i></h2>
+            <p>Il costo dipende dai contenuti da preparare, dalle funzionalità richieste e dagli eventuali collegamenti con altri strumenti.</p>
+            <p>Una landing page con un modulo di contatto, ad esempio, richiede un lavoro diverso rispetto a una pagina collegata a un sistema di prenotazione o di acquisto.</p>
+          </div>
+          <div class="launch-estimate launch-copy">
+            <p>Nel preventivo indichiamo le attività concordate per la realizzazione della pagina.</p>
+            <ul>
+              <li>Analisi dell’offerta e definizione della struttura.</li>
+              <li>Preparazione dei testi e progettazione grafica.</li>
+              <li>Sviluppo per computer, tablet e smartphone.</li>
+              <li>Configurazione dei contatti e delle funzionalità previste.</li>
+              <li>Verifiche tecniche e pubblicazione.</li>
+            </ul>
+            <p>Eventuali integrazioni, configurazioni di tracciamento, gestione pubblicitaria, hosting e modifiche successive vengono indicati separatamente nel preventivo, quando necessari.</p>
+            <p>{hosting}</p>
+          </div>
+        </div>
+      </section>
+
       <section class="launch-faq-section launch-section" aria-labelledby="landing-faq">
         <div class="wrap launch-process-grid launch-faq">
-          <h2 id="landing-faq">Prima di partire.</h2>
+          <h2 id="landing-faq">Domande <i>frequenti</i> sulla realizzazione di landing page</h2>
           <div>{faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
         </div>
       </section>
 
       <section id="contatti-landing" class="launch-contact launch-section" aria-labelledby="landing-contact-title">
         <div class="wrap launch-split">
-          <h2 id="landing-contact-title">Cosa vuoi promuovere?</h2>
           <div class="launch-copy">
-            <p>Dicci cosa vuoi promuovere, dove pensi di mostrare l’offerta e che cosa vuoi ottenere, per esempio iscrizioni o preventivi. Se hai già un annuncio o una pagina, mandaci anche il link.</p>
+            <h2 id="landing-contact-title">Hai qualcosa da <i>promuovere?</i></h2>
+            <p>Raccontaci quale prodotto, servizio o iniziativa vuoi presentare e quale risultato vorresti ottenere.</p>
+            <p>Se hai già una campagna pubblicitaria o una landing page, mandaci il link. Possiamo partire da quella per valutare insieme come intervenire.</p>
             <div class="launch-actions">
-              <a class="button" href="/contatti/#scrivici">Parliamo della tua landing</a>
+              <a class="button" href="/contatti/#scrivici">Richiedi un preventivo</a>
               <a class="launch-text-link" href="https://wa.me/393514656042">Scrivici su WhatsApp</a>
             </div>
+          </div>
+          <div class="launch-pointer" aria-hidden="true">
+              <img src="/images/landing-page/puntatore-3d.webp" width="620" height="520" loading="lazy" decoding="async" alt="" />
           </div>
         </div>
       </section>
     </main>
     <SiteFooter class="launch-footer" dark />
+    <script>
+      import '../features/landing-page/motion';
+    </script>
   </body>
 </html>

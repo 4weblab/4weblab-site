@@ -1,23 +1,22 @@
 ---
 import CookieBanner from './CookieBanner.astro';
 import FormFeedback from './FormFeedback.astro';
-interface Props { contactTarget?: string }
-const { contactTarget = '#contatti' } = Astro.props;
+import { SITE } from '../config/site';
+import { affordableWebsitePath } from '../config/home-services';
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 const isCurrent = (href: string) => pathname === href;
 
 const services = [
-  { href: '/perizia-sito-web/', label: 'Perizia tecnica' },
-  { href: '/realizzazione-siti-web/', label: 'Realizzazione siti web' },
+  { href: '/creazione-siti-web/', label: 'Creazione siti web' },
+  { href: affordableWebsitePath, label: 'Sito web economico' },
   { href: '/software-su-misura/', label: 'Software su misura' },
   { href: '/realizzazione-landing-page/', label: 'Landing page' },
   { href: '/pubblicita-su-google/', label: 'Pubblicità su Google' },
-  { href: '/pubblicita-su-chatgpt/', label: 'Pubblicità su ChatGPT' },
 ].map(link => ({ ...link, current: isCurrent(link.href) ? 'page' : undefined }));
 
 const resources = [
   { href: '/blog/', label: 'Blog', includes: pathname.startsWith('/blog/') },
-  { href: '/faq-realizzazione-siti-web/', label: 'FAQ' },
+  { href: '/faq/', label: 'FAQ' },
 ].map(link => ({ ...link, current: isCurrent(link.href) ? 'page' : link.includes ? 'location' : undefined }));
 
 const serviceMenu = { label: 'Servizi', links: services };
@@ -25,7 +24,7 @@ const resourceMenu = { label: 'Risorse', links: resources };
 const mainNav = [
   { href: '/', label: 'Home', current: isCurrent('/') ? 'page' : undefined },
   serviceMenu,
-  { href: '/realizzazione-siti-web/#progetti-online', label: 'Progetti', current: undefined },
+  { href: '/realizzazioni-portfolio/', label: 'Progetti', current: isCurrent('/realizzazioni-portfolio/') ? 'page' : undefined },
   resourceMenu,
   { href: '/contatti/', label: 'Contatti', current: isCurrent('/contatti/') ? 'page' : undefined },
 ];
@@ -134,7 +133,7 @@ const mainNav = [
     ))}
   </nav>
   <div class="header-actions">
-    <a class="top-cta" href={contactTarget}>Parliamone <span aria-hidden="true">→</span></a>
+    <a class="top-cta" href={`tel:${SITE.telephone}`}>Chiamaci</a>
     <details class="mobile-menu">
       <summary aria-label="Menu di navigazione"><span class="mobile-menu-icon" aria-hidden="true"></span></summary>
       <div class="mobile-menu-panel">

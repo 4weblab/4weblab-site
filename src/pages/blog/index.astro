@@ -5,7 +5,6 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import HubHero from "../../components/HubHero.astro";
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../config/site';
 import { orderedBlogArticles, formatArticleDate, getArticleVisual } from '../../config/blog';
 import { getArticleModified } from '../../config/blog-interlinks';
@@ -16,18 +15,17 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
 ] }];
 ---
 <!doctype html><html lang="it"><head><SeoHead title="Blog: siti web, SEO, costi e AI | 4 Web Lab" description="Guide pratiche su siti web, SEO, costi, GDPR e intelligenza artificiale per attività, professionisti e PMI." image="/images/og/home.webp" structuredData={structuredData} /></head><body>
-<a class="skip" href="#contenuto">Vai al contenuto</a><SiteHeader contactTarget="/contatti/" />
+<a class="skip" href="#contenuto">Vai al contenuto</a><SiteHeader />
 <main id="contenuto">
-  <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} /></div></div>
   <HubHero
-  eyebrow="Blog 4 Web Lab"
-  title="Guide pratiche su siti web,"
-  emphasis="SEO e intelligenza artificiale."
-  description="Risposte concrete per capire se rifare un sito, come valutarne costi e visibilità e quando l’intelligenza artificiale può aiutare davvero."
-  symbol="Aa"
-  action={{ href: "#articoli", label: "Vai agli articoli" }}
-/>
+    label="Blog"
+    title="Guide pratiche su siti web, SEO e intelligenza artificiale."
+    emphasis="SEO e intelligenza artificiale."
+    description="Risposte concrete per capire se rifare un sito, come valutarne costi e visibilità e quando l’intelligenza artificiale può aiutare davvero."
+    image="/images/aziende-direction-3/materiali-contenuti.webp"
+    action={{ href: "#articoli", label: "Vai agli articoli" }}
+  />
   <section class="blog-index" aria-labelledby="articoli"><div class="blog-index-grid"><div class="blog-index-heading"><p class="eyebrow">Prima di scegliere</p><h2 id="articoli">Tutti gli<br /><em>articoli</em></h2><p>Tra le guide trovi come leggere un preventivo, come verificare se Google ha indicizzato le tue pagine e cosa controllare se hai costruito il sito da solo.</p></div><div class="blog-card-grid">{orderedBlogArticles.map((article) => { const visual = getArticleVisual(article); return <article><a href={`/blog/${article.slug}/`}><ResponsiveImage src={visual.image} alt={visual.alt} width={1536} height={1024} sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1200px) 50vw, 20vw" /><div><p class="blog-card-meta">{article.category} · {formatArticleDate(article.published)}</p><h3>{article.title}</h3><p>{article.excerpt}</p><span>Leggi l’articolo →</span></div></a></article>; })}</div></div></section>
-  <section class="blog-hub-cta"><div class="wrap"><div><p class="eyebrow light">Hai un dubbio sul tuo sito?</p><h2>Prima di rifarlo,<br /><em>controlliamolo.</em></h2></div><div><p>Se il tuo sito carica lentamente o alcune pagine non si trovano su Google, la perizia tecnica ti aiuta a capire cosa controllare e quali correzioni hanno la precedenza.</p><a class="button" href="/perizia-sito-web/">Scopri la perizia →</a></div></div></section>
+  <section class="blog-hub-cta"><div class="wrap"><div><p class="eyebrow light">Stai pensando di rifare il sito?</p><h2>Progettiamo<br /><em>il tuo prossimo sito.</em></h2></div><div><p>Raccontaci che cosa dovrebbe fare il nuovo sito per la tua azienda. Partiamo dai contenuti che hai già e dagli obiettivi del progetto.</p><a class="button" href="/creazione-siti-web/">Scopri come creiamo i siti web →</a></div></div></section>
 </main><SiteFooter />
 </body></html>

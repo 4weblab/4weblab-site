@@ -1,0 +1,70 @@
+---
+import { beers, image, root } from './beers';
+interface Props { preview?:boolean; }
+const {preview=false}=Astro.props;
+---
+<div class:list={['fridge',{preview}]}>
+  <div class="cooler">
+    <div class="inside" inert>
+      {[beers.slice(0,3),beers.slice(3)].map(row=><div class="shelf">
+        {row.map(b=>preview
+          ? <span><img src={image(b.id)} alt=""/></span>
+          : <button data-id={b.id} aria-label={'Scopri '+b.name} aria-haspopup="dialog">
+              <img src={image(b.id)} alt=""/>
+              <small style={'background:'+b.color}>{b.name}</small>
+            </button>
+        )}
+      </div>)}
+    </div>
+    <div aria-hidden="true" class="mist"></div>
+    <div class="door">
+      <div class="metal"></div>
+      <span class="grill"></span>
+      <div class="badge"><span>Fuori di<br/>Luppolo</span></div>
+      <img class="magnet fist" src={image('amara-sticker')} alt=""/>
+      <img class="magnet happy" src={image('luppolo')} alt=""/>
+      <div class="city">★ Padova ★</div>
+      <i class="flash">ϟ</i>
+      <span class="handle"></span>
+      {preview ? <a href={root+'birre/'} aria-label="Vai al frigorifero"></a> : <button aria-label="Apri il frigorifero"></button>}
+    </div>
+  </div>
+</div>
+<style>
+  .fridge{position:relative;width:min(34vw,42svh,540px);aspect-ratio: .59;perspective:2400px;container-type:inline-size}
+  .fridge::before{content:'';position:absolute;inset:auto -12% -3%;height:5%;border-radius:100%;background:#15121d3d}
+  .fridge::after{content:'';width:14%;height:4%;position:absolute;top:97%;left:10%;border-radius:0 0 25% 25%;background:var(--ink);box-shadow:66cqw 0 var(--ink)}
+  .cooler{position:absolute;inset:0;transform-style:preserve-3d;z-index:1;border:1.35cqw solid;border-radius:12cqw 12cqw 6cqw 6cqw;background:#ed4426;padding:4cqw;box-shadow:2cqw .8cqw var(--ink)}
+  .inside{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;border:1.4cqw solid;border-radius:8cqw 8cqw 2cqw 2cqw;background:linear-gradient(90deg,#97c1d5,#eaffff 20% 80%,#97c1d5);box-shadow:inset 0 0 0 4cqw #fff9ee,inset 0 0 0 5cqw;filter:brightness(.25);transition:filter .6s .15s;padding:8cqw 3cqw}
+  .inside::before{content:'';width:48%;height:2.4%;position:absolute;left:26%;top:3%;background:white;border-radius:4cqw;box-shadow:0 0 5cqw 3cqw white}
+  .shelf{display:flex;justify-content:center;align-items:flex-end;position:relative;gap:3%;height:49%;padding-bottom:5cqw;border-bottom:1cqw solid;box-shadow:0 2cqw white,0 3cqw var(--ink)}
+  .shelf button,.shelf span{display:grid;place-items:center;position:relative;width:28%;height:95%;transition:transform .35s var(--kick)}
+  .shelf img{width:100%;height:100%;min-height:0;object-fit:contain;position:absolute;filter:drop-shadow(1cqw .4cqw .6cqw #49300861)}
+  .shelf small{position:absolute;bottom:-9.4cqw;white-space:nowrap;transform:rotate(-4deg);font:400 3.15cqw/1 var(--loud);padding:1.7cqw 1cqw .6cqw;border:.6cqw solid;border-radius:1cqw}
+  .shelf button:hover,.shelf button:focus-visible{transform:translateY(-5%) scale(1.09);z-index:2}
+  .door{position:absolute;inset:-1.35cqw;border-radius:12cqw 12cqw 6cqw 6cqw;background:var(--red);border:1.35cqw solid;box-shadow:inset -2cqw -1.5cqw #c93920,inset 2cqw 2cqw #ff9664;transform-origin:1% center;transition:transform .98s cubic-bezier(.15,.83,.25,1);transform-style:preserve-3d}
+  .door::before{content:'';position:absolute;top:4%;left:6%;width:7%;height:10%;border-left:2cqw solid #fff3d3;border-top:1.8cqw solid #fff3d3;border-radius:7cqw 0 0}
+  .door::after{content:'';position:absolute;inset:-.2cqw;background:repeating-linear-gradient(#fff7de 0 29%,var(--ink) 29% 30%,#b4d6db 30% 34%);border-radius:inherit;transform:rotateY(180deg) translateZ(.5cqw);box-shadow:inset 0 0 0 4cqw var(--red), inset 0 0 0 5cqw;backface-visibility:hidden}
+  .door button,.door a{position:absolute;inset:0;border-radius:inherit;width:100%;height:100%}
+  .grill{position:absolute;bottom:5%;left:18%;width:64%;height:6%;background:repeating-linear-gradient(var(--ink) 0 1.3cqw,transparent 1.3cqw 3.3cqw)}
+  .metal{position:absolute;top:33%;height:3.6%;width:100%;background:#ccc8b9;border-block:1.2cqw solid}
+  .handle{position:absolute;right:9%;top:41%;width:8%;height:24%;background:linear-gradient(90deg,#9aa9ae,#fff 40%,#c2c2bb 80%);border:1cqw solid;border-radius:4cqw;box-shadow:1cqw 1.4cqw}
+  .badge{position:absolute;top:9%;left:13%;font:400 11cqw/.83 var(--loud);color:var(--paper);text-shadow:.4cqw .6cqw var(--ink);-webkit-text-stroke:1cqw var(--ink);paint-order:stroke fill;transform:rotate(-6deg);text-align:center}
+  .magnet{position:absolute;filter:drop-shadow(.8cqw .8cqw #fff) drop-shadow(-.8cqw -.8cqw #fff) drop-shadow(1cqw 1cqw var(--ink))}
+  .fist{width:38%;top:43%;left:10%;transform:rotate(-11deg)}
+  .happy{width:31%;right:19%;top:64%;transform:rotate(14deg)}
+  .city{position:absolute;left:6%;bottom:21%;padding:1cqw 2cqw;font:4.7cqw var(--narrow);text-transform:uppercase;transform:rotate(-12deg);background:var(--gold);border:.9cqw solid;border-radius:2cqw}
+  .flash{position:absolute;top:39%;left:54%;font:900 23cqw/1.1 Arial;color:#ffdd2e;-webkit-text-stroke:1.6cqw var(--ink);paint-order:stroke fill;transform:rotate(15deg)}
+  .mist{position:absolute;inset:15% 0;opacity:0;pointer-events:none;background:radial-gradient(closest-side,white 10%,#ffffff73 84%,transparent);filter:blur(8px)}
+  :global(.opened) .door{transform:rotateY(-106deg)}
+  :global(.opened) .inside,.preview:hover .inside{filter:brightness(1)}
+  :global(.opened) .mist{animation:mist 1.4s .24s both}
+  @keyframes mist{0%{opacity:0;transform:scale(.3)}24%{opacity:.9}100%{opacity:0;transform:translate(-29%,18%) scale(2.2)}}
+  .preview{width:min(28vw,360px);transform:rotate(4deg);margin:auto}
+  .preview:hover .door{transform:rotateY(-42deg)}
+  @media(max-width:820px){
+    .fridge{width:min(82vw,41svh)}
+    .preview{width:min(52vw,265px)}
+    :global(.opened) .door{transform:rotateY(-105deg);pointer-events:none}
+  }
+</style>

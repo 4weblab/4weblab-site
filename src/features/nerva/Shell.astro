@@ -1,0 +1,70 @@
+---
+import SocialPreview from '../../components/SocialPreview.astro';
+import {base, menu, type Page} from './catalogo';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import './base.css';
+interface Props { page: Page; title: string; description: string; }
+const {page,title,description}=Astro.props;
+const pageTitle = `${title} | NERVA Precision`;
+const pageDescription = description;
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#060b14"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>{pageTitle}</title>
+  <SocialPreview title={pageTitle} description={pageDescription} image={`/images/portfolio/${Astro.url.pathname.split("/")[2]}.webp`} imageAlt={`Anteprima del progetto dimostrativo ${pageTitle}`} />
+  <meta name="description" content={pageDescription}/>
+  <link rel="icon" href={base+'marchio.svg'}/>
+  <link rel="preload" href={base+'manrope.woff2'} as="font" type="font/woff2" crossorigin="anonymous"/>
+</head>
+<body id="inizio">
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <Logo/>
+      <button class="toggle" aria-expanded="false" aria-label="Apri menu" aria-controls="menu"><span></span></button>
+      <nav id="menu" aria-label="Principale">
+        {menu.map(item=><a href={base+item.path} aria-current={page===item.path?'page':undefined}>
+          {item.title}{item.path==='contatti/' && <Icon name="diagonal" size={17}/>}
+        </a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="contenuto"><slot/></main>
+  <footer>
+    {page!=='contatti/' && <div class="wrap invite">
+      <div>
+        <span class="kicker">Ufficio tecnico</span>
+        <h2>Hai un pezzo a disegno?</h2>
+      </div>
+      <a class="button" href={base+'contatti/'}>Descrivi il tuo progetto <Icon name="diagonal"/></a>
+    </div>}
+    <div class="wrap end">
+      <Logo/>
+      <p>Meccanica di precisione · Padova, Italia</p>
+      <a href="#inizio">Torna su <Icon name="down" size={17}/></a>
+    </div>
+  </footer>
+  <script>
+    const button=document.querySelector<HTMLButtonElement>('.toggle')!;
+    const setMenu=(open:boolean)=>{
+      document.body.classList.toggle('expanded',open);
+      button.setAttribute('aria-expanded',String(open));
+      button.setAttribute('aria-label',open?'Chiudi menu':'Apri menu');
+      document.querySelectorAll<HTMLElement>('main,footer').forEach(el=>el.inert=open);
+    };
+    button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));
+    document.querySelector('nav')!.addEventListener('click',()=>setMenu(false));
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&document.body.classList.contains('expanded')){setMenu(false);button.focus();}
+    });
+    matchMedia('(max-width: 800px)').addEventListener('change',()=>setMenu(false));
+    window.addEventListener('pagehide',()=>setMenu(false));
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+---
+import { number, photo } from './projects';
+const steps = [
+  {label:'Spazio', question:'Quale spazio hai in mente?', options:[
+    ['Abitazione','arco-2'],['Spazio commerciale','filo-1'],['Boutique hotel','nido-2']
+  ]},
+  {label:'Superficie', question:'Quanto è grande?', options:[
+    ['Meno di 80 m²','sumi-3'],['Da 80 a 160 m²','duna-1'],['Oltre 160 m²','bosco-1'],['Da definire','studio-modello']
+  ]},
+  {label:'Budget', question:'Quale budget immagini?', options:[
+    ['Fino a 50.000 €','corte-3'],['Da 50.000 a 150.000 €','arco-3'],['Oltre 150.000 €','riva-2'],['Da definire','studio-atelier']
+  ]},
+  {label:'Atmosfera', question:'Dove ti senti a casa?', options:[
+    ['Lino e luce','duna-3'],['Toni della terra','argilla-2'],['Legni scuri','sumi-1'],['Pietra naturale','riva-3']
+  ]}
+];
+---
+<section id="contatti" class="brief" aria-labelledby="brief-title">
+  <div class="brief-head">
+    <h2 id="brief-title">Il tuo <em>progetto</em></h2>
+    <p>Un primo incontro per immagini. Questa è una simulazione, le tue scelte restano in questa pagina.</p>
+  </div>
+  <div class="questions">
+    {steps.map(({question,options,label},i)=>(
+      <fieldset hidden={i!==0} data-label={label}>
+        <legend tabindex="-1"><span class="note">{number(i+1)} / 04</span>{question}</legend>
+        <div class="options">
+          {options.map(([value,shot])=>(
+            <label>
+              <input type="radio" name={'choice-'+i} value={value}/>
+              <img src={photo(shot)} alt="" loading="lazy"/>
+              <span>{value}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <div class="summary" hidden>
+      <h3 tabindex="-1">Le tue scelte</h3>
+      <dl>
+        {steps.map(step=><div><dt class="note">{step.label}</dt><dd></dd></div>)}
+      </dl>
+    </div>
+    <div class="done" hidden>
+      <h3 tabindex="-1">Simulazione completata</h3>
+      <p class="copy">Il percorso si conclude qui. Nessuna richiesta è stata inviata e le tue scelte sono state cancellate.</p>
+    </div>
+    <div class="brief-actions">
+      <button class="back" hidden>Indietro</button>
+      <button class="action advance" disabled>Continua</button>
+    </div>
+  </div>
+</section>
+<script>
+  const wrap = document.querySelector<HTMLElement>('.questions')!;
+  const fields = Array.from(wrap.querySelectorAll('fieldset'));
+  const panels = [...fields,wrap.querySelector<HTMLElement>('.summary')!,wrap.querySelector<HTMLElement>('.done')!];
+  const back = wrap.querySelector<HTMLButtonElement>('.back')!;
+  const next = wrap.querySelector<HTMLButtonElement>('.advance')!;
+  let index = 0;
+  const count = fields.length;
+  const value = (i:number) => fields[i]?.querySelector<HTMLInputElement>('input:checked')?.value;
+  function show(n: number) {
+    index=n;
+    panels.forEach((el,i)=>el.hidden=n!==i);
+    if(n===count) {
+      wrap.querySelectorAll('dd').forEach((el,i)=>el.textContent=value(i) || '');
+    }
+    if(n===count+1) {
+      wrap.querySelectorAll('input').forEach(el=>el.checked=false);
+      wrap.querySelectorAll('dd').forEach(el=>el.textContent='');
+    }
+    next.textContent = n===count+1?'Ricomincia':n===count?'Simula la richiesta di consulenza':n===count-1?'Rivedi le scelte':'Continua';
+    next.disabled = n<count && !value(n);
+    back.hidden = n===0 || n>count;
+    panels[n].querySelector<HTMLElement>('legend,h3')!.focus({preventScroll:true});
+    wrap.scrollIntoView({block:'start'});
+  }
+  wrap.addEventListener('change',()=>next.disabled=!value(index));
+  next.addEventListener('click',()=>show((index+1)%panels.length));
+  back.addEventListener('click',()=>show(index-1));
+</script>

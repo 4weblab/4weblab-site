@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="800" viewBox="0 0 1060 800">
+  <title>Agenda di un gestionale con appuntamenti e interventi</title>
+  <defs>
+    <linearGradient id="desk" x2="1" y2=".65">
+      <stop stop-color="#667489"/><stop offset=".64" stop-color="#e5e9e9"/><stop offset="1" stop-color="#b6c3ca"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".28" y2="1">
+      <stop stop-color="#f8fafb"/><stop offset="1" stop-color="#94a1ae"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#f5f6f7"/>
+    </linearGradient>
+    <linearGradient id="accent" x2="1" y2=".64">
+      <stop stop-color="#e9ff99"/><stop offset="1" stop-color="#d7f54a"/>
+    </linearGradient>
+    <filter id="light" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="shadow" x="-45%" y="-60%" width="200%" height="250%">
+      <feDropShadow dx="-14" dy="30" stdDeviation="24" flood-color="#0b1930" flood-opacity=".28"/>
+      <feDropShadow dx="-1" dy="6" stdDeviation="5" flood-color="#172943" flood-opacity=".17"/>
+    </filter>
+    <g id="dot"><circle r="5" fill="#d5dde5"/></g>
+  </defs>
+  <rect width="1060" height="800" fill="url(#desk)"/>
+  <g filter="url(#light)" fill="#fffdf3" opacity=".8" transform="skewX(-35)">
+    <path d="M615 -80h440v1020H615zM1110 -80h140v1020h-140z"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#15243c">
+    <g transform="translate(193 148) rotate(-7 385 251)" filter="url(#shadow)">
+      <rect y="10" width="770" height="502" rx="26" fill="url(#edge)"/>
+      <rect width="770" height="502" rx="26" fill="url(#paper)" stroke="#fff" stroke-width="2"/>
+      <path d="M0 26A26 26 0 0 1 26 0H744A26 26 0 0 1 770 26V58H0Z" fill="#17283e"/>
+      <use href="#dot" x="30" y="29"/><use href="#dot" x="50" y="29"/><use href="#dot" x="70" y="29"/>
+      <rect x="556" y="18" width="182" height="22" rx="11" fill="#405068"/>
+      <text x="44" y="119" font-size="32" font-weight="700">Agenda</text>
+      <g fill="#526075" font-size="18"><text x="356" y="115">Settimana</text><text x="482" y="115">Mese</text></g>
+      <path d="M354 127h87" stroke="#1b2e43" stroke-width="3" stroke-linecap="round"/>
+      <rect x="598" y="83" width="131" height="48" rx="12" fill="#17283e"/>
+      <text x="620" y="114" font-size="20" font-weight="bold" fill="#fff">+ Nuovo</text>
+      <path d="M43 153H728M43 212H728M43 274H728M43 336H728M43 398H728M43 460H728M124 153V460M325 153V460M526 153V460" fill="none" stroke="#d8dfe7" stroke-width="1.5"/>
+      <g font-size="19" font-weight="bold" text-anchor="middle">
+        <text x="225" y="190">Lunedì</text><text x="425" y="190">Martedì</text><text x="627" y="190">Mercoledì</text>
+      </g>
+      <g font-size="16" fill="#677484"><text x="55" y="242">09.00</text><text x="55" y="304">10.00</text><text x="55" y="366">11.00</text><text x="55" y="428">12.00</text></g>
+      <rect x="134" y="222" width="181" height="78" rx="9" fill="#dbe4fb"/>
+      <rect x="134" y="222" width="6" height="78" rx="3" fill="#7494d7"/>
+      <text x="153" y="254" font-size="17" font-weight="bold">Riunione</text>
+      <rect x="153" y="271" width="84" height="6" rx="3" fill="#acbfdf"/>
+      <rect x="335" y="284" width="181" height="104" rx="9" fill="#dfebe5"/>
+      <rect x="335" y="284" width="6" height="104" rx="3" fill="#72a394"/>
+      <text x="354" y="316" font-size="17" font-weight="bold">Intervento</text>
+      <path d="M358 337h107m-107 15h65" stroke="#a9c8bc" stroke-width="6" stroke-linecap="round"/>
+      <rect x="536" y="222" width="181" height="79" rx="9" fill="#fbe8d5"/>
+      <rect x="536" y="222" width="6" height="79" rx="3" fill="#f1ad6f"/>
+      <text x="555" y="254" font-size="17" font-weight="bold">Consegna</text>
+      <rect x="555" y="271" width="84" height="6" rx="3" fill="#eac6a7"/>
+    </g>
+    <g transform="translate(495 506) rotate(4 224 66)" filter="url(#shadow)">
+      <rect y="5" width="448" height="132" rx="24" fill="#afc941"/>
+      <rect width="448" height="132" rx="24" fill="url(#accent)" stroke="#edffae" stroke-width="2"/>
+      <circle cx="64" cy="66" r="32" fill="#14253d"/>
+      <path d="m49 66 10 10 20-21" fill="none" stroke="#e1fa70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="119" y="60" font-size="22" font-weight="bold">Appuntamento confermato</text>
+      <text x="119" y="91" font-size="19">Martedì, ore 10.00</text>
+    </g>
+  </g>
+</svg>

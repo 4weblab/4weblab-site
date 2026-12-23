@@ -188,7 +188,7 @@
     "privacy": "I dati vengono utilizzati per rispondere alla richiesta. Leggi la privacy policy."
   },
   "aziende": {
-    "slug": "realizzazione-siti-web",
+    "slug": "creazione-siti-web",
     "contactId": "contatti-aziendali",
     "eyebrow": "Progettazione e sviluppo web",
     "h1": "Realizzazione di siti web professionali",
@@ -197,49 +197,31 @@
     "secondary": "Scoprite come lavoriamo ↓",
     "sections": [
       {
-        "title": "Chi valuta un fornitore cerca informazioni precise",
         "id": "dettagli-1",
+        "title": "Che sito serve alla vostra azienda?",
         "price": false,
-        "html": "<p>Quando un potenziale cliente apre il vostro sito insieme a quelli di altri fornitori, cerca risposte concrete.</p>\n<p>Vuole capire quali lavorazioni potete eseguire, per quali settori lavorate e se avete già affrontato un progetto simile al suo.</p>\n<p>Da qui progettiamo le pagine e scegliamo dove mostrare servizi, lavorazioni, referenze e progetti.</p>"
+        "html": "<p>Per alcune attività basta un sito essenziale che presenti l’azienda, i servizi e i contatti. Altre hanno bisogno di pagine dedicate alle singole lavorazioni, informazioni per settori diversi o un catalogo di prodotti da consultare.</p>\n<p>Se offrite tre lavorazioni diverse, chi ne cerca una deve poter trovare subito una pagina che spiega cosa fate, per chi lavorate e come chiedervi un preventivo.</p>\n<p>Definiamo la struttura insieme, partendo dalle domande dei vostri clienti e dalle informazioni che servono per scegliere un fornitore. Da qui decidiamo quali pagine realizzare e quanto approfondire ogni argomento.</p>"
       },
       {
-        "title": "Come prende forma il sito",
-        "id": "dettagli-2",
+        "id": "rifacimento-sito-web",
+        "title": "Avete già un sito? Cosa teniamo e cosa cambiamo",
         "price": false,
-        "html": "<p><strong>Un’azienda che lavora su commessa</strong> può dedicare spazio a lavorazioni, materiali e settori serviti. Le schede e le immagini dei progetti aiutano chi acquista a capire se avete esperienza con richieste simili.</p>\n<p><strong>Uno studio professionale</strong> può spiegare in quali situazioni interviene, chi segue l’incarico e come si svolge il primo incontro.</p>\n<p><strong>Un’attività locale</strong> può dare risalto a prodotti e servizi e facilitare i gesti che contano da smartphone, come chiamare, scrivere o trovare le indicazioni per arrivare.</p>"
+        "html": "<p>I servizi pubblicati non sono più quelli che proponete. Da telefono è difficile trovare le informazioni. Oppure, per aggiornare una pagina, dovete rivolgervi ogni volta al precedente fornitore.</p>\n<p>Prima di proporre un rifacimento, guardiamo il sito e valutiamo se un intervento mirato può risolvere il problema. Quando il sito è stato realizzato da altri, verifichiamo come è costruito e quali accessi sono disponibili prima di confermare la possibilità di modificarlo.</p>\n<p>Se serve un sito nuovo, decidiamo quali testi e immagini recuperare, quali pagine conservare e quali indirizzi reindirizzare. Il lavoro parte da quello che avete già e da ciò che deve cambiare.</p>"
       },
       {
-        "title": "Dai vostri materiali ai testi del sito",
-        "id": "dettagli-3",
-        "price": false,
-        "html": "<p>Spesso le risposte che cercano i clienti sono già nelle vostre brochure, nelle schede tecniche o nelle conversazioni con chi risponde alle richieste. Raccogliamo questi materiali e decidiamo quali informazioni servono sul sito.</p>\n<p>Prepariamo i testi delle pagine concordate. Il vostro referente verifica i dettagli tecnici e approva i contenuti.</p>"
-      },
-      {
-        "title": "Le pagine seguono le domande dei vostri clienti",
-        "id": "struttura-aziendale",
-        "price": false,
-        "html": "<p>Per R.B. s.n.c. di Cittadella abbiamo dedicato pagine distinte ai servizi e reso più diretto il passaggio al preventivo. Ha senso fare lo stesso quando chi cerca una lavorazione ha bisogno di informazioni diverse da chi cerca un altro servizio.</p>\n<p>La struttura la definiamo insieme, partendo dalle domande che ricevete davvero e da ciò che volete ottenere dal sito. Se servono un catalogo, più lingue, un’area riservata o collegamenti con altri sistemi, li valutiamo all’inizio del progetto.</p>"
-      },
-      {
-        "title": "Un modulo pensato per chi deve rispondere",
-        "id": "dettagli-5",
-        "price": false,
-        "html": "<p>Concordiamo con voi quali informazioni raccogliere nel modulo. Per una lavorazione possono essere utili materiali, misure o quantità. Per chi risponde, quei dettagli sono un punto da cui partire.</p>\n<p>Definiamo anche le azioni da misurare, come l’invio di una richiesta, e ne configuriamo il rilevamento in base al progetto.</p>"
-      },
-      {
-        "title": "Come lavoriamo",
         "id": "dettagli-6",
+        "title": "Come nasce il sito e quando vi coinvolgiamo",
         "price": false,
-        "html": "<ol><li><strong>Definiamo cosa deve fare il sito</strong> Ci raccontate come arrivano oggi le richieste, chi volete raggiungere e quali servizi volete presentare. Se avete già un sito, guardiamo quali contenuti recuperare, quali pagine ricevono visite e dove ci sono difficoltà per chi lo usa.</li><li><strong>Progettiamo le pagine</strong> Organizziamo la struttura e sviluppiamo la proposta grafica. Vi mostriamo come prendono forma le pagine e raccogliamo le vostre osservazioni.</li><li><strong>Sviluppiamo e verifichiamo</strong> Prima di andare online proviamo il sito da smartphone e computer, controlliamo i collegamenti e verifichiamo che le richieste inviate dai moduli arrivino a destinazione. Se stiamo sostituendo un sito esistente, predisponiamo i reindirizzamenti per le pagine che cambiano indirizzo.</li><li><strong>Pubblichiamo e restiamo il vostro riferimento</strong> Alla consegna vi mostriamo come è organizzato il sito. <strong>Anche dopo la pubblicazione, il vostro riferimento siamo noi. Per assistenza, modifiche o nuove pagine potete contattarci direttamente.</strong></li></ol>"
+        "html": "<p>Il vostro coinvolgimento si concentra sul confronto iniziale, sulla consegna dei materiali disponibili e sull’approvazione delle proposte e dei contenuti. Definiamo insieme questi passaggi all’inizio del lavoro.</p>"
       },
       {
-        "title": "Cosa comprende il preventivo per il sito web",
         "id": "cosa-include",
+        "title": "Cosa comprende il preventivo e cosa succede dopo",
         "price": true,
-        "html": "<p><strong>Prima di iniziare concordiamo come lavorare insieme.</strong></p>\n<p>Sapete quali materiali ci servono, chi deve approvare i contenuti e come arriviamo alla pubblicazione.</p>\n<ul><li>Struttura delle pagine, design e contenuti da preparare.</li><li>Funzionalità e verifiche da svolgere.</li><li>Passaggi di revisione, pubblicazione e consegna.</li></ul>\n<p>Se vi serve anche uno strumento interno per gestire richieste, interventi o commesse, possiamo sviluppare un <a href=\"/software-su-misura/\">software su misura</a>.</p>\n<p><a class=\"button\" href=\"#contatti-aziendali\">Parliamo del vostro progetto →</a></p>"
+        "html": "<p>La vostra conferma del sito completo e la pubblicazione segnano la conclusione del progetto. Anche dopo la consegna potete rivolgervi a noi per assistenza, aggiornamenti, modifiche o nuove pagine.</p>\n<p>Concordiamo questi interventi separatamente. Se gli aggiornamenti sono pochi, potete richiederli di volta in volta. Se sono frequenti, possiamo prevedere un canone annuale.</p>"
       }
     ],
-    "faqTitle": "Le risposte prima di iniziare.",
+    "faqTitle": "Le risposte prima di iniziare",
     "faqs": [
       {
         "question": "Dobbiamo avere già pronti i testi?",
@@ -250,67 +232,103 @@
         "answer": "Il calendario dipende dai contenuti, dalle funzioni e dai passaggi di approvazione. Quando definiamo il progetto vi diciamo quali materiali ci servono e in quali momenti vi mostreremo le proposte e il sito."
       },
       {
-        "question": "Da cosa dipende il costo di un sito web aziendale?",
-        "answer": "Il costo dipende da quante pagine servono, dai contenuti da preparare e dalle funzioni richieste. Se rifacciamo un sito esistente, consideriamo anche il lavoro per recuperare i contenuti e gestire gli indirizzi che cambiano. Nel preventivo indichiamo il lavoro concordato. Dominio e hosting sono a vostro carico."
+        "question": "Da cosa dipende il preventivo per un sito web aziendale?",
+        "answer": "Dipende dalle pagine da realizzare, dai contenuti da preparare, dalle lingue e dalle funzioni richieste. Se rifacciamo un sito, valutiamo anche il recupero dei materiali e i reindirizzamenti. La gestione di dominio e hosting è facoltativa e viene indicata a parte."
       },
       {
         "question": "Come preparate il sito per Google?",
-        "answer": "Curiamo la struttura delle pagine, i titoli, i collegamenti interni e le impostazioni tecniche che aiutano Google a trovare e comprendere il sito. Se rifacciamo un sito esistente, verifichiamo anche quali indirizzi conviene conservare e quali richiedono un reindirizzamento."
+        "answer": "Curiamo la struttura delle pagine, i titoli, i collegamenti interni e le impostazioni tecniche che aiutano Google a trovare e comprendere il sito. Se rifacciamo un sito esistente, verifichiamo anche quali indirizzi conviene conservare e quali richiedono un reindirizzamento. Un’attività continuativa di posizionamento su Google richiede un lavoro ulteriore, da valutare e concordare separatamente. Non garantiamo una posizione nei risultati di ricerca."
       },
       {
         "question": "Come vengono gestiti dominio e hosting?",
-        "answer": "Il dominio viene intestato a voi. L’attivazione e il rinnovo del dominio e dell’hosting sono a vostro carico. Su richiesta offriamo un servizio di hosting gestito per chi vuole affidarci la gestione tecnica e ha esigenze più elevate di sicurezza e continuità operativa. Concordiamo con voi cosa comprende il servizio."
+        "answer": "Il dominio resta intestato a voi. Potete affidarci l’acquisto, la configurazione e la gestione tecnica di dominio e hosting a 99,90 € + IVA all’anno. Il servizio comprende la verifica e la risoluzione dei problemi tecnici legati alla pubblicazione o al funzionamento del sito, senza spese aggiuntive. Se avete già un dominio, possiamo collegarlo al sito. Potete anche scegliere il vostro fornitore e gestire tutto in autonomia, senza il nostro servizio di gestione tecnica."
       },
       {
         "question": "Possiamo aggiornare o ampliare il sito dopo la pubblicazione?",
-        "answer": "Sì. Se volete aggiornare alcuni contenuti in autonomia, possiamo prevedere gli strumenti adatti. Per assistenza, aggiornamenti, nuove pagine e funzionalità potete rivolgervi direttamente a noi."
+        "answer": "Sì. Se volete modificare testi, immagini o news in autonomia, lo concordiamo prima dello sviluppo e vi mostriamo come farlo con un breve corso. Per aggiornamenti, modifiche o nuove pagine potete rivolgervi a noi. In base alla frequenza concordiamo interventi occasionali oppure un canone annuale."
       },
       {
         "question": "Possiamo trasferire il sito a un altro fornitore?",
         "answer": "Sì. Il dominio resta intestato a voi e vi consegniamo i sorgenti e i materiali necessari per trasferire il sito."
       }
     ],
-    "contactTitle": "Raccontateci che cosa deve fare il vostro sito",
-    "contactHtml": "<p>Diteci di cosa vi occupate, quali clienti volete raggiungere e che tipo di richieste vorreste ricevere. Se avete già un sito, mandateci il link e indicateci cosa vorreste migliorare. Partiamo da lì per capire insieme quale lavoro serve.</p>",
+    "contactTitle": "Parliamo del vostro sito",
+    "contactHtml": "<p>Diteci di cosa vi occupate e cosa vorreste ottenere. Se avete già un sito, mandateci il link.</p>",
     "whatsapp": "Scriveteci su WhatsApp →",
-    "submit": "Parliamo del vostro progetto →",
-    "privacy": "I dati vengono utilizzati per rispondere alla richiesta. Leggete la privacy policy."
+    "submit": "Richiedete un preventivo →",
+    "privacy": "I dati vengono utilizzati per rispondere alla richiesta. Leggete la privacy policy.",
+    "steps": [
+      {
+        "title": "Il primo confronto",
+        "html": "<p>Normalmente iniziamo con una visita presso la vostra sede. Parliamo dell’attività, delle vostre esigenze e degli obiettivi del sito. Se ne avete già uno, raccogliamo anche le difficoltà che incontrate e ciò che vorreste mantenere.</p>\n<p>Definiamo quali materiali servono e chi seguirà il progetto dalla vostra parte.</p>"
+      },
+      {
+        "title": "La struttura e la proposta grafica",
+        "html": "<p>Organizziamo le pagine e prepariamo un mockup grafico, una proposta che mostra come sarà il sito. Ve la inviamo via email per raccogliere le vostre osservazioni e concordare gli aggiustamenti.</p>\n<p>Prima di sviluppare il sito avete quindi modo di valutarne l’aspetto e l’organizzazione.</p>"
+      },
+      {
+        "title": "I testi e la prima versione navigabile",
+        "html": "<p>Non dovete arrivare con un sito già scritto. Possiamo partire da brochure, foto, schede tecniche o da una conversazione con chi conosce bene il vostro lavoro.</p>\n<p>Preferiamo utilizzare i materiali che ci fornite. Se ne servono di nuovi, possiamo produrli direttamente, anche con l’aiuto dell’IA, oppure coinvolgere un professionista. Lo definiamo nel preventivo.</p>\n<p>Prepariamo i testi concordati e ve li sottoponiamo perché possiate verificare che descrivano correttamente l’attività. Durante lo sviluppo vi mostriamo una prima versione del sito, già navigabile in parte, che perfezioniamo fino al lancio. Di solito ci scambiamo materiali, bozze e osservazioni via email.</p>"
+      },
+      {
+        "title": "La verifica e la pubblicazione",
+        "html": "<p>Prima di andare online controlliamo il sito da smartphone e computer, i collegamenti e il funzionamento dei moduli. Se sostituiamo un sito esistente, prepariamo i reindirizzamenti per gli indirizzi che cambiano.</p>\n<p>Pubblichiamo il sito dopo la vostra conferma. Quando serve, organizziamo una visita finale in sede per la consegna e la formazione sugli strumenti concordati.</p>"
+      }
+    ],
+    "estimate": [
+      {
+        "title": "Il lavoro per realizzare il sito",
+        "html": "<p>Nel preventivo indichiamo le pagine da realizzare, i testi e gli altri contenuti da preparare, il design, lo sviluppo, le funzioni concordate e le attività di verifica e pubblicazione.</p>\n<p>Se volete aggiornare direttamente news, testi o immagini, lo concordiamo prima dello sviluppo. Possiamo così predisporre gli strumenti necessari e una breve formazione per utilizzarli.</p>"
+      },
+      {
+        "title": "Cosa fa variare il preventivo",
+        "html": "<p>Il lavoro dipende dalla struttura del sito, dalle pagine necessarie, dai materiali già disponibili e da quelli da produrre. Consideriamo anche eventuali lingue aggiuntive, funzioni particolari e il recupero dei contenuti del vecchio sito.</p>\n<p>Per un sito multilingua valutiamo in fase di preventivo anche la preparazione e la gestione delle traduzioni.</p>"
+      }
+    ],
+    "hosting": {
+      "title": "Dominio e hosting gestiti",
+      "annualEur": 99.9,
+      "description": "Su richiesta ci occupiamo dell’acquisto, della configurazione e della gestione tecnica di dominio e hosting. Il dominio viene sempre registrato a vostro nome. Se ne avete già uno, possiamo configurarlo per collegarlo al sito.",
+      "support": "Con la gestione affidata a noi, verifichiamo e risolviamo gratuitamente eventuali problemi tecnici legati alla pubblicazione o al funzionamento del sito.",
+      "independent": "Potete anche acquistare e gestire hosting e dominio in autonomia, scegliendo il fornitore che preferite. In questo caso il nostro servizio di gestione tecnica non è incluso."
+    },
+    "ownership": "Se in futuro volete trasferire il sito, vi consegniamo i sorgenti e i materiali necessari. Il dominio resta intestato a voi."
   },
   "google": {
     "slug": "pubblicita-su-google",
     "contactId": "contatti-google-ads",
     "eyebrow": "PUBBLICITÀ SU GOOGLE",
-    "h1": "Gestione campagne Google Ads",
-    "heroHtml": "<p>Dal nostro studio di Legnaro, in provincia di Padova, gestiamo campagne Google Ads per aziende in tutta Italia. Studiamo cosa cercano i tuoi clienti, prepariamo gli annunci e misuriamo le richieste che arrivano dal sito.</p>\n<p>Possiamo partire da una campagna nuova o esaminare quella che hai già attiva. Prima del preventivo valutiamo il servizio da promuovere, la zona e il budget disponibile.</p>",
+    "h1": "Gestione campagne Google Ads a Padova",
+    "heroHtml": "<p>Dal nostro studio in Padova offriamo la gestione di campagne Google Ads per aziende, PMI, professionisti e negozi in tutta Italia che vogliono raggiungere nuovi clienti nel momento in cui cercano i loro prodotti o servizi.</p>\n<p>Ci occupiamo della configurazione, della gestione e dell’ottimizzazione delle campagne, prestando particolare attenzione alla qualità dei contatti e al rendimento del budget investito.</p>",
     "primary": "Parliamo della tua campagna",
     "secondary": "Scopri cosa comprende",
     "sections": [
       {
-        "title": "Google Ads può aiutare la tua attività?",
+        "title": "Quando conviene investire in Google Ads?",
         "id": "dettagli-1",
         "price": false,
-        "html": "<p>Le campagne sulla rete di ricerca permettono di mostrare annunci a chi cerca un prodotto o un servizio come il tuo. Per un’attività locale conta anche dove si trova quella persona: una richiesta fuori dalla zona che servi può avere poco valore.</p>\n<p>Partiamo da ciò che vuoi promuovere e dall’azione che desideri ottenere, come una richiesta di preventivo o una prenotazione. Analizziamo le ricerche, la concorrenza e la pagina a cui arriveranno i visitatori.</p>\n<p>Con queste informazioni valutiamo se una campagna sulla rete di ricerca ha senso per il tuo caso.</p>"
+        "html": "<p>Vuoi promuovere i servizi della tua azienda oppure hai già una campagna pubblicitaria che non sta generando le richieste che ti aspettavi?</p>\n<p>Google Ads permette di raggiungere persone che stanno cercando prodotti o servizi come i tuoi, anche in specifiche aree geografiche.</p>\n<p>Se parti da zero, analizziamo il mercato, la concorrenza e le ricerche dei tuoi potenziali clienti. Se hai già una campagna attiva, esaminiamo i risultati ottenuti, le ricerche che attivano gli annunci e come viene utilizzato il tuo budget per individuare eventuali margini di miglioramento.</p>"
       },
       {
-        "title": "Configurazione iniziale e primo mese",
+        "title": "Configurazione campagne Google Ads e primo mese di gestione",
         "id": "avvio-google-ads",
         "price": true,
-        "html": "<p>Prepariamo la campagna e la seguiamo nelle prime settimane di attività. Il primo mese di gestione parte dalla pubblicazione degli annunci.</p>\n<p>La configurazione comprende:</p>\n<ul><li><strong>Analisi iniziale:</strong> attività, servizi da promuovere, zona servita, concorrenti e obiettivo della campagna.</li><li><strong>Ricerca delle parole chiave:</strong> prima selezione delle ricerche pertinenti e delle esclusioni utili a limitare le visite fuori tema.</li><li><strong>Configurazione dell’account:</strong> creazione, se necessaria, oppure verifica dell’account esistente, con impostazione della campagna e del budget concordato.</li><li><strong>Scrittura degli annunci:</strong> testi coerenti con il servizio promosso e con la pagina di destinazione.</li><li><strong>Configurazione dei tracciamenti sul sito:</strong> impostazione e verifica delle azioni concordate, come l’invio di un modulo, in base al sito e alle scelte di consenso dei visitatori.</li><li><strong>Primo mese di gestione:</strong> controllo dell’andamento, primi interventi e resoconto dei dati disponibili.</li></ul>\n<p>Prima di confermare il lavoro verifichiamo gli accessi e la configurazione del sito. Così possiamo indicarti gli interventi necessari per avviare la campagna.</p>\n<p>Il pacchetto riguarda la configurazione pubblicitaria e dei tracciamenti sul sito esistente. La creazione di una nuova pagina dedicata è un servizio aggiuntivo.</p>\n<p><a class=\"button\" href=\"#contatti-google-ads\">Valutiamo la tua campagna</a></p>"
+        "html": "<p>Ci occupiamo di tutti i passaggi necessari per avviare la tua campagna pubblicitaria, dalla ricerca delle parole chiave alla pubblicazione degli annunci. Il servizio comprende anche il primo mese di gestione e ottimizzazione, a partire dalla data di pubblicazione.</p>\n<p>La configurazione comprende:</p>\n<ul><li><strong>Analisi iniziale:</strong> attività, servizi da promuovere, zona servita, concorrenti e obiettivo della campagna.</li><li><strong>Ricerca delle parole chiave:</strong> prima selezione delle ricerche pertinenti e delle esclusioni utili a limitare le visite fuori tema.</li><li><strong>Configurazione dell’account:</strong> creazione, se necessaria, oppure verifica dell’account esistente, con impostazione della campagna e del budget concordato.</li><li><strong>Scrittura degli annunci:</strong> testi coerenti con il servizio promosso e con la pagina di destinazione.</li><li><strong>Configurazione dei tracciamenti sul sito:</strong> impostazione e verifica delle azioni concordate, come l’invio di un modulo, in base al sito e alle scelte di consenso dei visitatori.</li><li><strong>Primo mese di gestione:</strong> controllo dell’andamento, primi interventi e resoconto dei dati disponibili.</li></ul>\n<p>Prima di confermare il lavoro verifichiamo gli accessi e la configurazione del sito. Così possiamo indicarti gli interventi necessari per avviare la campagna.</p>\n<p><a class=\"button\" href=\"#contatti-google-ads\">Valutiamo la tua campagna</a></p>"
       },
       {
-        "title": "Cosa comprende la gestione mensile di Google Ads",
+        "title": "Gestione e ottimizzazione mensile delle campagne Google Ads",
         "id": "gestione-google-ads",
         "price": false,
-        "html": "<p>Se gli annunci attirano richieste per servizi che non offri o per zone che non servi, partiamo dalle ricerche effettive e dalle impostazioni della campagna. Se invece arrivano clic ma poche richieste, controlliamo anche la pagina di destinazione e il tracciamento dei contatti.</p>\n<p>Durante la gestione:</p>\n<ul><li>aggiorniamo le parole chiave e le esclusioni in base alle ricerche effettive;</li><li>rivediamo i testi degli annunci e valutiamo le varianti da provare;</li><li>controlliamo offerte, aree geografiche e distribuzione del budget;</li><li>verifichiamo la raccolta dei dati e analizziamo le richieste misurabili.</li></ul>\n<p>Ogni mese ricevi un resoconto con i risultati registrati e gli interventi proposti. Il tuo riscontro sulle richieste ricevute ci aiuta a valutarne anche la pertinenza.</p>\n<p><strong>Il budget per gli annunci si imposta e si gestisce direttamente nel tuo account Google Ads.</strong></p>"
+        "html": "<p>Gestire una campagna Google Ads significa controllarne costantemente l'andamento e intervenire per migliorare il rendimento dell'investimento pubblicitario.</p>\n<p>Analizziamo quali ricerche generano visite, quali annunci portano richieste e quali assorbono budget senza produrre risultati apprezzabili. Sulla base dei dati raccolti, interveniamo per rendere la campagna più aderente agli obiettivi della tua attività.</p>\n<p>Durante la gestione:</p>\n<ul><li>aggiorniamo le parole chiave e le esclusioni in base alle ricerche effettive;</li><li>rivediamo i testi degli annunci e valutiamo le varianti da provare;</li><li>controlliamo offerte, aree geografiche e distribuzione del budget;</li><li>verifichiamo la raccolta dei dati e analizziamo le richieste misurabili.</li></ul>\n<p>Ogni mese ricevi un report che ti permette di conoscere la spesa sostenuta, le richieste registrate e gli interventi effettuati. Il tuo riscontro sulla qualità dei contatti ricevuti ci aiuta a prendere decisioni più consapevoli nella gestione della campagna.</p>"
       },
       {
-        "title": "Una pagina dedicata alla tua campagna",
+        "title": "Landing page per campagne Google Ads",
         "id": "landing-google-ads",
         "price": false,
-        "html": "<p>Chi clicca su un annuncio dovrebbe trovare subito informazioni sul servizio che sta cercando. Una pagina troppo generica può costringerlo a cercarle altrove nel sito.</p>\n<p>Quando è utile, realizziamo una landing dedicata alla singola campagna: una pagina costruita intorno all’offerta promossa e all’azione che vuoi ottenere.</p>\n<p>Per esempio, una campagna sulla sostituzione delle finestre può portare a una pagina che presenta quel servizio, risponde ai dubbi principali e invita a richiedere un preventivo.</p>\n<p>La landing comprende contenuti coerenti con gli annunci, una presentazione adatta anche allo smartphone, il modulo o il contatto concordato e il collegamento ai tracciamenti della campagna.</p>\n<p>La landing dedicata è un servizio aggiuntivo alla gestione Ads. Definiamo contenuti e realizzazione in base alla campagna e al sito su cui verrà pubblicata.</p>\n<p>Se hai già una pagina adatta, possiamo utilizzare quella.</p>"
+        "html": "<p>Una campagna pubblicitaria può perdere efficacia se indirizza i visitatori verso una pagina che non risponde alle loro aspettative.</p>\n<p>Per questo valutiamo se il tuo sito dispone già di una pagina adatta alla campagna oppure se conviene realizzarne una dedicata al prodotto o servizio che vuoi promuovere. Una landing page consente di presentare l'offerta, rispondere ai dubbi del potenziale cliente e facilitare la richiesta di contatto o di preventivo.</p>"
       }
     ],
-    "faqTitle": "Le domande prima di partire",
+    "faqTitle": "Domande frequenti sulla pubblicità su Google",
     "faqs": [
       {
         "question": "Come si definisce il progetto?",
@@ -345,7 +363,7 @@
         "answer": "Google Ads permette di ottenere visibilità attraverso gli annunci. La SEO lavora sulla presenza del sito nei risultati organici. Sono attività diverse e possono essere utilizzate insieme in base agli obiettivi."
       }
     ],
-    "contactTitle": "Quale servizio vuoi promuovere?",
+    "contactTitle": "Richiedi un preventivo per la gestione delle campagne Google Ads",
     "contactHtml": "<p>Raccontaci di cosa ti occupi, dove lavori e quali richieste vorresti ricevere. Se hai già un sito o campagne attive, indicacelo: partiremo da quello che c’è.</p>",
     "whatsapp": "Scrivici su WhatsApp",
     "submit": "Invia la richiesta",

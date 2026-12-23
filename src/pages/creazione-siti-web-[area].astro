@@ -1,0 +1,52 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+import '../styles/company-service.css';
+import '../styles/padova-studio.css';
+import { localCompanyData } from '../config/local-company';
+
+import { digitalServiceAreas } from '../config/local-areas';
+
+export function getStaticPaths() {
+  return Object.entries(digitalServiceAreas).map(([area, { city, locality }]) => ({
+    params: { area },
+    props: { localCompany: localCompanyData(area, city, locality) },
+  }));
+}
+
+const { localCompany } = Astro.props;
+---
+<ServicePage service="aziende" companyDesign localCompany={localCompany}>
+  <section class="wrap studio-space more-services">
+    <h2>Altri servizi digitali per le aziende di {localCompany.city}</h2>
+    <p class="studio-text">Oltre alla creazione di siti web, ci occupiamo di pubblicità su Google e dello sviluppo di software gestionali su misura. Per chi vuole contenere l’investimento iniziale, proponiamo anche una soluzione economica per la realizzazione del sito.</p>
+    <div class="related-services">
+      <div>
+        <div class="service-print"><img src="/images/home-test/siti-web-per-tutti-800.webp" loading="lazy" decoding="async" alt="" /></div>
+        <h3>Siti web economici</h3>
+        <div class="studio-text">
+          <p>Se avete bisogno di un sito professionale con un investimento contenuto, possiamo realizzarlo con l’ausilio dell’intelligenza artificiale.</p>
+          <p>Ogni sito viene controllato e perfezionato da 4 Web Lab prima della pubblicazione.</p>
+        </div>
+        <a href="/sito-web-economico/">Scopri i siti web economici da 149€</a>
+      </div>
+      <div>
+        <div class="service-print"><img src="/images/home-test/campagne-google-800.webp" loading="lazy" decoding="async" alt="" /></div>
+        <h3>Gestione campagne pubblicitarie Google Ads</h3>
+        <div class="studio-text">
+          <p>Se volete promuovere i vostri prodotti o servizi {localCompany.locality} oppure raggiungere clienti in altre aree geografiche, possiamo affiancare al sito una campagna pubblicitaria su Google.</p>
+          <p>Ci occupiamo della ricerca delle parole chiave, della configurazione degli annunci, della gestione del budget e del monitoraggio delle richieste ricevute.</p>
+        </div>
+        <a href="/pubblicita-su-google/">Scoprite il servizio di gestione Google Ads</a>
+      </div>
+      <div>
+        <div class="service-print"><img src="/images/applicazioni-web-su-misura/studio/tablet.webp" loading="lazy" decoding="async" alt="" /></div>
+        <h3>Gestionali e software su misura</h3>
+        <div class="studio-text">
+          <p>Se nella vostra azienda utilizzate più fogli di calcolo, ricopiate gli stessi dati o avete difficoltà a condividere le informazioni tra reparti, possiamo sviluppare un software adatto al vostro modo di lavorare.</p>
+          <p>Realizziamo applicazioni per organizzare clienti, appuntamenti, ordini e lavorazioni, condividere documenti e automatizzare le attività ripetitive.</p>
+        </div>
+        <a href="/software-su-misura/">Scoprite i gestionali e i software su misura</a>
+      </div>
+    </div>
+  </section>
+</ServicePage>

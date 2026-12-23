@@ -1,0 +1,137 @@
+---
+import Shell from '../../../features/luppolo/Shell.astro';
+import Arrow from '../../../features/luppolo/Arrow.astro';
+import Fridge from '../../../features/luppolo/Fridge.astro';
+import '../../../features/luppolo/beer.css';
+---
+<Shell page="birre" title="Le nostre birre">
+  <section class="shop">
+    <div class="invitation">
+      <span class="tag">Le nostre birre</span>
+      <h1>Apri il <span>frigo!</span></h1>
+      <p>Cinque birre, cinque caratteri. Chi si nasconde dietro lo sportello?</p>
+      <button class="cta" id="open" aria-expanded="false">Apri il frigorifero <Arrow/></button>
+    </div>
+    <div class="pick">
+      <h2>Scegli <br/>una birra!</h2>
+      <p>Tocca una bottiglia per tirarla fuori dal frigo.</p>
+      <button class="cta" id="shut">Chiudi il frigo</button>
+    </div>
+    <Fridge/>
+  </section>
+  <dialog id="details" aria-labelledby="beer-name">
+    <div class="detail-body">
+      <button class="close" aria-label="Torna al frigorifero">Chiudi <span>×</span></button>
+      <div class="bottle-view">
+        <div class="actor">
+          <p></p><img alt=""/>
+        </div>
+        <div class="spin" tabindex="0" role="slider" aria-label="Ruota la bottiglia" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+          <img alt=""/>
+          <canvas width="380" height="1448"></canvas>
+        </div>
+        <button id="rotate">
+          <svg width="37" height="24" viewBox="0 0 42 25" stroke="currentColor" fill="none" stroke-width="2.4" aria-hidden="true">
+            <path d="M32 6C47 10 40 20 21 20S-6 10 10 6M26 14L19 20L26 25"/>
+          </svg>
+          Ruota a 360°
+        </button>
+      </div>
+      <div class="beer-info">
+        <p class="tag" id="style"></p>
+        <h2 id="beer-name"></h2>
+        <p id="taste"></p>
+        <dl>
+          <div><dt>Alcol</dt><dd id="abv"></dd></div>
+          <div><dt>Amaro</dt><dd id="ibu"></dd></div>
+          <div><dt>Servizio</dt><dd id="temp"></dd></div>
+          <div><dt>Colore</dt><dd id="tone"></dd></div>
+        </dl>
+        <h3>Ingredienti</h3><p id="ingredients"></p>
+        <h3>A tavola con</h3><p id="pairing"></p>
+        <button id="next" class="cta">Prossima birra <Arrow/></button>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    import { beers, image } from '../../../features/luppolo/beers';
+    import { spinner } from '../../../features/luppolo/spinner';
+    const shop=document.querySelector<HTMLElement>('.shop')!;
+    const door=shop.querySelector<HTMLButtonElement>('.door button')!;
+    const inside=shop.querySelector<HTMLElement>('.inside')!;
+    const open=shop.querySelector<HTMLButtonElement>('#open')!;
+    const shut=shop.querySelector<HTMLButtonElement>('#shut')!;
+    const options=Array.from(inside.querySelectorAll<HTMLButtonElement>('[data-id]'));
+    const dialog=document.querySelector<HTMLDialogElement>('#details')!;
+    const spin=spinner(dialog.querySelector<HTMLElement>('.spin')!,dialog.querySelector<HTMLButtonElement>('#rotate')!);
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let index=0;
+    function unlock(visible:boolean,focus=true){
+      shop.classList.toggle('opened',visible);
+      inside.inert=!visible;
+      door.inert=visible;
+      open.setAttribute('aria-expanded',String(visible));
+      if (focus) (visible ? options[0] : open).focus({preventScroll:true});
+    }
+    open.onclick=door.onclick=()=>unlock(true);
+    shut.onclick=()=>unlock(false);
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!dialog.open&&shop.classList.contains('opened')&&!document.body.classList.contains('expanded')) unlock(false);
+    });
+    function display(i:number,fromShelf=false){
+      index=i;
+      const beer=beers[i];
+      unlock(true,false);
+      const start=options[i].querySelector('img')!.getBoundingClientRect();
+      dialog.style.setProperty('--beer',beer.color);
+      const write=(selector:string,t:string)=>dialog.querySelector(selector)!.textContent=t;
+      write('#beer-name',beer.name);
+      write('#style',(i===4?'Stagionale • ':'')+beer.style+' • 33 cl');
+      write('.actor p',beer.quote);
+      write('#taste',beer.taste);
+      write('#abv',beer.abv+'% vol.');
+      write('#ibu',beer.ibu+' IBU');
+      write('#temp',beer.temp+' °C');
+      write('#tone',beer.tone);
+      write('#ingredients',beer.ingredients);
+      write('#pairing',beer.pairing);
+      const buddy=dialog.querySelector('img')!;
+      buddy.src=image(beer.id+'-sticker');
+      buddy.alt=beer.mascot;
+      if(!dialog.open) dialog.showModal();
+      dialog.scrollTop=0;
+      const bottle=dialog.querySelector<HTMLElement>('.spin')!;
+      spin.show(beer);
+      if(!reduced.matches){
+        const end=bottle.getBoundingClientRect();
+        const tx=start.x+start.width/2-end.x-end.width/2;
+        const ty=start.y+start.height/2-end.y-end.height/2;
+        const pose=fromShelf?'translate('+tx+'px,'+ty+'px) scale('+start.height/end.height+')':'translateY(25%) rotate(-18deg) scale(.5)';
+        bottle.animate([{transform:pose},{transform:'rotate(7deg) scale(1.05)',offset:.76},{transform:'none'}],{duration:790,easing:'cubic-bezier(.15,.75,.22,1)'});
+        dialog.querySelector('.actor')!.animate([{transform:'scale(0) rotate(-35deg)'},{transform:'scale(1.13) rotate(7deg)',offset:.8},{transform:'none'}],{delay:250,duration:540,fill:'backwards'});
+      }
+    }
+    const showHash=()=>{
+      const i=beers.findIndex(b=>location.hash==='#'+b.id);
+      if(i!==-1) display(i);
+      else if(dialog.open) dialog.close();
+    };
+    options.forEach((el,i)=>el.onclick=()=>{
+      history.pushState({fromFridge:true},'','#'+beers[i].id); display(i,true);
+    });
+    dialog.querySelector<HTMLButtonElement>('#next')!.onclick=()=>{
+      const n=(index+1)%beers.length;
+      history.replaceState(history.state,'','#'+beers[n].id);
+      display(n);
+    };
+    function close(){
+      if(history.state?.fromFridge)history.back();
+      else{history.replaceState(null,'',location.pathname);dialog.close();}
+    }
+    dialog.querySelector<HTMLButtonElement>('.close')!.onclick=close;
+    dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+    dialog.addEventListener('close',()=>{spin.stop();options[index].focus({preventScroll:true})});
+    window.addEventListener('popstate',showHash);
+    showHash();
+  </script>
+</Shell>

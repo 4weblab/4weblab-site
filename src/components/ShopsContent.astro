@@ -47,7 +47,7 @@ const offerNotes = offerBlocks.slice(offerListIndex + 1).join('');
 
 <section id={local.id} class="shops-local shops-section">
   <div class="wrap shops-ruled shops-local-grid">
-    <div><h2>{local.title}</h2><svg viewBox="0 0 100 80" fill="none" aria-hidden="true"><ellipse cx="50" cy="66" rx="33" ry="9" stroke="#D7F54A" stroke-width="3" /><path d="M50 61S29 34 29 24A21 21 0 0 1 71 24C71 34 50 61 50 61Z" stroke="currentColor" stroke-width="2.5" /><circle cx="50" cy="24" r="7" stroke="currentColor" stroke-width="2.5" /></svg></div>
+    <div><h2>{local.title}</h2><svg viewBox="0 0 100 80" fill="none" aria-hidden="true"><ellipse cx="50" cy="66" rx="33" ry="9" stroke="var(--lime)" stroke-width="3" /><path d="M50 61S29 34 29 24A21 21 0 0 1 71 24C71 34 50 61 50 61Z" stroke="currentColor" stroke-width="2.5" /><circle cx="50" cy="24" r="7" stroke="currentColor" stroke-width="2.5" /></svg></div>
     <div class="shops-prose" set:html={local.html} />
   </div>
 </section>

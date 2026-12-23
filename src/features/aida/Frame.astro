@@ -1,0 +1,107 @@
+---
+import SocialPreview from '../../components/SocialPreview.astro';
+import './frame.css';
+import { base, photo } from './projects';
+
+interface Props {
+  page: 'home' | 'progetti' | 'studio';
+  title: string;
+}
+const {page, title} = Astro.props;
+const pages = [
+  ['home', 'Home', '', 'hero'],
+  ['progetti', 'Progetti', 'progetti/', 'corte-1'],
+  ['studio', 'Studio e contatti', 'studio/', 'studio-atelier']
+];
+const pageTitle = `${title} — AÏDA Interiors`;
+const pageDescription = "AÏDA Interiors, studio di architettura e interni a Milano. Progetto dimostrativo di fantasia.";
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#F5F2EB"/>
+    <meta name="robots" content="noindex, nofollow"/>
+    <meta name="description" content={pageDescription}/>
+    <title>{pageTitle}</title>
+    <SocialPreview title={pageTitle} description={pageDescription} image={`/images/portfolio/${Astro.url.pathname.split("/")[2]}.webp`} imageAlt={`Anteprima del progetto dimostrativo ${pageTitle}`} />
+    <link rel="icon" href={base+'monogramma.svg'}/>
+    <slot name="head"/>
+  </head>
+  <body class={page} data-light={page==='home'}>
+    <header class="mast">
+      <a class="brand" href={base} aria-label="AÏDA Interiors, home">AÏDA<span>Interiors</span></a>
+      <button class="toggle" aria-haspopup="dialog" aria-controls="navigation" aria-expanded="false">Menu<i></i></button>
+    </header>
+    <slot/>
+    <dialog id="navigation" aria-label="Navigazione">
+      <div class="mast">
+        <a class="brand" href={base} aria-label="AÏDA Interiors, home">AÏDA<span>Interiors</span></a>
+        <button class="toggle cross" autofocus>Chiudi<i></i></button>
+      </div>
+      <div class="menu-view" aria-hidden="true">
+        {pages.map(([id,,,image])=><img src={photo(image)} class:list={{visible:page===id}} alt="" loading="lazy"/>)}
+      </div>
+      <nav aria-label="Principale">
+        {pages.map(([id,label,href],i)=>(
+          <a href={base+href} aria-current={page===id?'page':undefined}><sup>0{i+1}</sup>{label}</a>
+        ))}
+      </nav>
+      <span class="signature note">Milano, Italia</span>
+    </dialog>
+    <div id="pointer" aria-hidden="true"></div>
+    <script>
+      const menu = document.querySelector<HTMLDialogElement>('#navigation')!;
+      const trigger = document.querySelector('header .toggle')!;
+      const photos = menu.querySelectorAll('.menu-view img');
+      const pointer = document.querySelector<HTMLElement>('#pointer')!;
+      trigger.addEventListener('click', () => {
+        menu.showModal();
+        trigger.setAttribute('aria-expanded', 'true');
+        menu.append(pointer);
+      });
+      const resetMenu = () => {
+        menu.close();
+        menu.classList.remove('closing');
+        trigger.setAttribute('aria-expanded','false');
+        document.body.append(pointer);
+      };
+      const closeMenu = () => {
+        if (menu.classList.contains('closing')) return;
+        menu.classList.add('closing');
+        Promise.allSettled(menu.getAnimations().map(anim => anim.finished)).then(resetMenu);
+      };
+      menu.querySelector('button')!.addEventListener('click', closeMenu);
+      menu.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeMenu();
+      });
+      menu.querySelectorAll('nav a').forEach((item, index) => {
+        const show = () => photos.forEach((image, i) => image.classList.toggle('visible',i===index));
+        item.addEventListener('mouseenter', show);
+        item.addEventListener('focus', show);
+      });
+      window.addEventListener('pagehide', () => {
+        if (menu.open) resetMenu();
+      });
+      if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        document.addEventListener('pointermove', (e) => {
+          if(e.pointerType !== 'mouse') return;
+          const el = e.target as HTMLElement;
+          const parent = el.closest('dialog') || document.body;
+          if(pointer.parentNode!==parent) parent.append(pointer);
+          pointer.style.transform = 'translate3d('+e.clientX+'px,'+e.clientY+'px,0)';
+          pointer.classList.toggle('link', !!el.closest('a,button,label'));
+          pointer.classList.toggle('drag',!!el.closest('.grabbing'));
+          document.documentElement.classList.add('has-pointer');
+        });
+        const hide = () => document.documentElement.classList.remove('has-pointer');
+        document.documentElement.addEventListener('pointerleave',hide);
+        document.addEventListener('keydown',hide);
+        document.addEventListener('click',hide);
+        window.addEventListener('blur',hide);
+      }
+    </script>
+  </body>
+</html>

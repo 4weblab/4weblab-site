@@ -1,0 +1,46 @@
+---
+import HubHero from './HubHero.astro';
+import { getArticleVisual, type BlogArticle } from '../config/blog';
+
+interface Props {
+  article: BlogArticle;
+  label?: string;
+}
+
+const { article, label } = Astro.props;
+const title = article.h1Title ?? article.title;
+const shortLabels: Record<string, string> = {
+  'aruba-supersite-conviene-davvero-limiti-e-cosa-sapere': 'Aruba SuperSite',
+  'creare-sito-web-da-soli-conviene': 'Creare un sito da soli',
+  'siti-web-piattaforme-preventivi-online-conviene': 'Preventivi online',
+  'quanto-costa-un-sito-web-nel-2026': 'Costo di un sito web',
+  'sito-web-o-social-cosa-conviene-davvero-nel-2026': 'Sito web o social',
+  'sito-web-obsoleto-5-segnali-che-ti-stanno-facendo-perdere-clienti-nel-2026': 'Sito web obsoleto',
+  'siti-web-creati-con-intelligenza-artificiale': 'Siti web creati con IA',
+  'siti-web-fatti-con-ia-limiti-tecnici-seo': 'Limiti dei siti con IA',
+  'gdpr-siti-web-2026-obblighi-cookie-e-privacy': 'GDPR e siti web',
+  'perche-il-tuo-sito-non-si-trova-su-google': 'Visibilità su Google',
+};
+---
+
+<HubHero
+  parent={{ label: 'Blog', href: '/blog/' }}
+  label={label ?? shortLabels[article.slug] ?? title}
+  title={title}
+  description={article.description}
+  image={getArticleVisual(article).image}
+>
+  <p slot="meta" class="article-linear-meta">
+    <strong>{article.category}</strong> · <slot />
+  </p>
+</HubHero>
+
+<style>
+  .article-linear-meta {
+    margin: 22px 0 0;
+    color: var(--label-dark);
+    font: 500 .8125rem/1.6 var(--sans);
+    text-wrap: pretty;
+  }
+  .article-linear-meta strong { color: var(--lime); }
+</style>

@@ -4,7 +4,6 @@ import '../styles/service-copy.css';
 import SeoHead from './SeoHead.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import Breadcrumbs from './Breadcrumbs.astro';
 import ResponsiveImage from './ResponsiveImage.astro';
 import CompanyContent from './CompanyContent.astro';
 import PeriziaContent from './PeriziaContent.astro';
@@ -13,12 +12,18 @@ import ProfessionalContent from './ProfessionalContent.astro';
 import GoogleAdsContent from './GoogleAdsContent.astro';
 import copy from '../data/service-copy.json';
 import { pageMetadata } from '../config/service-metadata';
+import { companySchema } from '../config/company-schema';
 import { SITE } from '../config/site';
 
-interface Props { service: keyof typeof copy; companyDesign?: boolean; periziaDesign?: boolean; shopsDesign?: boolean; professionalDesign?: boolean; googleDesign?: boolean }
+import type { LocalCompany } from '../config/local-company';
+
+interface Props {
+  localCompany?: LocalCompany;
+  service: keyof typeof copy; companyDesign?: boolean; periziaDesign?: boolean; shopsDesign?: boolean; professionalDesign?: boolean; googleDesign?: boolean }
 const { service, companyDesign = false, periziaDesign = false, shopsDesign = false, professionalDesign = false, googleDesign = false } = Astro.props;
-const content = copy[service];
-const metadata = pageMetadata[service];
+const { localCompany } = Astro.props;
+const content = localCompany?.content ?? copy[service];
+const metadata = localCompany ?? pageMetadata[service];
 const { description } = metadata;
 const pageUrl = `${SITE.url}/${content.slug}/`;
 const { faqs } = content;
@@ -26,11 +31,22 @@ const detailsAnchor = service === 'perizia' ? 'cosa-controlliamo' : content.sect
 const settings = {
   negozi: { label: 'Siti web per negozi', theme: 'negozi', form: 'negozi', subject: 'Nuova richiesta sito web per negozio', business: 'Nome del negozio', image: '/images/negozi-mobile-search.webp', alt: 'Ricerca locale su smartphone' },
   professionisti: { label: 'Siti web per professionisti', theme: 'professionisti', form: 'professionisti', subject: 'Nuova richiesta sito web per professionisti', business: 'Professione o studio', image: '', alt: '' },
-  aziende: { label: 'Realizzazione siti web', theme: 'aziendali', form: 'aziendali', subject: 'Nuova richiesta per un sito web', business: 'Azienda, studio o attività', image: '/images/aziendali-team.webp', alt: 'Team aziendale al lavoro' },
+  aziende: { label: 'Creazione siti web', theme: 'aziendali', form: 'aziendali', subject: 'Nuova richiesta per un sito web', business: 'Azienda, studio o attività', image: '/images/aziendali-team.webp', alt: 'Team aziendale al lavoro' },
   google: { label: 'Pubblicità Google Ads', theme: 'ads', form: 'google-ads', subject: 'Nuova richiesta Google Ads', business: 'Azienda o attività', image: '/images/google-ads-method.webp', alt: 'Pianificazione di una campagna pubblicitaria' },
   perizia: { label: 'Perizia sito web', theme: 'perizia', form: 'perizia', subject: 'Nuova richiesta verifica tecnica sito web', business: '', image: '', alt: '' },
 }[service];
-const structuredData = [{ '@context': 'https://schema.org', '@graph': [
+const companyLabel = localCompany ? settings.label + ' ' + localCompany.locality : settings.label;
+const structuredData = service === 'aziende' ? companySchema(companyLabel, localCompany) : service === 'google' ? [{ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BreadcrumbList', '@id': pageUrl + '#breadcrumb', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: settings.label, item: pageUrl }] },
+  {
+    '@type': 'WebPage', '@id': pageUrl + '#webpage', name: content.h1, description, url: pageUrl,
+    inLanguage: 'it-IT', isPartOf: { '@id': SITE.url + '/#website' },
+    breadcrumb: { '@id': pageUrl + '#breadcrumb' }, mainEntity: { '@id': pageUrl + '#service' },
+    hasPart: { '@id': pageUrl + '#faq' },
+  },
+  { '@type': 'Service', '@id': `${pageUrl}#service`, name: content.h1, description, serviceType: settings.label, provider: { '@id': `${SITE.url}/#business` }, areaServed: { '@type': 'Country', name: 'Italia' }, url: pageUrl, mainEntityOfPage: { '@id': pageUrl + '#webpage' } },
+  { '@type': 'FAQPage', '@id': pageUrl + '#faq', name: content.faqTitle, inLanguage: 'it-IT', isPartOf: { '@id': pageUrl + '#webpage' }, mainEntity: faqs.map(({question, answer}) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+] }] : [{ '@context': 'https://schema.org', '@graph': [
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: settings.label, item: pageUrl }] },
   { '@type': 'Service', '@id': `${pageUrl}#service`, name: service === 'perizia' ? 'Verifica tecnica professionale del sito' : settings.label, description, serviceType: settings.label, provider: { '@id': `${SITE.url}/#business` }, areaServed: { '@type': 'Country', name: 'Italia' }, url: pageUrl, inLanguage: 'it-IT', isPartOf: { '@id': `${SITE.url}/#website` } },
   { '@type': 'FAQPage', mainEntity: faqs.map(({question, answer}) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
@@ -46,13 +62,12 @@ const successMessages = {
 ---
 <!doctype html>
 <html lang="it">
-  <head><SeoHead title={metadata.title} description={description} image={`/images/og/${content.slug}.webp`} structuredData={structuredData} /></head>
+  <head><SeoHead title={metadata.title} description={description} image={`/images/og/${copy[service].slug}.webp`} structuredData={structuredData} /></head>
   <body>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
-    <SiteHeader contactTarget={`#${content.contactId}`} />
-    <main id="contenuto" class:list={['service-page-copy', { 'company-direction': companyDesign && service === 'aziende', 'perizia-direction': periziaDesign && service === 'perizia', 'shops-direction': shopsDesign && service === 'negozi', 'professional-direction': professionalDesign && service === 'professionisti', 'google-direction': googleDesign && service === 'google' }]}>
-      <div class="breadcrumb-strip"><div class="wrap"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: settings.label }]} /></div></div>
-      {companyDesign && service === 'aziende' ? <CompanyContent content={content} /> : periziaDesign && service === 'perizia' ? <PeriziaContent content={content} /> : shopsDesign && service === 'negozi' ? <ShopsContent content={content} /> : professionalDesign && service === 'professionisti' ? <ProfessionalContent content={content} /> : googleDesign && service === 'google' ? <GoogleAdsContent content={content} /> : <>
+    <SiteHeader />
+    <main id="contenuto" class:list={['service-page-copy', { 'local-studio': !!localCompany, 'company-direction': companyDesign && service === 'aziende', 'perizia-direction': periziaDesign && service === 'perizia', 'shops-direction': shopsDesign && service === 'negozi', 'professional-direction': professionalDesign && service === 'professionisti', 'google-direction': googleDesign && service === 'google' }]}>
+      {companyDesign && service === 'aziende' ? <CompanyContent localDesign={!!localCompany} label={companyLabel} content={localCompany?.content ?? copy.aziende} estimateIntro={localCompany?.estimateIntro} /> : periziaDesign && service === 'perizia' ? <PeriziaContent content={content} /> : shopsDesign && service === 'negozi' ? <ShopsContent content={content} /> : professionalDesign && service === 'professionisti' ? <ProfessionalContent content={content} /> : googleDesign && service === 'google' ? <GoogleAdsContent label={settings.label} content={content} /> : <>
       <section class:list={[`${settings.theme}-hero`, 'copy-hero']}>
         <div class="wrap"><div class="copy-hero-content">
           <p class="hero-location">{content.eyebrow}</p>
@@ -71,10 +86,10 @@ const successMessages = {
         </div>
       </section>)}
       </>}
-      <section class="section wrap perizia-faq copy-faq"><div><h2>{content.faqTitle}</h2></div><div>{faqs.map(({question, answer}) => <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
+      <slot />
+      <section id={companyDesign ? 'faq' : undefined} class="section wrap perizia-faq copy-faq"><div><h2>{content.faqTitle}</h2></div><div>{faqs.map(({question, answer}) => <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
       <section id={content.contactId} class="contact"><div class="wrap perizia-contact copy-contact">
         <div><h2>{content.contactTitle}</h2><div set:html={content.contactHtml} /><a class="plain lime" href="https://wa.me/393514656042">{content.whatsapp}</a>
-          {googleDesign && service === 'google' && <figure class="google-contact-photo" data-visual-caption><ResponsiveImage src="/images/google-ads-direction-1/confronto-google.webp" width={1000} height={563} sizes="(max-width: 900px) calc(100vw - 40px), 34vw" alt="Scena illustrativa pubblicata da Google: una persona al computer e una consulente in conversazione." /><figcaption>Immagine illustrativa · <a href="https://business.google.com/it/ad-tools/google-ads-app/">Fonte: Google</a></figcaption></figure>}
         </div>
         <form id={`${settings.form}-form`} method="post" action="https://api.web3forms.com/submit" data-success-message={successMessages[service]}>
           <input type="hidden" name="access_key" value={SITE.web3FormsFormId} />

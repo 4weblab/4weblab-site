@@ -1,4 +1,5 @@
 ---
+import SocialPreview from './SocialPreview.astro';
 import { SITE, organizationStructuredData, sitePath, websiteStructuredData } from '../config/site';
 import { pages, local } from '../../search/manifest.mjs';
 import { documentationPath, instructions, searchPath } from '../../search/protocol.mjs';
@@ -21,7 +22,8 @@ const exposeAgentSearch = !noindex && (pages.some(({ path }) => path === canonic
 const searchOrigin = process.env.CONTEXT && process.env.CONTEXT !== 'production'
   ? process.env.DEPLOY_PRIME_URL || process.env.DEPLOY_URL || SITE.url
   : SITE.url;
-const socialImage = image ? new URL(image, SITE.url).toString() : undefined;
+const socialImage = new URL(image || '/images/og/home.webp', SITE.url).href;
+const socialAlt = imageAlt || (!image || image === '/images/og/home.webp' ? '4 Web Lab' : title);
 const baseStructuredData = noindex ? [] : [organizationStructuredData, websiteStructuredData];
 const jsonLd = [...baseStructuredData, ...structuredData];
 ---
@@ -42,19 +44,7 @@ const jsonLd = [...baseStructuredData, ...structuredData];
   <meta name="agent:method" content="GET" />
   <meta name="agent:documentation" content={new URL(documentationPath, searchOrigin).href} />
 </>}
-<meta property="og:type" content={type} />
-<meta property="og:locale" content="it_IT" />
-<meta property="og:site_name" content={SITE.name} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
-{socialImage && <meta property="og:image" content={socialImage} />}
-{socialImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
-<meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
-{socialImage && <meta name="twitter:image" content={socialImage} />}
-{socialImage && imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
+<SocialPreview {title} {description} {image} {imageAlt} {type} />
 <title>{title}</title>
 {jsonLd.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
 

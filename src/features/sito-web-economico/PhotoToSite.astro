@@ -1,0 +1,149 @@
+---
+const src = '/images/sito-web-economico/ceramiche-';
+---
+<figure class="photo-example">
+  <div class="comparison" style="--reveal: 55%">
+    <img src={src + '1320.webp'} srcset={src + '720.webp 720w, ' + src + '1320.webp 1320w'}
+      width="1320" height="880" sizes="(max-width: 880px) 94vw, (max-width: 1240px) 52vw, 646px"
+      alt="Esempio illustrativo per un laboratorio di ceramica. La stessa foto di tre ceramiche appare da sola e nella pagina di un sito." decoding="async" />
+    <div class="site-preview" aria-hidden="true">
+      <div class="sample-menu">
+        <svg viewBox="0 0 42 38" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3h18c-4 7-5 10 2 14 9 5 5 16-2 18H12c-7-2-11-13-2-18 7-4 6-7 2-14Z"/>
+          <path d="M17 3c3 7 3 12-1 16-5 4-6 10-1 16M25 3c-3 7-3 12 1 16 5 4 6 10 1 16M21 3v32"/>
+        </svg>
+        <span>Il laboratorio</span><span>Collezione</span><span>Contatti</span>
+      </div>
+      <div class="sample-type">
+        <span>Ceramiche<br /><em>artigianali</em></span>
+        <small>La collezione <b>↗</b></small>
+      </div>
+      <div class="sample-footer"><i></i><i></i><i></i></div>
+    </div>
+    <div class="divider" aria-hidden="true">
+      <span><svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <path d="m9 4-6 6 6 6m10-12 6 6-6 6" />
+      </svg></span>
+    </div>
+    <input type="range" min="0" max="100" value="55" aria-label="Confronta la foto e il sito di esempio" aria-valuetext="Sito al 55%" />
+  </div>
+  <figcaption>
+    <button type="button" data-value="0">Foto originale</button>
+    <span>Trascina per confrontare</span>
+    <button type="button" data-value="100">Sito web</button>
+  </figcaption>
+</figure>
+
+<script>
+  const example = document.querySelector<HTMLElement>('.photo-example');
+  const stage = example?.querySelector<HTMLElement>('.comparison');
+  const slider = example?.querySelector('input');
+  if (example && stage && slider) {
+    function show(value: string) {
+      stage!.style.setProperty('--reveal', value + '%');
+      slider!.setAttribute('aria-valuetext', 'Sito al ' + value + '%');
+    }
+    const change = () => {
+      stage.classList.remove('animating');
+      show(slider.value);
+    };
+    slider.addEventListener('input', change);
+    example.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+        slider.value = button.dataset.value!;
+        stage.classList.add('animating');
+        show(slider.value);
+      });
+    });
+    change();
+  }
+</script>
+
+<style>
+  .photo-example { margin: 0; min-width: 0; }
+  .comparison {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    aspect-ratio: 1.43;
+    color: #fff9eb;
+    background: #754325;
+    border-radius: clamp(14px, 1.6vw, 24px);
+    overflow: hidden;
+    box-shadow: 0 24px 48px -26px #4b291852;
+  }
+  .comparison img, .site-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .site-preview {
+    clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+    background: linear-gradient(90deg, #281406c4, #2b150a5c 44%, #26150808 75%), linear-gradient(#2c180e66, transparent 40%);
+  }
+  .sample-menu { display: flex; align-items: center; gap: 4cqw; margin: 0 6cqw; border-bottom: 1px solid #fff9eb80; padding-block: 4cqw; font-size: 2cqw; }
+  .sample-menu svg { width: 6cqw; margin-right: auto; }
+  .sample-type { position: absolute; left: 6cqw; top: 33%; }
+  .sample-type > span { font: 600 8.6cqw/1.04 var(--serif); letter-spacing: -.055em; }
+  .sample-type small {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 24cqw;
+    margin-top: 5.2cqw;
+    padding: 1.5cqw 2.4cqw;
+    border: 1px solid #fff9eb;
+    border-radius: 100px;
+    font: 500 2.1cqw/1.2 var(--sans);
+  }
+  .sample-footer { position: absolute; bottom: 5cqw; left: 6cqw; display: flex; gap: 1cqw; }
+  .sample-footer i { width: 3.5cqw; height: 2px; background: #fff9eb60; }
+  .sample-footer i:first-child { width: 8cqw; background: #fff9eb; }
+  .divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--reveal);
+    width: 2px;
+    transform: translateX(-50%);
+    background: white;
+  }
+  .divider span {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(38px, 9.5cqw, 56px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--ink);
+    box-shadow: 0 3px 14px #2b1d1b40;
+  }
+  .divider svg { width: 50%; }
+  .comparison input {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    opacity: 0;
+  }
+  .comparison:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 4px; }
+  figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; }
+  figcaption span { font-size: 14px; color: var(--muted); }
+  figcaption button { cursor: pointer; min-height: 44px; border: 0; background: none; padding: 0; color: var(--ink); font: 600 15px var(--sans); }
+  figcaption button:hover { text-decoration: underline; text-underline-offset: .3em; }
+  @media (max-width: 470px) {
+    figcaption { padding-top: 4px; }
+    figcaption span { font-size: 12px; text-align: center; }
+    figcaption button { flex-shrink: 0; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .animating .site-preview { transition: clip-path .75s var(--ease-out); }
+    .animating .divider { transition: left .75s var(--ease-out); }
+    .divider span { transition: scale .28s var(--ease-out); transform-origin: 0 0; }
+    .comparison:has(input:active) .divider span { scale: .88; }
+  }
+</style>

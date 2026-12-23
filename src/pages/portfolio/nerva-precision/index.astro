@@ -1,0 +1,109 @@
+---
+import Shell from '../../../features/nerva/Shell.astro';
+import Icon from '../../../features/nerva/Icon.astro';
+import Hub from '../../../features/nerva/Hub.astro';
+import {parts,base,photo} from '../../../features/nerva/catalogo';
+import '../../../features/nerva/home.css';
+---
+<Shell page="" title="Meccanica di precisione a Padova" description="NERVA Precision, officina meccanica dimostrativa. Componenti a disegno per automotive, aerospazio e motorsport.">
+  <section class="hero dark" aria-labelledby="titolo">
+    <div class="wrap showcase">
+      <div class="pitch">
+        <span class="kicker">Lavorazioni CNC · Padova, Italia</span>
+        <h1 id="titolo">Meccanica di<br/>precisione<span>.</span></h1>
+        <p>Realizziamo componenti su disegno per automotive, aerospazio e motorsport. Dal primo prototipo alle piccole serie.</p>
+        <div class="actions">
+          <a class="button" href={base+'lavorazioni/'}>Le lavorazioni <Icon/></a>
+          <a class="explore" href="#mozzo-3d"><Icon name="box" size={23}/> Esplora in 3D</a>
+        </div>
+      </div>
+      <div class="display" role="group" aria-label="Componenti lavorati">
+        <svg class="dial" aria-hidden="true" viewBox="0 0 640 640" fill="none" stroke="currentColor">
+          <circle cx="320" cy="320" r="297" opacity=".46"/>
+          <circle cx="320" cy="320" r="309" pathLength="360" stroke-width="6" stroke-dasharray=".16 1.84"/>
+          <circle cx="320" cy="320" r="312" pathLength="360" stroke-width="12" stroke-dasharray=".18 14.82"/>
+          <path d="M320 7v24m0 578v24M7 320h24m578 0h24" stroke="#548eff" stroke-width="2"/>
+        </svg>
+        {parts.map((part,i)=><div class:list={['sample',part.id,{'active':!i}]} aria-hidden={i!==0} inert={i!==0}>
+          <img width="1536" height="1024" alt={part.name+' in '+part.material.toLowerCase()} src={photo(part.id)} fetchpriority={i===0?'high':'low'}/>
+          <button class="pin" aria-expanded="false" aria-label={'Dettaglio. '+part.feature} aria-controls={'note-'+i}><Icon name="plus" size={21}/></button>
+          <div class="note" id={'note-'+i} hidden>
+            <strong>{part.feature}</strong>
+            <p>{part.detail}</p>
+          </div>
+        </div>)}
+      </div>
+    </div>
+    <div class="wrap belt">
+      <a class="scroll" href="#officina"><Icon name="down" size={19}/> Scorri</a>
+      <div class="counter" aria-hidden="true"><b>01</b><i></i>03</div>
+      <div class="legend" aria-live="polite" aria-atomic="true">
+        {parts.map((part,i)=><div hidden={i!==0}>
+          <strong>{part.name}</strong>
+          <span>{part.material} <i>/</i> Ø {part.size} mm</span>
+        </div>)}
+      </div>
+      <div class="arrows">
+        <button aria-label="Componente precedente"><Icon/></button>
+        <button aria-label="Componente successivo"><Icon/></button>
+      </div>
+    </div>
+  </section>
+  <section id="officina" class="wrap split">
+    <img src={photo('officina')} width="1536" height="1024" alt="Un tecnico al centro di lavoro nel reparto di fresatura" loading="lazy"/>
+    <div>
+      <span class="kicker">Dentro NERVA</span>
+      <h2>Prima di accendere le macchine.</h2>
+      <p>In officina a Padova il lavoro comincia con un confronto tra chi ha disegnato il pezzo e chi lo porterà in macchina. Quali superfici andranno a contatto? Dove serve più spazio per l’utensile?</p>
+      <p>Su un mozzo da gara contano i grammi. Su una girante, la forma di ogni pala. Partiamo dalla funzione del pezzo per decidere come lavorarlo e dove misurarlo.</p>
+      <a class="textlink" href={base+'settori/'}>I settori e i componenti <Icon/></a>
+    </div>
+  </section>
+  <Hub/>
+  <section class="wrap split">
+    <div>
+      <span class="kicker">Sala metrologica</span>
+      <h2>La misura che conta.</h2>
+      <p>Un foro di pochi centesimi più stretto può impedire il montaggio. Scegliamo insieme le quote da controllare e riportiamo i risultati sul verbale che accompagna la fornitura.</p>
+      <a class="textlink" href={base+'qualita/'}>Leggi un rapporto di controllo <Icon/></a>
+    </div>
+    <img src={photo('misura')} alt="Tastatore a rubino sulla superficie di una flangia" width="1536" height="1024" loading="lazy"/>
+  </section>
+</Shell>
+<script>
+  const samples = [...document.querySelectorAll<HTMLElement>('.sample')];
+  const labels = document.querySelectorAll<HTMLElement>('.legend > div');
+  const stage = document.querySelector<HTMLElement>('.display')!;
+  const counter = document.querySelector<HTMLElement>('.counter')!;
+  let active=0;
+  function setNote(open:boolean){
+    const sample=samples[active];
+    sample.querySelector('button')!.setAttribute('aria-expanded',String(open));
+    sample.querySelector<HTMLElement>('.note')!.hidden=!open;
+  }
+  function change(step:number){
+    setNote(false);
+    active=(active+step+samples.length)%samples.length;
+    samples.forEach((s,i)=>{
+      s.classList.toggle('active',i===active);
+      s.inert=i!==active;
+      s.setAttribute('aria-hidden',String(i!==active));
+      labels[i].hidden=i!==active;
+    });
+    counter.querySelector('b')!.textContent='0'+(active+1);
+    counter.style.setProperty('--pos',String(active));
+    stage.style.setProperty('--angle',active*42+'deg');
+  }
+  document.querySelectorAll('.arrows button').forEach((arrow,i)=>arrow.addEventListener('click',()=>change(i?1:-1)));
+  stage.querySelectorAll('.pin').forEach(pin=>pin.addEventListener('click',()=>setNote(pin.getAttribute('aria-expanded')!=='true')));
+  document.addEventListener('click',e=>{if(!(e.target as Element).closest('.note,.pin'))setNote(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setNote(false)});
+  let start:Touch|undefined;
+  stage.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:undefined},{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*1.5) change(dx<0?1:-1);
+    start=undefined;
+  });
+</script>
