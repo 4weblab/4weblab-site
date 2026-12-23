@@ -15,6 +15,11 @@ const cases = [
     expected: 'Realizziamo siti per aziende e PMI, studi professionali e negozi.',
   },
   {
+    path: '/chi-siamo/',
+    query: 'Chi ha fondato 4 Web Lab?',
+    expected: 'Ho fondato 4 Web Lab a Legnaro, in provincia di Padova.',
+  },
+  {
     path: '/software-su-misura/',
     query: 'Software su misura per gestire le commesse tra ufficio e reparto come Clarity',
     expected: 'Clarity, un gestionale per collegare ufficio e produzione',
@@ -73,9 +78,26 @@ for (const { path, query, expected } of cases) {
   });
 }
 
+test('Studio questions point to the relevant About section', async () => {
+  const $ = load(await getHtml('/chi-siamo/'));
+  for (const [query, fragment, excerpt] of [
+    ['Chi è Carlo Fullin?', 'carlo', 'Ho fondato 4 Web Lab'],
+    ['Storia di 4 Web Lab', 'storia', 'Visual Basic'],
+    ['Quando è nata 4 Web Lab?', 'nome', 'All’inizio del 2026 ho aperto 4 Web Lab.'],
+    ['Cosa significa il nome 4 Web Lab?', 'nome', 'Siamo noi quattro.'],
+    ['Come lavora 4 Web Lab?', 'con-chi-lavoro', 'coinvolgo professionisti esterni'],
+    ['Chi è Bob?', 'con-chi-lavoro', 'un’intelligenza artificiale'],
+  ]) {
+    const response = await request(searchUrl(query));
+    const first = (await response.text()).split(/^## /m)[1] ?? '';
+    assert.ok(first.includes(canonicalOrigin + '/chi-siamo/#' + fragment + ')'), query);
+    assert.ok(first.includes(excerpt) && $('#' + fragment).text().includes(excerpt), query);
+  }
+});
+
 test('Corpus, documentation and HTTP boundaries', async () => {
   const stored = Object.values(artifact.serialized.storedFields);
-  assert.deepEqual(new Set(stored.map(({ kind }) => kind)), new Set(['home', 'service', 'portfolio', 'local']));
+  assert.deepEqual(new Set(stored.map(({ kind }) => kind)), new Set(['home', 'service', 'portfolio', 'local', 'about']));
   assert.ok(stored.every(({ url }) => !/\/(?:blog\/|faq(?:[-/]))/.test(new URL(url).pathname)));
 
   for (const path of ['/blog/', '/faq/']) {
@@ -146,6 +168,7 @@ test('Service searches return the matching offer and exclude unrelated cities an
 test('llms.txt links and commercial details match the published HTML and search excerpts', async () => {
   const file = preview ? await (await fetch(preview + '/llms.txt')).text() : await readFile('dist/llms.txt', 'utf8');
   assert.match(file, /^# 4 Web Lab/);
+  assert.ok(file.includes('[Chi siamo](' + canonicalOrigin + '/chi-siamo/)'));
   assert.doesNotMatch(file, /{{|undefined|NaN|rb-snc\.it|elitrainer\.it/);
   for (const [, href] of file.matchAll(/\]\(([^)]+)\)/g)) {
     const { origin, pathname, hash } = new URL(href);

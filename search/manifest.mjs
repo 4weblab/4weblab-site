@@ -12,6 +12,17 @@ export const pages = [
     extraBlocks: '.board-top strong, .test-perizia-notes > span, .local-strip a',
   },
   {
+    path: '/chi-siamo/',
+    kind: 'about',
+    sectionAliases: {
+      carlo: ['chi siamo', 'fondatore', 'Carlo Fullin', 'sede dello studio', 'dove ha sede', 'dove si trova'],
+      storia: ['storia', 'storia dello studio', 'percorso di Carlo', 'primo computer', 'programmatore CNC'],
+      nome: ['anno di fondazione', 'quando è nata', 'quando è stata fondata', 'apertura dello studio', 'cosa significa il nome', 'cosa rappresenta il 4'],
+      'con-chi-lavoro': ['come lavora', 'collaboratori di Carlo', 'come usa l’IA', 'assistente IA'],
+    },
+    extraBlocks: '.closing blockquote',
+  },
+  {
     path: '/creazione-siti-web/',
     kind: 'service',
     aliases: ['creazione siti web', 'realizzazione siti web', 'sviluppo siti web', 'siti web aziendali', 'sito web per aziende', 'sito web per PMI', 'siti web per negozi', 'sito web per negozi', 'sito per attività locale', 'sito per negozio fisico', 'siti web per professionisti', 'sito web per professionisti', 'sito per libero professionista', 'sito per studio professionale'],

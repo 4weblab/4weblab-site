@@ -3,6 +3,7 @@ import { source as googleBusinessProfile } from '../data/home-reviews.json';
 export const SITE = {
   name: '4 Web Lab',
   legalName: '4 Web Lab di Fullin Carlo',
+  foundingDate: '2026',
   url: 'https://4weblab.it',
   description:
     '4 Web Lab è uno studio di soluzioni digitali con sede a Legnaro (Padova). Realizza siti web e software su misura per aziende, PMI, professionisti e negozi di Padova e Provincia.',
@@ -20,12 +21,25 @@ export const sitePath = (path = '/') => {
   return `${SITE.url}${normalizedPath}${suffix}`;
 };
 
+export const founder = {
+  '@type': 'Person',
+  '@id': sitePath('/chi-siamo/#carlo'),
+  name: 'Carlo Fullin',
+  jobTitle: 'Fondatore',
+  url: sitePath('/chi-siamo/'),
+  image: sitePath('/images/chi-siamo/carlo.webp'),
+  sameAs: 'https://www.linkedin.com/in/carlo-fullin-6aa6b73b7/',
+  worksFor: { '@id': sitePath('/#business') },
+  knowsAbout: ['Sviluppo di siti web', 'Software su misura', 'Programmazione CNC', 'Visual Basic'],
+};
+
 export const organizationStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${sitePath('/')}#business`,
   name: SITE.name,
   legalName: SITE.legalName,
+  foundingDate: SITE.foundingDate,
   url: sitePath('/'),
   logo: {
     '@type': 'ImageObject',
@@ -44,11 +58,7 @@ export const organizationStructuredData = {
     addressRegion: 'PD',
     addressCountry: 'IT',
   },
-  founder: {
-    '@type': 'Person',
-    name: 'Carlo Fullin',
-    sameAs: 'https://www.linkedin.com/in/carlo-fullin-6aa6b73b7/',
-  },
+  founder,
   areaServed: [
     { '@type': 'City', name: 'Padova' },
     { '@type': 'AdministrativeArea', name: 'Provincia di Padova' },

@@ -1,0 +1,173 @@
+---
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, founder, sitePath } from '../config/site';
+
+const title = 'Chi siamo | La storia di 4 Web Lab Padova';
+const description = 'Sono Carlo, fondatore di 4 Web Lab a Legnaro, in provincia di Padova. Ti racconto come sono passato dalle macchine CNC ai siti web e al software su misura.';
+const url = sitePath('/chi-siamo/');
+const image = '/images/og/chi-siamo.webp';
+const imageAlt = 'Ciao, sono Carlo. La storia di 4 Web Lab, con il ritratto del fondatore.';
+const structuredData = [
+  {
+    '@context': 'https://schema.org', '@type': 'AboutPage', name: title, url, description, inLanguage: 'it-IT',
+    '@id': url + '#webpage',
+    isPartOf: { '@id': sitePath('/#website') },
+    mainEntity: { '@id': sitePath('/#business') },
+    author: { '@id': founder['@id'] },
+    about: [{ '@id': sitePath('/#business') }, { '@id': founder['@id'] }],
+    primaryImageOfPage: { '@type': 'ImageObject', url: founder.image, width: 1122, height: 1402 },
+    breadcrumb: { '@id': url + '#breadcrumb' },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Chi siamo', item: url },
+    ],
+  },
+];
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <SeoHead {title} {description} {image} {imageAlt} {structuredData} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <SiteHeader />
+    <main id="contenuto">
+      <section id="carlo" class="opening">
+        <div class="wrap split">
+          <div>
+            <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Chi siamo' }]} />
+            <h1>Ciao, sono <em>Carlo.</em></h1>
+            <p>Ho fondato 4 Web Lab a Legnaro, in provincia di Padova. Se mi chiami per parlarmi della tua azienda, sono io che ti rispondo. E probabilmente ti farò un sacco di domande.</p>
+            <a class="story-link" href="#storia"><span aria-hidden="true">↓</span> Ti racconto come sono arrivato qui</a>
+          </div>
+          <figure class="portrait">
+            <img src="/images/chi-siamo/carlo.webp" alt="Carlo, fondatore di 4 Web Lab" width="1122" height="1402" fetchpriority="high" />
+          </figure>
+        </div>
+      </section>
+      <section class="wrap history space" id="storia">
+        <div class="memory">
+          <div class="computer" aria-hidden="true">
+            <div class="glass">C:\&gt;<i>_</i></div>
+            <div class="switch"></div>
+          </div>
+          <div class="base" aria-hidden="true"></div>
+        </div>
+        <div class="prose">
+          <h2>È cominciato tutto con un <em>cursore.</em></h2>
+          <p>Avevo nove anni. A casa di mio papà, che insegnava in un istituto professionale di Padova, c’era un PC IBM. Sullo schermo, dopo la scritta <code>C:\&gt;</code>, lampeggiava un trattino basso. Io ero lì a fissarlo. È stato un colpo di fulmine.</p>
+          <p>Nel 1998 ho scritto il mio primo programma in Visual Basic. Era un’agenda per uso personale. A ripensarci, la cosa di cui andavo più fiero era la ricerca. Oggi trovare un nome in un’agenda sembra scontato. Scrivere da zero il programma che lo trova è un altro paio di maniche!</p>
+          <p>Nei miei primi anni di lavoro aiutavo mio papà a riparare i computer dei privati. Ci occupavamo sia dei componenti sia dei programmi. Poi sono passato all’industria, dove mi sono specializzato nella programmazione di macchine a controllo numerico, le CNC.</p>
+        </div>
+      </section>
+      <section id="nome" class="name-band">
+        <div class="wrap space">
+          <div class="origin">
+            <h2>Perché si chiama <em>4 Web Lab?</em></h2>
+            <div class="prose">
+              <p>A metà del 2025 ho cominciato a pensare a un’attività tutta mia. Quell’autunno ho perso il conto delle volte in cui mi sono detto «Lo faccio» e, poco dopo, «Lascia perdere». Avevo paura che andasse male.</p>
+              <p>Con il sostegno della mia famiglia quella paura si è ridimensionata quel tanto che bastava per decidermi. All’inizio del 2026 ho aperto 4 Web Lab.</p>
+            </div>
+          </div>
+          <dl>
+            <div><dt>4</dt><dd>Siamo noi quattro. Mia moglie, i nostri due figli e io. Volevo che la mia famiglia fosse nel nome dello studio.</dd></div>
+            <div><dt>Web</dt><dd>Mi piaceva l’idea di una rete di servizi. Un sito, una campagna su Google e un gestionale possono lavorare insieme.</dd></div>
+            <div><dt>Lab</dt><dd>Quando lavoro mi sento un po’ uno scienziato pazzo nel suo laboratorio. E qui, lo ammetto, mi diverto parecchio.</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="con-chi-lavoro" class="wrap work split space">
+        <figure class="desk">
+          <img src="/images/chi-siamo/carlo-ufficio.webp" alt="Carlo saluta dalla scrivania di 4 Web Lab" width="1448" height="1086" loading="lazy" decoding="async" />
+        </figure>
+        <div class="prose">
+          <h2>Con chi lavoro <em>oggi</em></h2>
+          <p>Seguo personalmente il tuo progetto, dal primo incontro allo sviluppo delle parti tecniche più complesse. Quando serve una competenza specifica, coinvolgo professionisti esterni, per esempio per la grafica del sito o la scrittura dei testi.</p>
+          <p>Ho anche un assistente che chiamo Bob. È un’intelligenza artificiale e mi dà una mano a mettere in ordine le idee, a definire le regole di un programma e a preparare le prime bozze.</p>
+          <p>Per anni avrei voluto avere più tempo per conoscere il lavoro di ogni cliente. Oggi una parte delle ore che risparmio così la passo proprio a fare quelle domande di cui ti parlavo all’inizio.</p>
+        </div>
+      </section>
+      <section class="wrap closing space">
+        <blockquote>“Se per raggiungere il tuo obiettivo basta spendere <em>la metà</em> di quello che avevi previsto, sono il primo a dirtelo.”</blockquote>
+        <p>Se un giorno parlerai di me a un altro imprenditore, mi piacerebbe che gli raccontassi quanto mi sono interessato alla tua attività e cosa ho fatto per aiutarti.</p>
+        <p>In fondo, di quel ragazzino di nove anni seduto davanti al computer di suo padre mi è rimasta la stessa, insaziabile curiosità.</p>
+        <p class="invitation"><strong>Adesso sono curioso di conoscere la tua storia.</strong></p>
+        <a class="button" href="/contatti/">Raccontami di cosa ti occupi <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  main { --space: clamp(72px, 9vw, 138px); }
+  .space { padding-block: var(--space); }
+  .split, .history, .origin { display: grid; align-items: center; grid-template-columns: 1.12fr 1fr; gap: clamp(32px, 7vw, 112px); }
+  .opening, .name-band { background: var(--ink); color: white; }
+  .opening { padding: calc(var(--header-height) + clamp(40px, 5vw, 82px)) 0 clamp(58px, 6vw, 105px); }
+  h1 { margin: 0; font: 600 clamp(60px, 7.6vw, 106px)/1.07 var(--serif); letter-spacing: -.055em; }
+  h1 em, .name-band h2 em { display:block; background: none; color: var(--lime); padding: 0; }
+  .opening p { margin: 32px 0 42px; max-width: 46ch; font: 400 clamp(18px, 1.55vw, 21px)/1.6 var(--sans); color: #d7dfeb; }
+  .story-link { display:inline-flex; align-items:center; gap:14px; color:white; text-decoration:none; font-size:16px; }
+  .story-link span { display:grid; place-items:center; flex:none; width:42px; height:42px; font-size:22px; color:var(--lime); border:1px solid; border-radius:50%; transition:transform .35s ease; }
+  .story-link:hover span { transform:translateY(4px); }
+  figure { margin:0; position:relative; }
+  .portrait { width:92%; max-width:445px; justify-self:center; aspect-ratio:4/5; transform:rotate(2deg); }
+  .portrait::before { content:''; position:absolute; inset:0; border:1px solid #ffffff59; transform:rotate(-6deg); }
+  figure img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; overflow:hidden; }
+  h2, blockquote { font:600 clamp(38px, 4.3vw, 66px)/1.09 var(--serif); letter-spacing:-.04em; text-wrap:balance; }
+  .prose p, .closing p, dd { font:400 clamp(17px,1.35vw,19px)/1.7 var(--sans); margin:1.1em 0 0; }
+  .prose p:first-child { margin:0; }
+  .history { grid-template-columns:.82fr 1.18fr; align-items:start; }
+  .memory { position:sticky; top:calc(var(--header-height) + 60px); width:83%; max-width:355px; margin:4% auto; }
+  .computer,.base { border:1px solid #aca694; background:linear-gradient(125deg,#ebe8db,#c9c4b4); box-shadow:inset 4px 4px 3px #fff9,inset -4px -4px 4px #817f724a; }
+  .computer { padding:8% 8% 12%; position:relative; border-radius:5%; }
+  .glass { aspect-ratio:1.4; background:repeating-linear-gradient(#ffffff08 0 1px, transparent 1px 3px), radial-gradient(#223a32,#0c1918); border-radius:8%; border:6px solid #534e46; box-shadow:0 2px 2px white,inset 0 0 26px #000b; color:var(--lime); font:clamp(22px,2.4vw,36px) var(--mono); padding:8%; text-shadow:0 0 8px #d7f54a66; }
+  .glass i { font-style:normal; }
+  .switch { position:absolute; right:10%; bottom:6%; width:8%; height:4%; background:#4d5348; border-left:5px solid var(--lime); }
+  .base { margin:2% -6% 0; height:clamp(44px,5vw,70px); border-radius:5px; box-shadow:0 18px 22px -12px #101a2d59; display:flex; align-items:center; justify-content:space-between; padding-inline:6%; }
+  .base::before,.base::after { content:''; width:35%; height:48%; background:repeating-linear-gradient(90deg,#736d60 0 2px,transparent 2px 5px); }
+  .base::after { background:#151922; border:7px solid #4d4a43; box-sizing:border-box; }
+  .origin { align-items:start; grid-template-columns: .82fr 1.18fr; }
+  .name-band p,dd { color:#d7dfeb; }
+  dl { display:grid; grid-template-columns:repeat(3,1fr); gap:6%; margin:clamp(50px,7vw,96px) 0 0; }
+  dl div { border-top:1px solid var(--dark-line); padding-top:24px; }
+  dt { color:var(--lime); font:italic 600 clamp(64px,7.8vw,114px)/1 var(--serif); letter-spacing:-.06em; }
+  .desk { aspect-ratio:4/3; }
+  .closing { text-align:center; border-top:1px solid var(--line); }
+  .closing blockquote { max-width:26ch; margin:auto; overflow-wrap:break-word; }
+  .closing p { max-width:56ch; margin:20px auto 0; text-wrap:pretty; }
+  .closing blockquote + p { margin-top:32px; }
+  .closing .invitation { margin:28px auto 36px; text-wrap:balance; }
+  .closing a { display:inline-flex; gap:18px; }
+  @keyframes blink { 50% {opacity:0} }
+  @keyframes enter { from {opacity:0; translate:0 18px} }
+  @media (prefers-reduced-motion:no-preference) {
+    .glass i { animation:blink 1.2s steps(1) infinite; }
+    .opening .split > * { animation:enter .8s var(--ease-out) backwards; }
+    .portrait { animation-delay:.1s; }
+  }
+  @media(max-width:820px) {
+    .split,.origin,.history,dl { grid-template-columns:1fr; gap:36px; }
+    .portrait { max-width:370px; }
+    .memory { position:static; width:66%; max-width:270px; margin:0 auto 12px; }
+    .opening p { margin:22px 0; }
+    .story-link { font-size:14px; }
+    h1 { font-size:clamp(46px,13.3vw,78px); }
+    .name-band h2 em { display:inline-block; }
+    dl div { display:grid; grid-template-columns:27% 1fr; gap:4%; }
+    dt { font-size:clamp(36px,10vw,62px); }
+    dd { margin:0; }
+  }
+</style>

@@ -219,7 +219,8 @@ for (const page of [...pages, ...localPages]) {
       kind: page.kind,
       position,
       location: page.location ?? '',
-      aliases: [...(page.aliases ?? []), page.location ?? ''].filter(Boolean).join(' | '),
+      aliases: [...(page.aliases ?? []), ...(page.sectionAliases?.[fragment] ?? []), page.location ?? '']
+        .filter(Boolean).join(' | '),
       description: position === 0 ? description : '',
       heading: passage.heading,
       topic: passage.topic,

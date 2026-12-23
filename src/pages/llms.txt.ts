@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { load } from 'cheerio';
 import base from '../data/llms-base.txt?raw';
-import { SITE } from '../config/site';
+import { SITE, founder } from '../config/site';
 import { getArticle, getArticleSeoTitle } from '../config/blog';
 import { adsBudget, companyHostingPrice, landingDelivery, landingHosting, serviceCopy } from '../config/commercial';
 import { conditions } from '../features/sito-web-economico/faq-data';
@@ -29,6 +29,7 @@ export const GET: APIRoute = () => {
   });
   const values: Record<string, string> = {
     name: SITE.name, description: SITE.description, origin: SITE.url,
+    founder: founder.name, foundingDate: SITE.foundingDate,
     email: SITE.email, phone: SITE.telephone, help: documentationPath,
     companyHosting: companyHostingPrice, ownership: serviceCopy.aziende.ownership,
     plans: conditions.prices + ' ' + conditions.delivery, economyHosting: conditions.hosting,

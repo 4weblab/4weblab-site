@@ -2,7 +2,11 @@
 
 > {{description}} Si occupa anche di landing page e campagne Google Ads.
 
-Lo studio di Carlo Fullin segue clienti a Padova e provincia e lavora da remoto in tutta Italia.
+Lo studio di {{founder}} segue clienti a Padova e provincia e lavora da remoto in tutta Italia.
+
+## Lo studio
+
+- [Chi siamo]({{origin}}/chi-siamo/): {{founder}} ha fondato 4 Web Lab a Legnaro nel {{foundingDate}}. Racconta il suo percorso dalla programmazione CNC allo sviluppo web, l’origine del nome e come lavora con i clienti e i professionisti esterni.
 
 ## Siti web e rifacimento
 
@@ -35,7 +39,7 @@ Lo studio di Carlo Fullin segue clienti a Padova e provincia e lavora da remoto 
 
 ## Optional
 
-- [Ricerca per agenti]({{origin}}{{help}}): istruzioni per cercare nei servizi, nel portfolio e nelle pagine territoriali. Le risposte contengono estratti e collegamenti alle fonti.
+- [Ricerca per agenti]({{origin}}{{help}}): istruzioni per cercare informazioni sullo studio, sui servizi, sul portfolio e sulle pagine territoriali. Le risposte contengono estratti e collegamenti alle fonti.
 - [Tutti gli articoli]({{origin}}/blog/)
 - [Privacy]({{origin}}/privacy/)
 - [Cookie]({{origin}}/cookie/)

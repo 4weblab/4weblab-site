@@ -55,6 +55,9 @@ nav { display: flex; gap: 26px; }
 }
 .site-header .brand { justify-self: start; }
 .header-nav { align-items: center; justify-self: center; gap: 52px; white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1024px) {
+  .header-nav { gap: clamp(30px, calc(18vw - 133px), 52px); }
+}
 .site-header .header-actions { justify-self: end; }
 .site-header .top-cta { white-space: nowrap; }
 .header-nav > a[aria-current] { color: var(--lime); }
@@ -149,7 +152,7 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 /* Regola editoriale condivisa: su fondo chiaro l'enfasi è navy su evidenziatore lime;
    i contenitori scuri la riportano al solo lime per mantenere il contrasto. */
 .hero em { color: var(--lime); }
-h2 em { display: inline-block; max-width: 100%; margin-top: 0.14em; padding: 0.015em 0.12em 0.08em; color: var(--ink); background: var(--lime); line-height: 0.9; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+h2 em, .closing blockquote em { display: inline-block; max-width: 100%; margin-top: 0.14em; padding: 0.015em 0.12em 0.08em; color: var(--ink); background: var(--lime); line-height: 0.9; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 /* Tutte le fasce scure dichiarano l'enfasi direttamente in lime: nessun
    evidenziatore, così contrasto e convenzione visiva restano coerenti. */
 .lead { max-width: 34rem; margin: 30px 0; color: #d7dfeb; }

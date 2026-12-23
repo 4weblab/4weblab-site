@@ -73,6 +73,7 @@ export function loadSearch(serialized, locations) {
     const allTerms = [...new Set(tokenize(withoutBrand).map(processTerm).filter(Boolean))];
     const topicTerms = allTerms.filter((term) => !locationTokens.has(term));
     const searchTerms = topicTerms.length ? topicTerms : allTerms;
+    const topic = searchTerms.join(' ');
     const hosting = searchTerms.includes('hosting') || searchTerms.includes('dominio');
     const delivery = searchTerms.some(term => ['giorni', 'tempo', 'consegna'].includes(term));
     const plan = withoutBrand.match(/\b(\d+)\s+pagin[ae]\b/)?.[1];
@@ -116,7 +117,11 @@ export function loadSearch(serialized, locations) {
 
       const knownLocalTopic = localMatch && requestedTopic && hit.topic === requestedTopic;
       if (knownLocalTopic && passageMatches >= Math.min(2, searchTerms.length)) rank *= 5;
-      if (['service', 'portfolio'].includes(hit.kind) && hit.aliases.split(' | ').some((alias) =>
+      if (hit.kind === 'about' && topic && hit.aliases.split(' | ').some(alias =>
+        tokenize(alias).map(processTerm).filter(Boolean).join(' ') === topic)) {
+        // An exact section name is stronger than the same words in a different excerpt.
+        rank *= 4;
+      } else if (['service', 'portfolio', 'about'].includes(hit.kind) && hit.aliases.split(' | ').some((alias) =>
         tokenize(alias).length > 1 && includesPhrase(tokens, tokenize(alias)))) {
         rank *= 1.3;
       }

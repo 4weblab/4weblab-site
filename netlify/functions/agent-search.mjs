@@ -38,7 +38,7 @@ function documentation() {
   return [
     '# 4 Web Lab Agent Search',
     '',
-    'Search covers the homepage, services, portfolio and service-area pages. It returns excerpts and links to the source pages. Portfolio projects are fictional demos.',
+    'Search covers the homepage, studio history, founder, services, portfolio and service-area pages. It returns excerpts and links to the source pages. Portfolio projects are fictional demos.',
     '',
     '- GET ' + searchPath + '?q={query}',
     '',
