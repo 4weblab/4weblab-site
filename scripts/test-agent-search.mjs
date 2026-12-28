@@ -20,6 +20,11 @@ const cases = [
     expected: 'Ho fondato 4 Web Lab a Legnaro, in provincia di Padova.',
   },
   {
+    path: '/preventivo-sito-web/',
+    query: 'preventivo sito web online',
+    expected: 'Come calcoliamo il preventivo del sito web?',
+  },
+  {
     path: '/software-su-misura/',
     query: 'Software su misura per gestire le commesse tra ufficio e reparto come Clarity',
     expected: 'Clarity, un gestionale per collegare ufficio e produzione',
@@ -162,6 +167,25 @@ test('Service searches return the matching offer and exclude unrelated cities an
     if (query.startsWith('tempi')) assert.match(first, /giorni/, query);
     if (!query.includes('Padova')) assert.doesNotMatch(text, /\/creazione-siti-web-[a-z-]+\//);
     assert.doesNotMatch(text, /\/portfolio\//);
+  }
+});
+
+test('Quotes with optional services point to the full price table, not a base package', async () => {
+  const file = preview ? await (await fetch(preview + '/llms.txt')).text() : await readFile('dist/llms.txt', 'utf8');
+  assert.ok(file.includes('](' + canonicalOrigin + '/preventivo-sito-web/)'));
+  const $ = load(await getHtml('/preventivo-sito-web/'));
+  const schema = $('script[type="application/ld+json"]').toArray().map(node => $(node).text()).join(' ');
+  for (const [query, price] of [
+    ['preventivo sito web economico 3 pagine con logo', '49,90 €'],
+    ['costo sito web economico 3 pagine testi e immagini', '125 € per 3 pagine'],
+    ['quanto costa un sito web su misura 3 pagine', '990 €'],
+    ['identità di brand', '299,90 €'],
+  ]) {
+    const first = (await (await request(searchUrl(query))).text()).split(/^## /m)[1] ?? '';
+    assert.ok(first.includes(canonicalOrigin + '/preventivo-sito-web/#prezzi'), query + '\n' + first);
+    for (const source of [file, schema, $('#prezzi').text(), first]) {
+      assert.ok(source.replace(/\s+/g, ' ').includes(price), query + ' — ' + price);
+    }
   }
 });
 

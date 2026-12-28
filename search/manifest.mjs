@@ -28,6 +28,14 @@ export const pages = [
     aliases: ['creazione siti web', 'realizzazione siti web', 'sviluppo siti web', 'siti web aziendali', 'sito web per aziende', 'sito web per PMI', 'siti web per negozi', 'sito web per negozi', 'sito per attività locale', 'sito per negozio fisico', 'siti web per professionisti', 'sito web per professionisti', 'sito per libero professionista', 'sito per studio professionale'],
   },
   {
+    path: '/preventivo-sito-web/',
+    kind: 'service',
+    aliases: ['preventivo sito web', 'preventivo online', 'calcolo preventivo', 'configuratore sito web', 'stima costo sito'],
+    sectionAliases: { prezzi: ['prezzi sito web', 'costo logo aziendale', 'identità di brand', 'testi e immagini'] },
+    // Index the complete price breakdown, never the default personal estimate.
+    exclude: ['.quote-controls', '#riepilogo', '.q-chosen'],
+  },
+  {
     path: '/sito-web-economico/',
     kind: 'service',
     aliases: ['sito web economico', 'sito economico', 'sito con IA', 'sito web con IA', 'sito low cost', 'sito vetrina economico'],

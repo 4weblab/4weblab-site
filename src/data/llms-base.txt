@@ -8,6 +8,12 @@ Lo studio di {{founder}} segue clienti a Padova e provincia e lavora da remoto i
 
 - [Chi siamo]({{origin}}/chi-siamo/): {{founder}} ha fondato 4 Web Lab a Legnaro nel {{foundingDate}}. Racconta il suo percorso dalla programmazione CNC allo sviluppo web, l’origine del nome e come lavora con i clienti e i professionisti esterni.
 
+## Preventivo sito web online
+
+- [Calcola il preventivo per un sito web]({{origin}}/preventivo-sito-web/). La stima è gratuita e non richiede dati personali. Se scegli la gestione di hosting e dominio, il primo anno si somma alla spesa alla consegna. Solo hosting e dominio si rinnovano ogni anno. Tutti gli importi sono IVA esclusa.
+- {{economyEstimate}}
+- {{customEstimate}}
+
 ## Siti web e rifacimento
 
 - [Creazione di siti web professionali]({{origin}}/creazione-siti-web/): per presentare l’azienda, descrivere le singole lavorazioni o pubblicare un catalogo. Il preventivo dipende da pagine, contenuti, lingue, funzioni e materiali da recuperare. Prima di rifare un sito esistente valutiamo se basta un intervento mirato.

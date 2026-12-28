@@ -1,0 +1,229 @@
+---
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HubHero from '../components/HubHero.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE, sitePath } from '../config/site';
+import { prices } from '../features/preventivo/prices';
+import { hostingTerms, offerSummary } from '../features/preventivo/terms';
+import { estimate, money, independent } from '../features/preventivo/estimate';
+import '../features/preventivo/quote.css';
+
+const title = 'Preventivo sito web online | Quanto costa un sito web nel 2027 | 4 Web Lab';
+const description = 'Calcolo preventivo online gratuito per sito web. Scegli pagine, contenuti e hosting. Contatto senza impegno per preventivo definitivo.';
+const label = 'Preventivo sito web';
+const url = sitePath(Astro.url.pathname);
+const image = '/images/blog/covers/blog-costo-sito.webp';
+const imageAlt = 'Calcolatrice e tre colonne di altezza crescente su una scrivania.';
+const structuredData = [{
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, inLanguage: 'it-IT',
+      isPartOf: { '@id': sitePath('/#website') }, breadcrumb: { '@id': url + '#breadcrumb' },
+      primaryImageOfPage: { '@type': 'ImageObject', url: sitePath(image) },
+      mainEntity: { '@id': url + '#service' },
+      about: (['economy', 'custom'] as const).map(type => ({
+        '@type': 'Service', name: prices[type].name, description: offerSummary(type),
+        provider: { '@id': sitePath('/#business') },
+      })),
+    },
+    {
+      '@type': 'Service', '@id': url + '#service', url,
+      name: 'Preventivo online per un sito web economico o su misura',
+      serviceType: 'Stima dei costi di realizzazione di un sito web',
+      description: 'Calcolo gratuito della spesa indicativa per pagine, testi, immagini, logo o identità di brand. ' + hostingTerms,
+      provider: { '@id': sitePath('/#business') },
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: sitePath('/') },
+        { '@type': 'ListItem', position: 2, name: label, item: url },
+      ],
+    },
+  ],
+}];
+const first = estimate(prices, 'economy', 1, false, false, false);
+const { economy, custom } = prices;
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <SeoHead {title} {description} {image} {imageAlt} {structuredData} />
+    <meta property="og:image:type" content="image/webp" />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <SiteHeader />
+    <main id="contenuto">
+      <HubHero {label} {image} mobileImage="/images/blog/covers/blog-costo-sito-800.webp"
+        position="67% 50%" title="Quanto costa il tuo sito web?" emphasis="sito web?"
+        description="Scegli tra un sito economico e uno su misura. Vedi subito quanto spenderesti alla consegna e quanto pagheresti ogni anno per hosting e dominio. Puoi fare tutte le prove che vuoi, senza lasciare i tuoi dati."
+        action={{ href: '#configuratore', label: 'Calcola il preventivo gratuito ↓' }} />
+
+      <section class="quote wrap" id="configuratore" aria-labelledby="quote-title" data-prices={JSON.stringify(prices)}>
+        <div class="quote-options">
+          <h2 id="quote-title">Configura il tuo sito web</h2>
+          <p>La stima si aggiorna a ogni scelta. Tutti gli importi sono IVA esclusa.</p>
+          <noscript><p>Per aggiornare la stima attiva JavaScript. Puoi anche <a href="#prezzi">confrontare i prezzi</a> o <a href="/contatti/">contattarci</a>.</p></noscript>
+          <div class="quote-controls">
+            <fieldset>
+              <legend><span>01</span> Che tipo di sito ti serve?</legend>
+              <div class="q-grid q-types">
+                {Object.entries(prices).map(([key, offer]) => (
+                  <label>
+                    <input type="radio" name="kind" value={key} checked={key === 'economy'} />
+                    <svg aria-hidden="true" viewBox="0 0 52 46" width="50" height="44" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none">
+                      <rect x="2" y="5" width="42" height="33" rx="3" /><path d="M2 14h42M7 10h2m2 0h2m2 0h2" />
+                      {key === 'economy' ? <>
+                        <path d="M8 20h15v12H8z" fill="var(--lime)"/><path d="M27 21h11m-11 5h11m-11 5h7"/>
+                      </> : <>
+                        <path d="M8 21h17M8 26h10"/><path fill="var(--lime)" d="m23 35 19-19 6 6-19 19-8 2z"/><path d="m38 20 6 6M23 35l6 6"/>
+                      </>}
+                    </svg>
+                    <strong>{offer.name}</strong>
+                    <span>{key === 'economy' ? 'Per presentare la tua attività in una, tre o cinque pagine. L’IA ci aiuta nello sviluppo, noi verifichiamo il risultato.' : 'Progettiamo struttura e grafica per la tua attività. Vedi la proposta grafica e una versione navigabile prima del lancio.'}</span>
+                    <b>Da {money(offer.plans[0].price)}</b>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend><span>02</span> Quante pagine vuoi?</legend>
+              <div class="q-grid q-pages">
+                {custom.plans.map((plan, i) => (
+                  <label hidden={!economy.plans[i]}>
+                    <input type="radio" name="pages" value={plan.pages} checked={i === 0} disabled={!economy.plans[i]} />
+                    <strong>{plan.label}</strong>
+                    <span>{money(economy.plans[i]?.price ?? null)}</span>
+                  </label>
+                ))}
+              </div>
+              <p id="pages-help">{first.plan.text}</p>
+            </fieldset>
+
+            <fieldset>
+              <legend><span>03</span> Hai già testi e immagini?</legend>
+              <div class="q-grid">
+                <label>
+                  <input type="radio" name="materials" value="ready" checked />
+                  <strong>Sì, li fornisco io</strong><span>Nessun supplemento</span>
+                </label>
+                <label>
+                  <input type="radio" name="materials" value="prepare" />
+                  <strong>Li prepara 4 Web Lab</strong><span id="extra">+ circa {money(first.plan.materials)}</span>
+                </label>
+              </div>
+              <p id="materials-help">Puoi inviarci i testi e le immagini per ciascuna pagina. Li inseriamo nella struttura che abbiamo concordato.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend><span>04</span><strong id="brand-question">{economy.brand.question}</strong></legend>
+              <div class="q-grid">
+                <label>
+                  <input type="radio" name="branding" value="no-brand" checked />
+                  <strong>No, grazie</strong><span>Nessun supplemento</span>
+                </label>
+                <label>
+                  <input type="radio" name="branding" value="brand" />
+                  <strong id="brand-name">{economy.brand.name}</strong>
+                  <span id="brand-rate">+ {money(economy.brand.price)} una tantum</span>
+                </label>
+              </div>
+              <p id="brand-help">{economy.brand.description}</p>
+            </fieldset>
+
+            <fieldset>
+              <legend><span>05</span> Chi gestisce hosting e dominio?</legend>
+              <p class="q-explain">Il <strong>dominio</strong> è l’indirizzo che digiti per visitare il sito, per esempio 4weblab.it. L’<strong>hosting</strong> è lo spazio in cui sono salvati pagine, testi e immagini, così chiunque può consultarli online.</p>
+              <div class="q-grid">
+                <label>
+                  <input type="radio" name="hosting" value="own" checked />
+                  <strong>In autonomia</strong><span>Con il tuo fornitore</span>
+                </label>
+                <label>
+                  <input type="radio" name="hosting" value="managed" />
+                  <strong>4 Web Lab</strong><span id="rate">{money(economy.annual)} all’anno</span>
+                </label>
+              </div>
+              <p id="hosting-help">{independent}</p>
+            </fieldset>
+            <a class="quote-bar" href="#riepilogo">
+              <span>Stima IVA esclusa <b data-total>{first.total}</b></span>
+              <strong>Riepilogo ↓</strong>
+            </a>
+          </div>
+        </div>
+
+        <section class="quote-card" id="riepilogo" aria-labelledby="summary-title" tabindex="-1">
+          <div class="q-art" aria-hidden="true">
+            <div class="q-fan">
+              {['riva-2','arco-1','duna-3','argilla-3','arco-3'].map((photo, i) => (
+                <div class="q-window" style={`--slot:${[0,-1,1,-2,2][i]};--depth:${Math.ceil(i / 2)}`}>
+                  <div><i></i><i></i><i></i></div>
+                  <img src={`/portfolio/aida-interiors/${photo}.webp`} width="192" height="96" fetchpriority="low" alt="" />
+                  <span>{['AÏDA','Studio','Progetti','Interni','Contatti'][i]}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="q-receipt">
+            <h2 id="summary-title">Il tuo preventivo</h2>
+            <dl>{first.lines.map(([detail, amount]) => <div><dt>{detail}</dt><dd>{amount}</dd></div>)}</dl>
+            <h3>Sempre inclusi</h3>
+            <ul>{economy.included.map(item => <li>{item}</li>)}</ul>
+            <div class="q-totals" role="status" aria-atomic="true">
+              <div>Stima alla consegna <strong data-total>{first.total}</strong></div>
+              <div>Dopo il primo anno <b id="renewal">{first.renewal}</b></div>
+              <small>Importi IVA esclusa</small>
+            </div>
+            <a class="button" href="#richiesta">Richiedi un contatto gratuito ↓</a>
+          </div>
+        </section>
+
+        <details id="prezzi">
+          <summary>Come calcoliamo il preventivo del sito web?</summary>
+          <p>Il prezzo di partenza dipende dal tipo di sito e dal numero di pagine. Ecco le cifre indicative per il 2027 se ci fornisci testi e immagini, IVA esclusa.</p>
+          <table>
+            <thead><tr><th>Pagine</th><th>Economico</th><th>Su misura</th></tr></thead>
+            <tbody>{economy.plans.map((plan, i) => <tr><th scope="row">{plan.pages}</th><td>{money(plan.price)}</td><td>{money(custom.plans[i].price)}</td></tr>)}</tbody>
+          </table>
+          <p>{offerSummary('economy', false)}</p>
+          <p>{offerSummary('custom', false)}</p>
+          <p>{hostingTerms}</p>
+        </details>
+      </section>
+      <section class="contact q-contact" id="richiesta" aria-labelledby="contact-title">
+        <div class="wrap">
+          <div>
+            <h2 id="contact-title">Richiedi un preventivo <em>gratuito e senza impegno</em></h2>
+            <p>Riceveremo la configurazione che hai scelto insieme ai tuoi recapiti. Ti ricontatteremo per verificare i dettagli prima di preparare il preventivo definitivo.</p>
+            <p class="q-chosen"><strong id="chosen">{first.site}</strong><br />Stima alla consegna · <span data-total>{first.total}</span> IVA esclusa</p>
+            <a href="#configuratore">Modifica le scelte ↑</a>
+          </div>
+          <form id="quote-form" method="post" action="https://api.web3forms.com/submit">
+            <input type="hidden" name="access_key" value={SITE.web3FormsFormId} />
+            <input type="hidden" name="subject" value="Richiesta di preventivo sito web – Configuratore" />
+            <input type="hidden" name="from_name" value="4 Web Lab – Preventivo sito web" />
+            <input type="hidden" name="source_page" value="preventivo-sito-web" />
+            <input type="hidden" name="message" value={first.message} />
+            <label>Nome *<input name="name" autocomplete="name" required pattern=".*\S.*" /></label>
+            <label>Email *<input name="email" type="email" autocomplete="email" required /></label>
+            <label>Telefono *<input name="phone" type="tel" autocomplete="tel" required pattern="\+?(?:[\s.\(\)\-]*[0-9]){6,15}[\s\)]*" /></label>
+            <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+            <p class="privacy">Useremo i tuoi dati solo per rispondere alla richiesta. Leggi l’<a href="/privacy/">informativa sulla privacy</a>.</p>
+            <button type="submit" class="button" disabled>Richiedi un contatto gratuito →</button>
+            <p class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+    <script>
+      import '../features/preventivo/configurator';
+    </script>
+  </body>
+</html>

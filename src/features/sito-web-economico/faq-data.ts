@@ -6,7 +6,7 @@ const [singlePage] = packages;
 export const conditions = {
   prices: `La realizzazione costa ${packagePrices}. Paghi una sola volta, IVA esclusa. Se vuoi affidare a noi hosting e dominio, il servizio annuale è facoltativo e si paga a parte.`,
   hosting: `Hosting e dominio gestiti costano ${managedHostingPrice} + IVA all’anno per tutti e tre i pacchetti. Il dominio resta intestato a te e l’assistenza per i problemi tecnici legati al funzionamento del sito è inclusa. Puoi anche gestire hosting e dominio in autonomia con il tuo fornitore, senza il nostro servizio di gestione tecnica.`,
-  delivery: `I tempi di consegna sono ${deliveryTimes}. Per partire ci servono foto, testi e informazioni sulla tua attività. Tutti i pacchetti includono una revisione prima del lancio.`,
+  delivery: `I tempi di consegna sono ${deliveryTimes}. Per partire ci servono informazioni sulla tua attività. Puoi fornire testi e immagini oppure affidarci la preparazione con un supplemento. Tutti i pacchetti includono una revisione prima del lancio.`,
 };
 
 export const groups = [

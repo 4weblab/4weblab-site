@@ -5,6 +5,7 @@ import { SITE, founder } from '../config/site';
 import { getArticle, getArticleSeoTitle } from '../config/blog';
 import { adsBudget, companyHostingPrice, landingDelivery, landingHosting, serviceCopy } from '../config/commercial';
 import { conditions } from '../features/sito-web-economico/faq-data';
+import { offerSummary } from '../features/preventivo/terms';
 import { documentationPath } from '../../search/protocol.mjs';
 
 export const prerender = true;
@@ -33,6 +34,7 @@ export const GET: APIRoute = () => {
     email: SITE.email, phone: SITE.telephone, help: documentationPath,
     companyHosting: companyHostingPrice, ownership: serviceCopy.aziende.ownership,
     plans: conditions.prices + ' ' + conditions.delivery, economyHosting: conditions.hosting,
+    economyEstimate: offerSummary('economy'), customEstimate: offerSummary('custom'),
     delivery: landingDelivery, landingHosting, budget: adsBudget,
     setup: adsParagraph('avvio-google-ads', 'first'),
     report: adsParagraph('gestione-google-ads', 'last'),

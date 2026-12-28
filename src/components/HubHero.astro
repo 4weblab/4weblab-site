@@ -10,6 +10,7 @@ interface Props {
   emphasis?: string;
   description?: string;
   image: string;
+  mobileImage?: string;
   position?: string;
   action?: Link;
   secondary?: Link;
@@ -17,7 +18,7 @@ interface Props {
 
 const {
   label, parent, title, titleId = 'titolo-pagina', emphasis, description,
-  image, position = '50% 50%', action, secondary,
+  image, mobileImage, position = '50% 50%', action, secondary,
 } = Astro.props;
 const items = [{ label: 'Home', href: '/' }, ...(parent ? [parent] : []), { label }];
 const start = emphasis ? title.indexOf(emphasis) : -1;
@@ -25,7 +26,14 @@ const start = emphasis ? title.indexOf(emphasis) : -1;
 
 <section class="hub-hero" aria-labelledby={titleId}>
   <div class="hub-hero-art">
-    <img class="hub-hero-image" src={image} alt="" style={{ objectPosition: position }} fetchpriority="high" decoding="async" />
+    {mobileImage ? (
+      <picture>
+        <source media="(max-width: 700px)" srcset={mobileImage} />
+        <img class="hub-hero-image" src={image} alt="" style={{ objectPosition: position }} fetchpriority="high" decoding="async" />
+      </picture>
+    ) : (
+      <img class="hub-hero-image" src={image} alt="" style={{ objectPosition: position }} fetchpriority="high" decoding="async" />
+    )}
   </div>
   <div class="hub-hero-inner">
     <div class="hub-hero-copy">

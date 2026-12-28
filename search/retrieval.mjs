@@ -77,8 +77,16 @@ export function loadSearch(serialized, locations) {
     const hosting = searchTerms.includes('hosting') || searchTerms.includes('dominio');
     const delivery = searchTerms.some(term => ['giorni', 'tempo', 'consegna'].includes(term));
     const plan = withoutBrand.match(/\b(\d+)\s+pagin[ae]\b/)?.[1];
+    // The per-page cards belong to the economy offer only. For a custom
+    // quote or extras, prefer the estimator with both sets of prices.
+    const quote = searchTerms.includes('sito') && !hosting && !delivery &&
+      !/\b(landing|software|gestionale)\b/.test(withoutBrand) && (
+        /\b(preventivo|configuratore|stima|logo|palette|brand)\b/.test(withoutBrand) ||
+        (/\bsu misura\b/.test(withoutBrand) && (plan || searchTerms.includes('costo'))) ||
+        (plan && /\b(testi|immagini)\b/.test(withoutBrand))
+      );
     const context = hosting || delivery || searchTerms.includes('costo') || plan;
-    const offer = !context ? '' :
+    const offer = quote ? '/preventivo-sito-web/' : !context ? '' :
       searchTerms.includes('landing') ? '/realizzazione-landing-page/' :
       /\b(economic[oi]|ia|low cost)\b/.test(withoutBrand) ? '/sito-web-economico/' :
       /\b(su misura|aziendal[ei]|professional[ei])\b/.test(withoutBrand) && (hosting || searchTerms.includes('sito')) ? '/creazione-siti-web/' : '';
@@ -107,7 +115,7 @@ export function loadSearch(serialized, locations) {
       const titleMatches = searchTerms.filter((term) => title.has(term)).length / searchTerms.length;
       let rank = hit.score * coverage * (1 + passageCoverage * 0.85 + titleMatches * 0.12);
       if (offer && hit.url.endsWith(offer)) rank *= 3;
-      if (plan && !hosting && hit.content.startsWith(plan + ' pagin') && hit.content.includes('€')) rank *= 6;
+      if (plan && !hosting && !quote && hit.content.startsWith(plan + ' pagin') && hit.content.includes('€')) rank *= 6;
       // Prefer excerpts that actually answer the question over incidental mentions.
       if (hosting) {
         if (!passage.has('hosting') && !passage.has('dominio')) rank *= 0.08;

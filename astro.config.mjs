@@ -14,6 +14,8 @@ const november23UpdatedPages = new Set([
 const pageDates = new Map([
   ['/', '2026-12-23'],
   ['/chi-siamo/', '2026-12-23'],
+  ['/preventivo-sito-web/', '2026-12-28'],
+  ['/sito-web-economico/', '2026-12-28'],
   ['/creazione-siti-web/', '2026-12-23'],
   ['/realizzazioni-portfolio/', '2026-12-23'],
   ['/blog/', '2026-12-02'],
