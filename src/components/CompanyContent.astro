@@ -3,6 +3,7 @@ import HubHero from './HubHero.astro';
 import copyData from '../data/service-copy.json';
 import CompanyStructure from './CompanyStructure.astro';
 import CompanyPageMap from './CompanyPageMap.astro';
+import WebsiteQuoteCta from './WebsiteQuoteCta.astro';
 
 interface Props { label: string; content: typeof copyData.aziende; estimateIntro?: string; localDesign?: boolean }
 const { label, content, estimateIntro, localDesign = false } = Astro.props;
@@ -90,3 +91,5 @@ const [question, answer] = redesign.title.split('? ');
     </div>
   </div>
 </section>
+
+<WebsiteQuoteCta business />

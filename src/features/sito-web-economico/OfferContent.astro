@@ -3,6 +3,7 @@ import { SITE } from '../../config/site';
 import PhotoToSite from './PhotoToSite.astro';
 import Plans from './Plans.astro';
 import HostingGlobe from './HostingGlobe.astro';
+import WebsiteQuoteCta from '../../components/WebsiteQuoteCta.astro';
 import { deliveryTimes, managedHostingPrice, packages } from './offer';
 import { groups } from './faq-data';
 import { canonical } from './schema';
@@ -83,6 +84,8 @@ const related = [
       </div>
     </div>
   </section>
+
+  <WebsiteQuoteCta />
 
   <section id="come-funziona" class="eco-space wrap eco-method">
     <h2>Come creiamo e verifichiamo il tuo sito con l’IA</h2>
