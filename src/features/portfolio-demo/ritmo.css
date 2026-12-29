@@ -52,7 +52,7 @@ progress::-moz-progress-bar {
   background: white;
   border: 1px solid var(--line);
   border-radius: 15px;
-  box-shadow: 0 3px 6px #14304305;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
   overflow: hidden;
 }
 .toolbar {
@@ -206,8 +206,7 @@ progress::-moz-progress-bar {
 }
 .job:hover {
   box-shadow:
-    0 0 0 1px var(--edge),
-    0 4px 10px #12334613;
+    0 0 0 1px var(--edge), 2px 4px 16px rgba(0, 0, 0, .16);
 }
 .over {
   box-shadow: inset 0 0 0 2px var(--accent);

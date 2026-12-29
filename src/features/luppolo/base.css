@@ -27,14 +27,14 @@ h1,h2,h3{font:400 1em/.94 var(--loud);text-transform:uppercase;letter-spacing:-.
 h2{font-size:clamp(54px,6.1vw,114px)}
 p{font-size:clamp(17px,1.28vw,23px);line-height:1.55;max-width:45ch;text-wrap:pretty}
 .tag{display:inline-flex;align-items:center;gap:12px;font:400 clamp(15px,1.16vw,22px)/1.22 var(--narrow);text-transform:uppercase;letter-spacing:.055em}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:1.15em;padding:1em 1.55em;border:var(--line);border-radius:100px;background:var(--gold);color:var(--ink);box-shadow:4px 5px var(--ink);font:700 clamp(17px,1.3vw,24px)/1.1 DM,sans-serif;letter-spacing:-.035em;transition:transform .32s var(--kick),box-shadow .3s}
-.cta.dark{background:var(--ink);color:var(--paper);box-shadow:4px 5px var(--red)}
-.cta:active{transform:translate(3px,4px);box-shadow:1px 1px var(--ink)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:1.15em;padding:1em 1.55em;border:var(--line);border-radius:100px;background:var(--gold);color:var(--ink);box-shadow:2px 4px 12px rgba(0, 0, 0, .08);font:700 clamp(17px,1.3vw,24px)/1.1 DM,sans-serif;letter-spacing:-.035em;transition:transform .32s var(--kick),box-shadow .3s}
+.cta.dark{background:var(--ink);color:var(--paper);box-shadow:2px 4px 12px rgba(0, 0, 0, .08)}
+.cta:active{transform:translate(3px,4px);box-shadow:2px 4px 12px rgba(0, 0, 0, .08)}
 .arrow{flex:none;width:1.5em;height:auto}
 .skip{position:fixed;top:-150px;background:white;font-size:18px;padding:12px;z-index:99}
 .skip:focus{top:0}
 header{position:fixed;z-index:20;top:clamp(14px,1.7vw,34px);inset-inline:var(--side)}
-.top{height:var(--nav);display:grid;align-items:center;background:var(--paper);border:var(--line);border-radius:100px;box-shadow:3px 4px var(--ink);position:relative}
+.top{height:var(--nav);display:grid;align-items:center;background:var(--paper);border:var(--line);border-radius:100px;box-shadow:2px 4px 12px rgba(0, 0, 0, .08);position:relative}
 .mark{display:inline-flex;align-items:center;justify-content:center;font:400 clamp(25px,2.1vw,38px)/.8 var(--loud);letter-spacing:-.025em;transform:rotate(-5deg);white-space:nowrap;gap:.12em;text-align:center;padding-top:.28em;color:var(--ink)}
 .mark small{font-size:.77em}
 .mark img{width:2.1em;transform:rotate(-3deg) translateY(-.19em)}
@@ -50,11 +50,11 @@ header{position:fixed;z-index:20;top:clamp(14px,1.7vw,34px);inset-inline:var(--s
 footer{padding:3vw var(--side);border-top:var(--line);display:flex;align-items:center;justify-content:space-between;gap:22px}
 footer p{font-size:clamp(14px,1vw,20px)}
 footer a:last-child{border:2px solid;border-radius:50%;padding:12px;transform:rotate(-90deg)}
-.snap{border:var(--line);border-radius:24px;overflow:hidden;box-shadow:7px 8px var(--ink);transform:rotate(-3deg);background:var(--paper)}
+.snap{border:var(--line);border-radius:24px;overflow:hidden;box-shadow:2px 4px 12px rgba(0, 0, 0, .08);transform:rotate(-3deg);background:var(--paper)}
 .snap>img{width:100%;object-fit:cover}
 @media(hover:hover){
- .cta:hover{transform:translate(-1px,-4px) rotate(-2deg);box-shadow:5px 8px var(--ink)}
- .cta.dark:hover{box-shadow:5px 8px var(--red)}
+ .cta:hover{transform:translate(-1px,-4px) rotate(-2deg);box-shadow:2px 4px 16px rgba(0, 0, 0, .16)}
+ .cta.dark:hover{box-shadow:2px 4px 16px rgba(0, 0, 0, .16)}
  .top nav a:hover,.top .logo:hover{transform:rotate(-3deg) scale(1.07)}
 }
 @media(max-width:1100px){
@@ -84,7 +84,7 @@ footer a:last-child{border:2px solid;border-radius:50%;padding:12px;transform:ro
  footer{display:grid;grid-template-columns:1fr auto;justify-items:start;padding-block:40px;gap:12px}
  footer p{grid-column:1}
  footer a:last-child{grid-area:1/2}
- .cta{font-size:16px;padding:.93em 1.35em;box-shadow:3px 4px var(--ink)}
+ .cta{font-size:16px;padding:.93em 1.35em;box-shadow:2px 4px 12px rgba(0, 0, 0, .08)}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}

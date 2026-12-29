@@ -205,7 +205,7 @@ dialog {
   background: var(--paper);
   color: var(--ink);
   border: none;
-  box-shadow: 0 12px 80px #10243136;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
   padding: 28px;
   width: min(92%, 430px);
   border-radius: 16px;
@@ -228,7 +228,7 @@ dialog::backdrop {
   background: var(--ink);
   color: white;
   padding: 13px 20px;
-  box-shadow: 0 7px 30px #18283a22;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
   width: max-content;
   max-width: 92%;
   text-align: center;

@@ -45,7 +45,7 @@
   left: 18%;
   top: 10%;
   width: 64%;
-  filter: drop-shadow(0 14px 18px #15315b22);
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, .08));
 }
 .google-search-lines { position: absolute; inset: 51% 30% 33% 24%; }
 .google-search-lines span {
@@ -64,7 +64,7 @@
   width: 35%;
   top: 1%;
   left: 0;
-  filter: drop-shadow(4px 14px 10px #0f244334);
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, .08));
 }
 .google-direction .google-search .google-pin { top: 62%; left: 68%; width: 31%; }
 
@@ -111,7 +111,7 @@
 .google-direction .google-activity img {
   width: clamp(6.75rem, 9.5vw, 8.75rem);
   margin-left: -.55rem;
-  filter: drop-shadow(0 13px 12px #040b1e6b);
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, .08));
 }
 .google-inclusions strong {
   display: block;
@@ -144,7 +144,7 @@
 }
 .google-direction .google-budget .google-split { grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr); }
 .google-budget-title { display: flex; align-items: center; gap: 1.5rem; }
-.google-direction .google-budget-title img { width: 32%; filter: drop-shadow(0 14px 10px #223a6f2b); }
+.google-direction .google-budget-title img { width: 32%; filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, .08)); }
 .google-direction .google-budget h3 { font-size: clamp(1.8rem, 2.48vw, 2.42rem); margin: 0; }
 
 /* Gestione mensile e report */
@@ -199,7 +199,7 @@
   width: 83%;
   border-radius: 3.4% / 3.6%;
   background: white;
-  box-shadow: 0 2px 5px #0e24421a, 0 21px 38px -13px #12244454;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
   transform: rotate(-5deg);
   overflow: hidden;
 }
@@ -228,7 +228,7 @@
   background: white;
   transform: rotate(8deg);
   border-radius: 16% / 8%;
-  box-shadow: 0 0 0 4px #0e1420, 0 0 0 6px #9ca3af, 1px 2px 0 6px #0e1420, 0 24px 30px -5px #0e22465e;
+  box-shadow: 0 0 0 4px #0e1420, 0 0 0 6px #9ca3af, 1px 2px 0 6px #0e1420, 2px 4px 12px rgba(0, 0, 0, .08);
 }
 .google-landing-phone::before {
   content: "";
@@ -293,7 +293,7 @@
   border: 1px solid #ffffff2b;
   border-radius: 1.2rem;
   background: #192944;
-  box-shadow: 0 18px 48px #03081436;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
 }
 .google-direction .copy-contact form > label {
   min-width: 0;
@@ -377,7 +377,7 @@
   .google-budget-title { gap: 1rem; }
   .google-direction .google-budget h3 { font-size: clamp(1.62rem,6.65vw,2rem); }
   .google-direction .google-management-notes { padding-left: 1rem; margin-top: 2.35rem; }
-  .google-direction .google-landing-phone { box-shadow: 0 0 0 2px #0e1420, 0 0 0 3px #9ca3af, 1px 2px 0 3px #0e1420, 0 18px 20px -5px #0e22465e; }
+  .google-direction .google-landing-phone { box-shadow: 0 0 0 2px #0e1420, 0 0 0 3px #9ca3af, 1px 2px 0 3px #0e1420, 2px 4px 12px rgba(0, 0, 0, .08); }
   .google-direction .copy-faq summary { gap: .75rem; }
   .google-direction .copy-faq details p { padding-right: .25rem; }
   .google-direction .copy-contact form { grid-template-columns: 1fr; padding: 1.5rem 1.05rem; }
@@ -403,7 +403,7 @@
   .google-inclusions li:nth-child(even):hover img { transform: translateY(-7px) rotate(-8deg); }
   .google-landing-figure:hover .google-landing-browser { transform: rotate(-1deg); }
   .google-landing-figure:hover .google-landing-phone { transform: rotate(3deg) translateY(-8%); }
-  .google-setup-notes .button:hover, .google-direction .copy-contact .button:hover { transform: translateY(-3px); box-shadow: 0 8px 22px #03081440; }
+  .google-setup-notes .button:hover, .google-direction .copy-contact .button:hover { transform: translateY(-3px); box-shadow: 2px 4px 16px rgba(0, 0, 0, .16); }
 }
 @keyframes ads-search {
   from { transform: translate(-12%, 15%) rotate(-18deg); }

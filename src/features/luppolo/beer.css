@@ -17,18 +17,18 @@ html:has(#details[open]){overflow:hidden}
 @keyframes reveal{from{background:transparent}}
 #details::backdrop{background:#17120e55}
 .detail-body{min-height:100%;position:relative;display:grid;grid-template-columns:48% 46%;gap:6%;align-items:center;padding:clamp(72px,6.6vw,120px) var(--side) 4vw}
-.close{z-index:3;position:fixed;top:24px;right:var(--side);border:2px solid;background:var(--paper);display:flex;align-items:center;gap:12px;padding:8px 18px;font-weight:700;border-radius:28px;box-shadow:3px 3px}
+.close{z-index:3;position:fixed;top:24px;right:var(--side);border:2px solid;background:var(--paper);display:flex;align-items:center;gap:12px;padding:8px 18px;font-weight:700;border-radius:28px;box-shadow:2px 4px 12px rgba(0, 0, 0, .08)}
 .close span{font-size:29px;line-height:1}
 .bottle-view{position:relative;isolation:isolate;height:min(75dvh,58vw,950px);min-height:480px}
 .bottle-view::before{inset:-12% 0;background:radial-gradient(#160f0c63 1.3px,transparent 1.5px) 1px 2px/8px 8px;mask-image:radial-gradient(closest-side,black 10%,transparent)}
 .bottle-view::after{content:'';position:absolute;inset:13% -5%;z-index:-1;background:var(--paper);clip-path:polygon(32% 26%,50% 1%,54% 26%,89% 2%,72% 33%,100% 36%,85% 50%,100% 69%,69% 65%,93% 97%,52% 78%,44% 100%,30% 73%,1% 94%,15% 66%,0% 40%,24% 40%,11% 1%)}
-.spin{height:88%;aspect-ratio:564/2148;position:absolute;left:20%;top:0;cursor:grab;touch-action:none;filter:drop-shadow(.8vw 1.2vw .65vw #381c1a4d);z-index:2}
+.spin{height:88%;aspect-ratio:564/2148;position:absolute;left:20%;top:0;cursor:grab;touch-action:none;filter:drop-shadow(2px 4px 6px rgba(0, 0, 0, .08));z-index:2}
 .spin:active{cursor:grabbing}
 .spin img,.spin canvas{height:100%;width:100%;position:absolute;inset:0;pointer-events:none}
 .spin:has(canvas:not([hidden])) img{visibility:hidden}
 #rotate{font:700 clamp(15px,1.2vw,22px) DM,sans-serif;position:absolute;bottom:0;left:32%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:8px;padding:9px}
 .actor{position:absolute;top:13%;right:2%;width:46%;text-align:center}
-.actor p{font-size:clamp(15px,1.26vw,22px);font-weight:700;line-height:1.23;background:white;border:var(--line);border-radius:50%;padding:14% 10%;transform:rotate(6deg);box-shadow:2px 3px}
+.actor p{font-size:clamp(15px,1.26vw,22px);font-weight:700;line-height:1.23;background:white;border:var(--line);border-radius:50%;padding:14% 10%;transform:rotate(6deg);box-shadow:2px 4px 12px rgba(0, 0, 0, .08)}
 .actor p::after{content:'';position:absolute;left:27%;bottom:-10%;background:white;width:1em;height:1em;transform:skew(-20deg) rotate(45deg);border-bottom:var(--line);border-right:var(--line)}
 .actor img{width:100%;margin-top:16%;animation:act 2.4s infinite ease-in-out;transform-origin:50% 90%}
 @keyframes act{0%,55%,100%{transform:none}68%{transform:translateY(-8%) rotate(9deg)}80%{transform:rotate(-6deg)}}

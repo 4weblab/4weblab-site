@@ -81,7 +81,7 @@
   background: var(--ink);
   border-radius: 20px;
   overflow: clip;
-  box-shadow: 0 16px 30px -18px #101a2d70;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
 }
 .q-art {
   position: relative;
@@ -97,7 +97,7 @@
   position: absolute;
   inset: 0;
   background: #efece6;
-  box-shadow: 0 9px 16px #07142466;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
   border-radius: 6px;
   border: 1px solid white;
   overflow: hidden;
@@ -176,7 +176,7 @@
     margin-left: max(0px, 100px - (100vw - 100%) / 2);
     background: var(--ink); color: white; text-decoration: none; border-radius: 12px;
     padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
-    box-shadow: 0 4px 20px #101a2d42;
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
     font-size: .8125rem; line-height: 1.4;
   }
   .quote-bar.is-visible, .quote-bar:focus { visibility: visible; }

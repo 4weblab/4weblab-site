@@ -35,7 +35,7 @@
   aspect-ratio: .51;
   border: .87cqw solid #141414;
   border-radius: 4cqw;
-  box-shadow: 0 0 0 .22cqw #bdb8ae, 0 0 0 .43cqw #33312e, -1cqw 2.4cqw 5cqw #180f0a70;
+  box-shadow: 0 0 0 .22cqw #bdb8ae, 0 0 0 .43cqw #33312e, 2px 4px 12px rgba(0, 0, 0, .08);
   overflow: hidden;
   background: #44311d;
   color: #fff;
@@ -175,7 +175,7 @@
 .related-services > div { display: flex; flex-direction: column; }
 .service-print { overflow: hidden; border-radius: 18px; aspect-ratio: 1.55; margin-bottom: 28px; background: #cedae1; }
 .service-print img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.related-services > div:last-child img { object-fit: contain; padding: 5%; filter: drop-shadow(0 10px 8px #101a2d24); }
+.related-services > div:last-child img { object-fit: contain; padding: 5%; filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, .08)); }
 .related-services .studio-text { font-size: 16px; margin-bottom: 26px; }
 .related-services a {
   display: flex;

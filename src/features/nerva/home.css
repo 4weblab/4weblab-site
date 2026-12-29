@@ -27,7 +27,7 @@
 .pin[aria-expanded=true] svg{transform:rotate(45deg)}
 .pin:before{content:"";position:absolute;inset:-8px;border:1px solid #fff9;border-radius:inherit;animation:ring 2.4s 2}
 @keyframes ring{to{transform:scale(1.7);opacity:0}}
-.note{position:absolute;top:calc(39% + 40px);left:25%;width:min(74%,305px);padding:19px 22px;border-radius:5px;background:#071125fa;border:1px solid #a9cdfb66;box-shadow:0 14px 40px #0006;animation:open-note .22s}
+.note{position:absolute;top:calc(39% + 40px);left:25%;width:min(74%,305px);padding:19px 22px;border-radius:5px;background:#071125fa;border:1px solid #a9cdfb66;box-shadow:2px 4px 12px rgba(0, 0, 0, .08);animation:open-note .22s}
 .mozzo .note,.pignone .note{top:auto;bottom:calc(35% + 34px);left:9%}
 .note p{font-size:15px;line-height:1.45;margin-top:6px;color:#dce7ff}
 @keyframes open-note{from{transform:translateY(7px);opacity:0}}

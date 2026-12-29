@@ -297,7 +297,7 @@
 .home-test2-page .home-test .hero h1 { margin-bottom:26px; }
 .home-test2-page .home-test .hero h1 em { color:var(--lime); }
 .laboratory-devices { position:relative; min-width:0; height:440px; perspective:1100px; }
-.laboratory-screen { position:absolute; padding:10px; border:1px solid #c8cbd4; border-radius:15px; background:#18212c; box-shadow:0 30px 65px #0009; }
+.laboratory-screen { position:absolute; padding:10px; border:1px solid #c8cbd4; border-radius:15px; background:#18212c; box-shadow:2px 4px 12px rgba(0, 0, 0, .08); }
 .laboratory-screen img { display:block; width:100%; height:auto; border-radius:6px; }
 .laboratory-main { width:90%; top:10px; left:0; transform:rotateY(-9deg) rotate(-3deg); }
 .laboratory-front { width:69%; right:0; bottom:18px; transform:rotateY(-7deg) rotate(3deg); border-color:#e0e0d5; }

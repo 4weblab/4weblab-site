@@ -21,7 +21,7 @@ const latestArticles = orderedBlogArticles.slice(0, 3);
                 alt={getArticleVisual(article).alt}
                 width={1536}
                 height={1024}
-                sizes="(max-width: 680px) calc(100vw - 80px), 33vw"
+                sizes="(max-width: 680px) 80vw, 33vw"
               />
               <div class="home-news-copy">
                 <time datetime={article.published}>{formatArticleDate(article.published)}</time>
@@ -61,18 +61,22 @@ const latestArticles = orderedBlogArticles.slice(0, 3);
     list-style: none;
   }
 
+  .home-news-list li {
+    display: grid;
+    min-width: 0;
+    container-type: inline-size;
+  }
+
   .home-news-card {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    justify-content: end;
     inline-size: 100%;
-    min-block-size: max(100%, 195px);
-    aspect-ratio: 4 / 3;
+    min-block-size: max(195px, 75cqw);
     overflow: hidden;
     border-radius: 12px;
-    box-shadow: 5px 8px 14px rgb(16 26 45 / .36);
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
     background: var(--ink);
     color: white;
     text-decoration: none;
@@ -94,18 +98,25 @@ const latestArticles = orderedBlogArticles.slice(0, 3);
   .home-news-card::before {
     z-index: 1;
     content: '';
-    background: linear-gradient(to bottom, rgb(8 15 27 / .25), rgb(8 15 27 / .75) 50%, rgb(8 15 27 / .97));
+    background: linear-gradient(to bottom, rgb(8 15 27 / .72), rgb(8 15 27 / .54) 35%, rgb(8 15 27 / .97));
   }
 
   .home-news-copy {
     position: relative;
     z-index: 2;
-    padding: clamp(18px, 2.5vw, 32px);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(16px, 9cqw, 32px);
+    overflow-wrap: anywhere;
   }
 
   time {
     display: block;
-    margin-block-end: 8px;
+    font-size: .9375rem;
+    line-height: 1.4;
     color: #e2eaf5;
   }
 
@@ -113,11 +124,18 @@ const latestArticles = orderedBlogArticles.slice(0, 3);
   .home-news-card:hover h3 { text-decoration: underline; text-underline-offset: .16em; }
   .home-news-card:focus-visible { outline-offset: -5px; }
 
+  @media (min-width: 681px) and (max-width: 1024px) {
+    .home-news-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
   @media (max-width: 680px) {
     .home-news-list {
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: calc(75% - 30px);
+      grid-auto-columns: max(85%, min(232px, 100%));
       justify-content: start;
       gap: 24px;
       overflow-x: auto;

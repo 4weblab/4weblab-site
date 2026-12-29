@@ -141,7 +141,7 @@ const structuredData = [
     border-radius: 22px;
     overflow: hidden;
     background: white;
-    box-shadow: 0 16px 38px -20px #101a2d4d, 0 0 0 1px #101a2d0b;
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, .08), 0 0 0 1px #101a2d0b;
   }
   img { display: block; width: 100%; height: auto; }
   article div { padding: clamp(22px, 2.6vw, 36px); }
@@ -167,7 +167,7 @@ const structuredData = [
   }
   @media (prefers-reduced-motion: no-preference) {
     article:has(a) { transition: box-shadow .35s; }
-    article:has(a:hover) { box-shadow: 0 20px 46px -18px #101a2d66; }
+    article:has(a:hover) { box-shadow: 2px 4px 16px rgba(0, 0, 0, .16); }
     @supports (animation-timeline: view()) {
       article { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
       @keyframes arrive { from { opacity: .35; translate: 0 28px; } }

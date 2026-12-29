@@ -68,9 +68,10 @@ export function draw(canvas: HTMLCanvasElement, c: Config) {
   }
   const down = ([x, y]: number[]) => [x, y + t];
   ctx.save();
-  ctx.shadowBlur = 44;
-  ctx.shadowOffsetY = 27;
-  ctx.shadowColor = '#43200d60';
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetX = 2;
+  ctx.shadowOffsetY = 4;
+  ctx.shadowColor = 'rgba(0, 0, 0, .08)';
   face(pts.map(down), '#61442d');
   ctx.restore();
   const texture = document.createElement('canvas');

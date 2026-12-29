@@ -36,7 +36,7 @@ const { business = false } = Astro.props;
       radial-gradient(ellipse at 91% -18%, #526458 0%, transparent 49%),
       radial-gradient(ellipse at 103% 119%, #4c6288 0%, transparent 52%),
       linear-gradient(126deg, #121c30 0%, #142138 60%, #233450 100%);
-    box-shadow: 0 16px 38px -27px #101a2d9e;
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
     color: var(--paper);
     font-family: var(--sans);
     scroll-margin-top: 16px;
@@ -96,14 +96,19 @@ const { business = false } = Astro.props;
     border: 1px solid #ecff97;
     border-radius: 7px;
     background: linear-gradient(170deg, #e6fb85, var(--lime) 66%);
-    box-shadow: 0 6px 16px #0e162a4a, inset 0 1px #f4ffc8;
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, .08), inset 0 1px #f4ffc8;
     color: var(--ink);
     font-size: 1.0625rem;
     font-weight: 700;
     line-height: 1.25;
     text-decoration: none;
   }
-  .quote-link:hover { background: #e5fb8b; }
+  @media (hover: hover) {
+    .quote-link:hover {
+      background: #e5fb8b;
+      box-shadow: 2px 4px 16px rgba(0, 0, 0, .16), inset 0 1px #f4ffc8;
+    }
+  }
   .quote-link:focus-visible { outline: 2px solid var(--paper); outline-offset: 5px; }
   .quote-link span { flex: 0 0 22px; font-size: 22px; line-height: 1; text-align: center; }
   .quote-action p { margin: 12px 0 0; color: #d3dae5; font-size: .9375rem; text-align: center; }

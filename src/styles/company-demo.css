@@ -27,7 +27,7 @@
   overflow: hidden;
   color: #382919;
   background: #f0dfcf;
-  box-shadow: 0 2px 6px #24170314, 0 3cqw 6cqw -2.5cqw #41270e50;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, .08);
   transform-origin: center bottom;
   transform: translate(-2%, -4%) rotate(-6deg) scale(.93);
   transition: transform .75s var(--ease-out), box-shadow .6s ease;
@@ -100,7 +100,7 @@
 .studio-demo:has([value="catalogo"]:checked) .demo-catalogo {
   transform: none;
   z-index: 2;
-  box-shadow: 0 0 0 1px #2c201712, 0 2.8cqw 6cqw -1.6cqw #2f1e0f57;
+  box-shadow: 0 0 0 1px #2c201712, 2px 4px 12px rgba(0, 0, 0, .08);
   --demo-in: reveal-example .7s var(--ease-out) both;
 }
 .demo-page :is(.demo-lead, .demo-collection, .demo-products) { animation: var(--demo-in, none); }
