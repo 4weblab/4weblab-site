@@ -4,6 +4,7 @@ export type ExpandedSection = {
   comparison?: { caption: string; columns: string[]; rows: string[][]; note: string };
   steps?: string[];
   link?: { href: string; label: string };
+  secondaryLink?: { href: string; label: string };
 };
 
 export const expandedBlogContent: Record<string, { kicker: string; sections: ExpandedSection[]; closing?: ExpandedSection; secondaryHref: string; secondaryLabel: string }> = {
@@ -29,6 +30,11 @@ export const expandedBlogContent: Record<string, { kicker: string; sections: Exp
         },
         paragraphs: ['Se vuoi vendere online, controlla come il piano gestisce il tuo catalogo, i pagamenti e le spedizioni. Se ti serve un sito aziendale senza vendita diretta, parti dalle pagine e dalle funzioni che userai davvero.'],
         link: { href: 'https://hosting.aruba.it/supersite/', label: 'Prezzi e piani Aruba SuperSite' },
+      },
+      {
+        title: 'Se preferisci far realizzare il sito a qualcun altro',
+        paragraphs: ["Preferisci contenere la spesa senza dover costruire il sito da solo? In 4 Web Lab realizziamo siti vetrina con l'aiuto dell'intelligenza artificiale, occupandoci dello sviluppo e della pubblicazione. I pacchetti partono da 149 € + IVA per un sito di una pagina. Puoi confrontare le opzioni e capire quale si adatta alla tua attività."],
+        link: { href: '/sito-web-economico/#pacchetti', label: 'Confronta i pacchetti per il tuo sito' },
       },
       { title: 'Cosa puoi pubblicare senza scrivere codice', paragraphs: ['Aruba SuperSite riunisce dominio, hosting, template e un editor visuale. Con poche pagine, contenuti già pronti e funzioni standard, puoi pubblicare in autonomia una prima versione del sito.'] },
       {
@@ -146,6 +152,12 @@ export const expandedBlogContent: Record<string, { kicker: string; sections: Exp
       { title: 'Che cosa sta cercando chi potrebbe trovare la pagina?', paragraphs: ['Le persone cercano servizi, problemi, confronti e luoghi. Una pagina che ripete il nome dell’attività ma non spiega cosa offre difficilmente risponde a queste domande. Un buon contenuto chiarisce contesto, destinatari, processo, limiti e passo successivo senza trasformarsi in un elenco artificiale di parole chiave.', 'La specificità aiuta: una pagina su un servizio deve distinguersi da una home generica; una pagina locale deve contenere informazioni realmente utili per quell’area. L’obiettivo non è occupare più URL possibili, ma dare una risposta migliore a una domanda concreta.'] },
       { title: 'Visibilità e conversione vanno misurate separatamente', paragraphs: ['Essere trovati non garantisce richieste. Una pagina può ricevere visite e non ottenere contatti perché il messaggio è vago, il form è nascosto, le prove sono insufficienti o il sito non funziona bene da mobile. Misurare solo le posizioni porta a ignorare metà del percorso.', 'Definisci quale azione vuoi osservare: chiamata, invio form, richiesta di indicazioni, click email o download. Poi verifica se le pagine che intercettano visite rendono questa azione naturale. Senza questo collegamento, la SEO rischia di diventare un obiettivo isolato dal business.'] },
       { title: 'Quando la pubblicità viene dopo la verifica', paragraphs: ['Le campagne possono portare traffico subito, ma non correggono una pagina lenta, poco chiara o non credibile. Se il sito ha molti anni e non porta risultati, investire prima nell’analisi permette di capire se il budget pubblicitario avrebbe una destinazione adeguata.', 'Dopo aver chiarito base tecnica, contenuti e conversione, la pubblicità può essere usata per testare servizi e intenzioni con maggiore controllo. La sequenza evita di pagare per rendere più visibile lo stesso problema.'] },
+      {
+        title: 'Prima di investire in pubblicità, controlla il sito',
+        paragraphs: ['Se il sito non descrive più i tuoi servizi, è difficile da usare o non facilita le richieste, valuta se conviene rinnovarlo. Se invece le pagine funzionano e vuoi raggiungere più persone che stanno già cercando ciò che offri, puoi considerare una campagna su Google Ads.'],
+        link: { href: '/creazione-siti-web/#rifacimento-sito-web', label: 'Scopri come rifacciamo i siti web' },
+        secondaryLink: { href: '/pubblicita-su-google/', label: 'Scopri come gestiamo Google Ads' },
+      },
     ],
   },
 };

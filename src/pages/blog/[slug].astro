@@ -75,6 +75,7 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
                 {section.steps && <ol>{section.steps.map((step) => <li>{step}</li>)}</ol>}
                 {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
                 {section.link && <p><a href={section.link.href}>{section.link.label}</a></p>}
+                {section.secondaryLink && <p><a href={section.secondaryLink.href}>{section.secondaryLink.label}</a></p>}
               </section>
               {serviceBlock && section.title === serviceBlock.after && <ArticleServiceBlock block={serviceBlock} />}
             </>

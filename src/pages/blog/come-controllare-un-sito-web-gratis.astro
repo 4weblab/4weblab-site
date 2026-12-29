@@ -1,5 +1,6 @@
 ---
 import ArticleHero from '../../components/ArticleHero.astro';
+import ArticleServiceBlock from '../../components/ArticleServiceBlock.astro';
 import '../../styles/global.css';
 import SeoHead from '../../components/SeoHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -73,6 +74,12 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
           <p>Una pagina esclusa dall’indice può dipendere da un <code>noindex</code>, da una versione canonica diversa, da un reindirizzamento o da altri motivi. Toccare <code>robots.txt</code>, sitemap, redirect o impostazioni SEO senza aver individuato la causa può peggiorare la visibilità. Google distingue chiaramente, per esempio, tra <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener noreferrer">bloccare la scansione con robots.txt</a> ed escludere una pagina dall’indice con <code>noindex</code>. Anche le correzioni alla velocità — cache, immagini, script, plugin — vanno provate sul sito e controllate dopo la pubblicazione.</p>
           <p>Qui entra in gioco un’analisi tecnica del sito web: non per sostituire i tool gratuiti, ma per leggere insieme i risultati, capire quali problemi sono reali e ordinare gli interventi. Se non gestisci personalmente codice, hosting e pubblicazione, affidare le modifiche a uno studio web permette di lavorare con backup, verifiche e un piano di ripristino, senza tentare correzioni alla cieca sul sito online.</p>
 
+          <ArticleServiceBlock block={{
+            title: 'Il tuo sito ha bisogno di essere rifatto?',
+            body: "Hai trovato problemi che impediscono al tuo sito di rappresentare bene l'azienda o di ricevere richieste? Se stai valutando di rifarlo, inviaci l'indirizzo e raccontaci cosa vorresti migliorare: dalle pagine dei servizi alla navigazione da smartphone, fino ai contatti.",
+            href: '/contatti/',
+            label: 'Parliamo del tuo sito',
+          }} />
 
           <p class="article-sources">Per costruire questa guida abbiamo confrontato <a href="https://raffaelenocera.com/audit-seo-tecnico-fai-da-te-checklist-50-punti/" target="_blank" rel="noopener noreferrer">la checklist di Raffaele Nocera</a>, <a href="https://www.audioeye.com/it/post/free-website-audit-tools/" target="_blank" rel="noopener noreferrer">la guida di AudioEye</a>, <a href="https://it.semrush.com/blog/seo-audit/" target="_blank" rel="noopener noreferrer">la guida SEO audit di Semrush</a> e <a href="https://ahrefs.com/blog/website-audit/" target="_blank" rel="noopener noreferrer">la guida di Ahrefs</a>. Funzioni e limiti dei tool sono stati verificati sulle pagine ufficiali collegate nei paragrafi; consulta sempre le condizioni aggiornate prima di usare un servizio.</p>
         </div>
