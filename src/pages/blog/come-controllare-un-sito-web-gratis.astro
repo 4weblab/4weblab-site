@@ -12,6 +12,13 @@ const article = getArticle('come-controllare-un-sito-web-gratis');
 if (!article) throw new Error('Articolo sulla verifica gratuita del sito non trovato');
 const visual = getArticleVisual(article);
 const pageUrl = `${SITE.url}/blog/${article.slug}/`;
+const checks = [
+  { check: 'Indicizzazione', tool: 'Search Console · Controllo URL', href: 'https://search.google.com/search-console?action=inspect', read: 'Se la pagina è nell’indice e perché potrebbe esserne esclusa.' },
+  { check: 'Velocità', tool: 'PageSpeed Insights', href: 'https://pagespeed.web.dev/', read: 'Risultati mobile e desktop, dati reali quando disponibili e interventi suggeriti.' },
+  { check: 'Posizione su Google', tool: 'Search Console · Rendimento', href: 'https://search.google.com/search-console/performance/search-analytics', read: 'Ricerche, impressioni, clic e posizione media, filtrati per pagina.' },
+  { check: 'Visite', tool: 'Google Analytics 4', href: 'https://analytics.google.com/analytics/web/', read: 'Sessioni e canali di provenienza nel report Acquisizione traffico.' },
+  { check: 'Link rotti', tool: 'Dead Link Checker', href: 'https://www.deadlinkchecker.com/website-dead-link-checker.asp', read: 'Quali collegamenti danno errore e da quale pagina partono.' },
+];
 const structuredData = [{ '@context': 'https://schema.org', '@graph': [
   { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
@@ -37,54 +44,68 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
     <main id="contenuto">
       <article class="article-linear">
         <ArticleHero article={article} label="Controllo gratuito del sito">
-          Pubblicato il {formatArticleDate(article.published)} · Aggiornato il {formatArticleDate(article.modified)} · 7 min di lettura
+          Pubblicato il {formatArticleDate(article.published)} · Aggiornato il {formatArticleDate(article.modified)} · 4 min di lettura
         </ArticleHero>
 
         <div class="article-linear-body">
-          <p class="article-kicker">Vuoi capire se il tuo sito ha problemi senza pagare subito un’analisi? Puoi partire da strumenti gratuiti. Ti daranno indizi su indicizzazione, velocità, link e SEO delle pagine. Per capire quale intervento fare per primo, guarda quale pagina ha un problema e che cosa ha misurato lo strumento.</p>
+          <p class="article-kicker">Per fare un’analisi SEO gratuita del tuo sito, parti da Google Search Console per capire se le pagine si trovano su Google e da PageSpeed Insights per controllare come si caricano. Prova con la homepage, una pagina di servizio e quella dei contatti.</p>
 
-          <h2>Prima dei tool: un controllo SEO su tre pagine</h2>
-          <p>Per un primo controllo del sito web prendi la homepage, una pagina che descrive un servizio e la pagina da cui arrivano le richieste. Guardale anche dal telefono: riesci a capire cosa offre l’attività, a trovare i contatti e a completare il modulo senza ostacoli? Questo piccolo test non produce un punteggio, ma intercetta problemi che i controlli automatici possono lasciarsi sfuggire.</p>
-          <p>Annota l’indirizzo esatto delle pagine. Quando farai un test SEO o di velocità, confronta sempre URL equivalenti: la homepage può funzionare bene mentre una pagina importante ha un errore o carica molto più lentamente.</p>
+          <table class="article-checks">
+            <caption>Cinque controlli gratuiti da fare sul sito</caption>
+            <thead>
+              <tr><th scope="col">Controllo</th><th scope="col">Strumento</th><th scope="col">Cosa leggere</th></tr>
+            </thead>
+            <tbody>
+              {checks.map(({ check, tool, href, read }) => (
+                <tr>
+                  <th scope="row">{check}</th>
+                  <td><a href={href}>{tool}</a></td>
+                  <td>{read}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
-          <h2>Come verificare l’indicizzazione con Search Console</h2>
-          <p>Se possiedi il sito e puoi verificare la proprietà, <a href="https://search.google.com/search-console/about" target="_blank" rel="noopener noreferrer">Google Search Console</a> è il punto di partenza per verificare l’indicizzazione. Con lo strumento <a href="https://support.google.com/webmasters/answer/9012289/" target="_blank" rel="noopener noreferrer">Controllo URL</a> puoi vedere che cosa sa Google di una pagina e fare un test della versione online. Controlla le pagine che contano davvero, non solo il numero totale riportato nei grafici.</p>
-          <p>Se non hai accesso, cercare <code>site:tuodominio.it</code> su Google dà un primo indizio, ma non è un censimento delle pagine indicizzate: Google precisa che i risultati dell’operatore <a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site" target="_blank" rel="noopener noreferrer"><code>site:</code> non sono necessariamente completi</a>. Anche un test URL positivo non garantisce che la pagina compaia in ogni ricerca. «Non trovo il sito su Google» può voler dire mancata indicizzazione, ma anche che la pagina non risponde abbastanza bene alla ricerca fatta.</p>
+          <h2>Quali controlli puoi fare sul tuo sito o su quello di altri?</h2>
+          <p><strong>Sul tuo sito.</strong> Search Console è gratuita e richiede un account Google e accesso alla proprietà del sito. Se la proprietà è già verificata, chi la gestisce può aggiungerti. Per vedere le visite serve accesso a una proprietà GA4 già configurata. Search Console misura clic e impressioni su Google, mentre GA4 rileva le sessioni dai vari canali in base alla configurazione e al consenso degli utenti.</p>
+          <p><strong>Su qualsiasi sito pubblico.</strong> PageSpeed Insights e il controllo singolo di Dead Link Checker funzionano senza registrazione. Puoi provare su Google <code>site:esempio.it</code> per vedere alcune pagine del dominio. I risultati <a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site?hl=it">possono essere incompleti</a> e, senza accesso a GA4, eventuali stime pubbliche del traffico vanno lette come tali.</p>
+          <p>Se vuoi passare dalle singole pagine a una scansione SEO più ampia, <a href="https://ahrefs.com/seo-audit-tool">Ahrefs Site Audit</a> segnala anche title mancanti o duplicati. Il piano gratuito richiede registrazione e verifica del sito e ha un limite mensile di scansione.</p>
 
-          <h2>Come controllare visite e ricerche di un sito</h2>
-          <p>Se gestisci il sito e hai accesso a Google Analytics, il report <a href="https://support.google.com/analytics/answer/12923437?hl=it" target="_blank" rel="noopener noreferrer">Acquisizione traffico</a> mostra le sessioni e i canali da cui arrivano. Search Console risponde a una domanda diversa: per quali ricerche il sito appare su Google e quanti clic riceve. I clic della ricerca e le visite complessive misurano cose diverse; inoltre, Analytics può non rilevare chi rifiuta il consenso alla misurazione.</p>
-          <p>Per controllare il posizionamento, guarda query, pagina e posizione media nello stesso periodo in Search Console. La media non è una posizione fissa uguale per tutti. Se non possiedi il sito e non hai accesso ai suoi dati, eventuali stime pubbliche del traffico non equivalgono alle visite effettive. Se invece il dubbio è la presenza nei risultati, leggi <a href="/blog/perche-il-tuo-sito-non-si-trova-su-google/">perché un sito non compare su Google</a>.</p>
+          <h2>Come leggere i risultati di Search Console e PageSpeed</h2>
+          <p>In Search Console, incolla l’indirizzo completo della pagina in <strong>Controllo URL</strong> per vederne lo stato nell’indice. Nel report <strong>Rendimento</strong>, filtra per pagina e periodo e guarda per quali ricerche compaiono impressioni e clic. La posizione media riassume più apparizioni nei risultati e può variare in base alla ricerca e al contesto.</p>
+          <p>In PageSpeed Insights, parti dal risultato mobile se gran parte del tuo pubblico naviga da smartphone. Il report distingue il test di laboratorio dai dati raccolti da utenti reali, che compaiono <a href="https://developers.google.com/speed/docs/insights/v5/about?hl=it">quando il campione è sufficiente</a>. Guarda gli interventi suggeriti e apri la stessa pagina su un telefono per vedere dove rallenta o diventa difficile da usare.</p>
+          <p>Fai anche qualche verifica a mano. Prova ad aprire una pagina da <code>http://</code> e controlla che ti porti alla versione HTTPS. Verifica che il title e la meta description descrivano ciascuna pagina e apri i link segnalati come rotti prima di correggerli.</p>
 
-          <h2>Velocità e versione mobile: PageSpeed Insights</h2>
-          <p>Inserisci ciascuna pagina in <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights</a> e guarda separatamente i risultati mobile e desktop. Lo strumento mostra dati di laboratorio e, quando ce ne sono abbastanza, dati raccolti da utenti reali. Se questi ultimi mancano, non significa automaticamente che il sito non abbia visitatori o che funzioni male: <a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener noreferrer">Google spiega che servono campioni sufficienti</a>.</p>
-          <p>Non fermarti al voto. Leggi quali elementi rallentano la pagina, poi aprila su uno smartphone vero. Un’immagine troppo pesante, uno script o un componente che si sposta mentre tocchi lo schermo richiedono interventi diversi. E una pagina che supera un test di prestazioni può comunque avere testi illeggibili, pulsanti scomodi o un modulo che non invia nulla.</p>
-
-          <h2>HTTPS, title e file per i motori: controlli a mano</h2>
-          <p>Apri una pagina importante usando sia <code>https://</code> sia <code>http://</code>. La versione non sicura dovrebbe portarti a quella HTTPS, senza avvisi del browser. Fai la prova anche su una pagina interna: controllare solo la homepage non basta. È un primo controllo, non una verifica completa della sicurezza del sito. Google consiglia di <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" target="_blank" rel="noopener noreferrer">indirizzare le varianti dell’URL verso quella scelta</a>.</p>
-          <p>Per ogni pagina che hai selezionato, apri il sorgente dal browser e cerca <code>&lt;title&gt;</code> e <code>&lt;meta name="description"&gt;</code>. Dovrebbero descrivere quella pagina, non ripetere lo stesso testo ovunque. Se non li trovi, chiedi a chi gestisce il sito di verificare anche l’HTML effettivamente generato. Ricorda che <a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noopener noreferrer">Google può mostrare un titolo diverso</a> e <a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener noreferrer">scegliere autonomamente il testo dell’anteprima</a>: il risultato di ricerca non è una copia fedele dei metadati.</p>
-          <p>Infine prova ad aprire <code>tuodominio.it/sitemap.xml</code> e <code>tuodominio.it/robots.txt</code>. Sono indirizzi comuni, non universali: una sitemap può trovarsi altrove o non essere necessaria per un sito piccolo e ben collegato; <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" target="_blank" rel="noopener noreferrer">non garantisce comunque l’indicizzazione</a>. Il file <code>robots.txt</code> indica ai crawler quali percorsi possono visitare, <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener noreferrer">non quali pagine compariranno su Google</a>. Se hai Search Console, usala per verificare l’URL della sitemap e lo stato delle pagine prima di modificare questi file.</p>
-
-          <h2>Link rotti e SEO di base: due controlli diversi</h2>
-          <p>Il <a href="https://validator.w3.org/checklink" target="_blank" rel="noopener noreferrer">W3C Link Checker</a> permette di inserire l’URL di una pagina e cercare problemi nei collegamenti e nelle risorse richiamate. Parti dalle pagine principali; se segnala un link, aprilo e verifica prima di correggerlo. Un collegamento può rispondere in modo diverso a un controllo automatico rispetto a un visitatore.</p>
-          <p>Per una scansione SEO più ampia esistono <a href="https://ahrefs.com/seo-audit-tool" target="_blank" rel="noopener noreferrer">Ahrefs Free Site Audit</a> e il <a href="https://it.semrush.com/siteaudit/" target="_blank" rel="noopener noreferrer">SEO Checker di Semrush</a>. Sono alternative, non due passaggi obbligatori. Possono aiutarti a individuare title mancanti, errori tecnici e pagine da rivedere; prima di usarli verifica registrazione, requisiti e limiti dell’offerta gratuita sulle rispettive pagine. Ahrefs, per esempio, richiede un sito verificato per il suo audit gratuito e applica un limite mensile alla scansione. Le condizioni dei servizi commerciali possono cambiare.</p>
-          <p>In ogni caso, apri tu stesso le pagine segnalate. Il title descrive davvero il servizio? Il titolo principale è chiaro? Il testo risponde a quello che una persona cerca, oppure ripete solo parole chiave? Un controllo SEO automatico può segnalare un campo vuoto o duplicato; non può giudicare da solo se l’offerta è comprensibile e se l’invito al contatto arriva al momento giusto.</p>
-
-          <h2>Che cosa resta fuori da una verifica gratis</h2>
-          <p>Alcuni strumenti pubblici, come Search Console e PageSpeed Insights, sono già molto utili senza un abbonamento. Nei servizi commerciali, invece, le funzioni gratuite possono avere limiti su pagine analizzate, cronologia, esportazioni o approfondimenti. Non c’è bisogno di comprare subito più piattaforme per sapere se un sito merita attenzione. Anche quando il report è gratuito, devi capire che cosa ha causato il problema e se riguarda una pagina importante.</p>
-          <p>Una pagina esclusa dall’indice può dipendere da un <code>noindex</code>, da una versione canonica diversa, da un reindirizzamento o da altri motivi. Toccare <code>robots.txt</code>, sitemap, redirect o impostazioni SEO senza aver individuato la causa può peggiorare la visibilità. Google distingue chiaramente, per esempio, tra <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener noreferrer">bloccare la scansione con robots.txt</a> ed escludere una pagina dall’indice con <code>noindex</code>. Anche le correzioni alla velocità — cache, immagini, script, plugin — vanno provate sul sito e controllate dopo la pubblicazione.</p>
-          <p>Qui entra in gioco un’analisi tecnica del sito web: non per sostituire i tool gratuiti, ma per leggere insieme i risultati, capire quali problemi sono reali e ordinare gli interventi. Se non gestisci personalmente codice, hosting e pubblicazione, affidare le modifiche a uno studio web permette di lavorare con backup, verifiche e un piano di ripristino, senza tentare correzioni alla cieca sul sito online.</p>
+          <h2>Cosa fare se l’analisi segnala un problema</h2>
+          <h3>Una pagina non è indicizzata</h3>
+          <p>Leggi il motivo in Controllo URL. La pagina potrebbe avere un <code>noindex</code>, reindirizzare a un altro indirizzo o venire trattata come una variante di un’altra pagina. Se dovrebbe comparire, verifica anche che sia raggiungibile da un link interno. Chiarisci la causa prima di intervenire sulla sitemap o su <code>robots.txt</code>, poi ripeti il controllo. Per capire se il problema riguarda l’indice o la visibilità, leggi <a href="/blog/perche-il-tuo-sito-non-si-trova-su-google/">perché un sito non compare su Google</a>.</p>
+          <h3>Il sito è lento</h3>
+          <p>Intervieni prima sulle pagine più importanti. Se il report segnala un’immagine pesante, ottimizzala e ripeti il test sullo stesso URL. Se indica script o tempi di risposta del server, chiedi a chi gestisce il sito di controllare quei punti. Prova di nuovo la pagina anche da smartphone dopo la modifica.</p>
+          <h3>Il sito non genera richieste</h3>
+          <p>Controlla se le pagine dei servizi ricevono visite. Poi fai una prova da telefono. Il servizio e la zona in cui lavori si capiscono subito? Il recapito si trova facilmente? Invia un messaggio di prova e verifica che arrivi alla casella giusta. Se le visite sono poche, torna al report Rendimento per capire se quelle pagine compaiono per le ricerche dei tuoi clienti.</p>
 
           <ArticleServiceBlock block={{
             title: 'Il tuo sito ha bisogno di essere rifatto?',
-            body: "Hai trovato problemi che impediscono al tuo sito di rappresentare bene l'azienda o di ricevere richieste? Se stai valutando di rifarlo, inviaci l'indirizzo e raccontaci cosa vorresti migliorare: dalle pagine dei servizi alla navigazione da smartphone, fino ai contatti.",
-            href: '/contatti/',
-            label: 'Parliamo del tuo sito',
+            body: "Hai controllato il sito e ti sei accorto che le pagine non descrivono più bene la tua attività, sono difficili da usare o non facilitano i contatti? Se stai valutando di rifarlo, mandaci l'indirizzo e raccontaci cosa vorresti migliorare. Possiamo partire dal sito esistente per capire quali contenuti recuperare e quali rivedere.",
+            href: '/creazione-siti-web/#rifacimento-sito-web',
+            label: 'Scopri come rifacciamo i siti web',
           }} />
 
-          <p class="article-sources">Per costruire questa guida abbiamo confrontato <a href="https://raffaelenocera.com/audit-seo-tecnico-fai-da-te-checklist-50-punti/" target="_blank" rel="noopener noreferrer">la checklist di Raffaele Nocera</a>, <a href="https://www.audioeye.com/it/post/free-website-audit-tools/" target="_blank" rel="noopener noreferrer">la guida di AudioEye</a>, <a href="https://it.semrush.com/blog/seo-audit/" target="_blank" rel="noopener noreferrer">la guida SEO audit di Semrush</a> e <a href="https://ahrefs.com/blog/website-audit/" target="_blank" rel="noopener noreferrer">la guida di Ahrefs</a>. Funzioni e limiti dei tool sono stati verificati sulle pagine ufficiali collegate nei paragrafi; consulta sempre le condizioni aggiornate prima di usare un servizio.</p>
+          <p class="article-sources">Per approfondire i report, consulta le guide di Google a <a href="https://support.google.com/webmasters/answer/9012289?hl=it">Controllo URL</a>, al <a href="https://support.google.com/webmasters/answer/7576553?hl=it">report Rendimento</a> e ad <a href="https://support.google.com/analytics/answer/12923437?hl=it">Acquisizione traffico in GA4</a>.</p>
         </div>
       </article>
     </main>
     <SiteFooter />
   </body>
 </html>
+<style>
+  .article-checks { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  .article-checks caption { text-align: left; font-weight: 700; margin-block-end: 0.5rem; }
+  .article-checks :is(th, td) {
+    padding: clamp(0.25rem, 1.5vw, 0.75rem);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+</style>

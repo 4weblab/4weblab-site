@@ -54,6 +54,7 @@ const structuredData = [{ '@context': 'https://schema.org', '@graph': [
         <div class="article-linear-body">
           <p class="article-kicker">{expanded.kicker}</p>
           {article.intro.map((paragraph) => <p>{paragraph}</p>)}
+          {expanded.introLink && <p><a href={expanded.introLink.href}>{expanded.introLink.label}</a></p>}
           {allSections.map((section) => (
             <>
               <section>

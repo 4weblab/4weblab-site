@@ -22,7 +22,7 @@ const cases = [
   {
     path: '/preventivo-sito-web/',
     query: 'preventivo sito web online',
-    expected: 'Come calcoliamo il preventivo del sito web?',
+    expected: 'Calcola il preventivo del tuo sito web online',
   },
   {
     path: '/software-su-misura/',

@@ -21,13 +21,6 @@ export const articleServiceBlocks = {
     href: "/preventivo-sito-web/#configuratore",
     label: "Calcola quanto costerebbe il tuo sito",
   },
-  "siti-web-piattaforme-preventivi-online-conviene": {
-    after: "La consegna non è la fine del progetto",
-    title: "Quanto potrebbe costare il sito per la tua attività?",
-    body: "Prima di confrontare le offerte, scopri quanto potrebbe costare il tuo sito. Scegli le pagine e i servizi che ti servono e ottieni subito una stima, senza lasciare i tuoi dati. Se vuoi approfondire il progetto, potrai richiedere un preventivo personalizzato.",
-    href: "/preventivo-sito-web/#configuratore",
-    label: "Calcola il preventivo gratuito",
-  },
   "quanto-costa-un-sito-web-nel-2026": {
     after: "Costi iniziali e costi ricorrenti vanno separati",
     title: "Prova a stimare il costo del tuo sito",
@@ -58,11 +51,18 @@ export const articleServiceBlocks = {
     label: "Scopri i siti per negozi e attività locali",
   },
   "siti-web-creati-con-intelligenza-artificiale": {
-    after: "Come controllare i fatti in un testo generato",
+    after: "Quanto costa un sito web creato con IA?",
     title: "Vuoi un sito con IA senza doverlo costruire da solo?",
-    body: "Se ti serve un sito semplice per presentare la tua attività, ma non hai il tempo di prepararlo e pubblicarlo, possiamo occuparcene noi. Usiamo l'intelligenza artificiale per semplificare parte del lavoro e controlliamo il risultato prima di metterlo online. Se hai già una bozza, possiamo usarla per capire come immagini il tuo sito.",
-    href: "/sito-web-economico/",
-    label: "Scopri i siti web economici",
+    body: "Se desideri un sito economico, ma preferisci non occuparti personalmente della costruzione e della pubblicazione, realizziamo siti vetrina con l'aiuto dell'intelligenza artificiale, a partire da 149 € + IVA per una pagina. Ci occupiamo dello sviluppo e controlliamo il risultato prima di metterlo online.",
+    href: "/sito-web-economico/#pacchetti",
+    label: "Confronta i pacchetti per siti web economici",
+  },
+  "perche-il-tuo-sito-non-si-trova-su-google": {
+    after: "Quando conviene correggere il sito e quando rifarlo?",
+    title: "Un sito che dia spazio ai tuoi servizi",
+    body: "Se il sito compare cercando il nome della tua azienda, ma difficilmente quando qualcuno cerca i tuoi servizi, vale la pena capire se la struttura e i contenuti rappresentano davvero il lavoro che fai. Se stai valutando di rifarlo, possiamo progettare le pagine a partire dai servizi che vuoi proporre ai tuoi clienti.",
+    href: "/creazione-siti-web/",
+    label: "Scopri come progettiamo i siti aziendali",
   },
   "eu-code-week-2026-programmazione-intelligenza-artificiale": {
     after: "",

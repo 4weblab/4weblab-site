@@ -7,9 +7,9 @@ export type ExpandedSection = {
   secondaryLink?: { href: string; label: string };
 };
 
-export const expandedBlogContent: Record<string, { kicker: string; sections: ExpandedSection[]; closing?: ExpandedSection; secondaryHref: string; secondaryLabel: string }> = {
+export const expandedBlogContent: Record<string, { kicker: string; introLink?: ExpandedSection['link']; sections: ExpandedSection[]; closing?: ExpandedSection; secondaryHref: string; secondaryLabel: string }> = {
   'aruba-supersite-conviene-davvero-limiti-e-cosa-sapere': {
-    kicker: 'Aruba SuperSite semplifica la messa online di un sito. Prima di scegliere il piano, fai un elenco di ciò che ti serve davvero, dalle pagine ai moduli di contatto.',
+    kicker: 'Aruba SuperSite Easy va bene per creare in autonomia un sito vetrina o un blog. Professional aggiunge l’e-commerce e funzioni avanzate come il sito multilingue. Entrambi includono la generazione del sito con l’IA, che puoi provare anche con il Trial gratuito.',
     secondaryHref: '/creazione-siti-web/', secondaryLabel: 'sito web aziendale',
     closing: {
       title: 'Stai pensando di rifare il sito della tua azienda?',
@@ -18,30 +18,37 @@ export const expandedBlogContent: Record<string, { kicker: string; sections: Exp
     },
     sections: [
       {
-        title: 'SuperSite Easy e Professional: cosa confrontare',
+        title: 'Quanto costano SuperSite Easy e Professional?',
         comparison: {
           caption: 'Prezzi e utilizzi dei piani SuperSite',
-          columns: ['Piano', 'Per cosa valutarlo', 'Primo anno', 'Rinnovo annuale'],
+          columns: ['Piano', 'Per cosa valutarlo', 'Prezzo', 'IA integrata'],
           rows: [
-            ['Easy', 'Sito di presentazione o blog', 'da 17,90 € + IVA', 'da 54 € + IVA'],
-            ['Professional', 'Vendita online o sito multilingue', 'da 19,90 € + IVA', 'da 109 € + IVA'],
+            ['Trial', 'Prova delle funzioni di Professional', 'Gratis per 7 giorni', '150 crediti'],
+            ['Easy', 'Sito vetrina o blog', 'da 54 € + IVA/anno', '200 crediti'],
+            ['Professional', 'E-commerce o sito multilingue', 'da 109 € + IVA/anno', '500 crediti'],
           ],
-          note: 'Prezzi «a partire da», IVA esclusa, rilevati sul sito ufficiale Aruba l’8 dicembre 2026. Le promozioni e le condizioni di rinnovo possono cambiare. Prima di acquistare, verifica direttamente il prezzo del primo anno e quello del rinnovo.',
+          note: 'Prezzi e funzioni verificati sul sito ufficiale Aruba il 30 dicembre 2026. I crediti si usano per la creazione del sito con IA e per gli strumenti a consumo. Prima di acquistare, verifica il prezzo all’ordine e le condizioni di rinnovo.',
         },
         paragraphs: ['Se vuoi vendere online, controlla come il piano gestisce il tuo catalogo, i pagamenti e le spedizioni. Se ti serve un sito aziendale senza vendita diretta, parti dalle pagine e dalle funzioni che userai davvero.'],
         link: { href: 'https://hosting.aruba.it/supersite/', label: 'Prezzi e piani Aruba SuperSite' },
       },
       {
         title: 'Se preferisci far realizzare il sito a qualcun altro',
-        paragraphs: ["Preferisci contenere la spesa senza dover costruire il sito da solo? In 4 Web Lab realizziamo siti vetrina con l'aiuto dell'intelligenza artificiale, occupandoci dello sviluppo e della pubblicazione. I pacchetti partono da 149 € + IVA per un sito di una pagina. Puoi confrontare le opzioni e capire quale si adatta alla tua attività."],
-        link: { href: '/sito-web-economico/#pacchetti', label: 'Confronta i pacchetti per il tuo sito' },
+        paragraphs: ["Con SuperSite paghi l'accesso alla piattaforma e costruisci il sito in autonomia. Con i nostri pacchetti economici paghi invece la realizzazione del sito. Sono due soluzioni diverse: prima di scegliere, valuta quanto tempo puoi dedicare al progetto e quali costi ricorrenti dovrai sostenere."],
+        link: { href: '/preventivo-sito-web/#configuratore', label: 'Confronta quanto ti costerebbe far realizzare il sito' },
+        secondaryLink: { href: '/sito-web-economico/#pacchetti', label: 'Vedi i pacchetti per siti web economici' },
       },
-      { title: 'Cosa puoi pubblicare senza scrivere codice', paragraphs: ['Aruba SuperSite riunisce dominio, hosting, template e un editor visuale. Con poche pagine, contenuti già pronti e funzioni standard, puoi pubblicare in autonomia una prima versione del sito.'] },
+      {
+        title: 'Aruba SuperSite: pro e contro',
+        paragraphs: [
+          'Dalla documentazione Aruba, il vantaggio è avere editor visuale, dominio e hosting nello stesso servizio. Puoi partire da un modello o da una bozza generata con l’IA, pubblicare senza scrivere codice e, con Professional, gestire anche la vendita online.',
+          'Il limite è che personalizzazioni e funzioni dipendono da quello che consente l’editor. Testi, immagini e verifiche restano a tuo carico. Se in futuro vuoi cambiare piattaforma, puoi recuperare parte dei contenuti, ma il sito completo va ricostruito.',
+        ],
+      },
       {
         title: 'Dove un template inizia a porre dei limiti',
         paragraphs: [
-          'Immagina un’azienda che esegue lavorazioni meccaniche su commessa. Può pubblicare una pagina con l’elenco dei macchinari, una galleria e un modulo di contatto. Chi deve affidarle una produzione cerca risposte più precise. Quali materiali lavora? Gestisce prototipi, piccole serie o entrambi? Ha già realizzato componenti simili? Che cosa bisogna inviare per ricevere un’offerta?',
-          'Per rispondere bene bisogna decidere quali lavorazioni meritano una pagina propria, dove mostrare i pezzi realizzati e quali informazioni raccogliere nel modulo. Sono decisioni che un buon progetto prende prima di aprire l’editor.',
+          'Un modello offre blocchi già pronti per testo, foto e contatti. Per un’azienda che lavora su commessa, però, può servire una pagina per ogni lavorazione, con materiali, pezzi realizzati e istruzioni per richiedere un’offerta. Verifica che l’editor ti permetta di organizzare le pagine e il modulo in quel modo.',
         ],
       },
       { title: 'Quanto tempo richiede gestire il sito da soli', paragraphs: ['Un servizio fai-da-te abbassa il costo di ingresso e sposta molte decisioni sul titolare. Occorre scegliere immagini, scrivere testi, configurare gli strumenti di misurazione e i cookie, verificare i moduli e tenere aggiornate le informazioni. Prima di scegliere il piano, valuta quanto tempo puoi dedicare a queste attività e verifica rinnovo, accessi ed esportazione.'] },
@@ -69,6 +76,7 @@ export const expandedBlogContent: Record<string, { kicker: string; sections: Exp
   },
   'siti-web-piattaforme-preventivi-online-conviene': {
     kicker: 'Hai davanti più preventivi per lo stesso sito? Controlla chi scrive i testi, a chi saranno intestati dominio e account e chi si occuperà del sito dopo la consegna.',
+    introLink: { href: '/preventivo-sito-web/', label: 'Calcola online il preventivo del tuo sito web' },
     secondaryHref: '/creazione-siti-web/', secondaryLabel: 'sito web aziendale',
     sections: [
       { title: 'Due preventivi per un «sito vetrina» possono includere lavori diversi', paragraphs: ['Una piattaforma mette fianco a fianco prezzi e profili, ma due offerte chiamate “sito vetrina” possono descrivere attività molto diverse. Una può includere un tema già impostato; un’altra ricerca sui contenuti, struttura delle pagine, copy, configurazione tecnica e controlli prima della pubblicazione.', 'Il prezzo non diventa inutile: va contestualizzato. Per ogni proposta chiedi numero e scopo delle pagine, chi fornisce testi e immagini, quante revisioni sono comprese e quali verifiche vengono effettuate. Quando queste risposte restano vaghe, il totale in fondo al documento dice poco.'] },
@@ -107,13 +115,37 @@ export const expandedBlogContent: Record<string, { kicker: string; sections: Exp
     ],
   },
   'siti-web-creati-con-intelligenza-artificiale': {
-    kicker: 'Con l’intelligenza artificiale puoi preparare una scaletta e provare diverse versioni di un testo. Prima di pubblicare, verifica che ogni pagina descriva i servizi che offri davvero, con dettagli che puoi confermare.',
+    kicker: "Oggi puoi descrivere la tua attività a un generatore di siti con IA e ottenere una prima versione delle pagine. Prima di pubblicarla, però, devi completare testi, immagini, dominio, contatti e verifiche tecniche.",
     secondaryHref: '/creazione-siti-web/', secondaryLabel: 'sito web aziendale',
     sections: [
-      { title: 'Dove l’IA accelera davvero il lavoro', paragraphs: ['Può aiutare a ordinare una prima scaletta di pagine, generare varianti di titoli, preparare domande frequenti, sintetizzare materiali e produrre bozze. In un processo guidato, questo riduce il tempo dedicato a attività ripetitive e lascia più spazio alle decisioni importanti.', 'L’utilità cresce quando l’input è concreto: servizi verificati, pubblico, area, obiezioni, esempi e tono. Un prompt generico tende invece a produrre pagine genericamente corrette, simili a molte altre e poco riconoscibili per chi conosce davvero il settore.'] },
-      { title: 'Come controllare i fatti in un testo generato', paragraphs: ['Un contenuto generato può sembrare professionale pur contenendo promesse inesatte, dettagli inventati o formulazioni che non rispecchiano l’attività. Questo è rischioso soprattutto per servizi tecnici, salute, aspetti legali, prezzi e dichiarazioni commerciali. Ogni affermazione deve avere un responsabile umano.', 'Vale anche per le immagini e per il codice. Bisogna controllare diritti d’uso, alt text, qualità su mobile, peso delle risorse, accessibilità e sicurezza. “Generato” non significa automaticamente pronto per essere pubblicato.'] },
-      { title: 'Cosa deve trovare chi arriva da Google', paragraphs: ['I motori non premiano un testo perché è scritto con un metodo particolare. Il criterio utile resta la capacità di rispondere bene a un bisogno, con informazioni chiare, verificabili e coerenti con la pagina. Se la bozza IA viene pubblicata senza esperienza reale, rischia di aggiungere pagine senza aggiungere valore.', 'Per una buona pagina servono esempi, limiti, modalità operative, domande concrete e parole usate dai clienti. L’IA può aiutare a trovare lacune, ma non può sostituire l’intervista a chi conosce il servizio e le persone che lo scelgono.'] },
-      { title: 'Un metodo responsabile per usarla', paragraphs: ['Tratta l’IA come un assistente: prepara la richiesta, genera opzioni, verifica con fonti e riscrivi con informazioni proprietarie. Prima di pubblicare, controlla contatti, dati, promesse, collegamenti, responsive design e comprensibilità del testo senza conoscere l’azienda.', 'Questo approccio protegge anche il brand. Il risultato non deve sembrare prodotto da una macchina: deve rendere più semplice una decisione del cliente e lasciare una traccia fedele di come lavora l’impresa.'] },
+      {
+        title: 'Come creare un sito web con IA',
+        steps: [
+          'Descrivi l’attività. Scrivi chi sono i tuoi clienti, cosa offri, in quale zona lavori e come vuoi ricevere i contatti. Indica quali pagine ti servono e prepara foto, logo e recapiti.',
+          'Genera la bozza. Dai queste informazioni al generatore e controlla che pagine, menu e pulsanti rispecchino il percorso che vuoi far fare ai visitatori.',
+          'Rivedi le pagine nell’editor. Sostituisci i contenuti di esempio, correggi informazioni e prezzi e collega il modulo a una casella che controlli.',
+          'Collega il dominio. Registra l’indirizzo o collega quello che possiedi già. Controlla se il piano supporta il dominio personalizzato e quanto costa rinnovarlo.',
+          'Pubblica dopo le prove. Controlla il sito da telefono e computer, prova link e richiesta di contatto e, dopo la pubblicazione, ripeti la prova sul dominio effettivo.',
+        ],
+        paragraphs: ['Wix e Aruba SuperSite sono due esempi di piattaforme che generano pagine da una descrizione e permettono di modificarle in un editor visuale. L’IA accelera la prima bozza. Il tempo che resta dipende da quanti contenuti hai già pronti e da quanto devi rivedere pagine e funzioni prima di metterle online.'],
+        link: { href: 'https://www.wix.com/ai-website-builder', label: 'Generatore di siti con IA di Wix' },
+        secondaryLink: { href: '/blog/aruba-supersite-conviene-davvero-limiti-e-cosa-sapere/', label: 'Come funziona Aruba SuperSite' },
+      },
+      {
+        title: 'Quanto costa un sito web creato con IA?',
+        paragraphs: [
+          'Se lo fai da solo, confronta il canone mensile o annuale del builder, il prezzo del rinnovo e ciò che è incluso. Verifica dominio, caselle email e funzioni come prenotazioni o vendita online. Al canone si aggiunge il tempo che dedichi a materiali, revisioni, pubblicazione e aggiornamenti.',
+          'Se affidi il lavoro, il preventivo copre la realizzazione secondo le pagine, i contenuti, le funzioni e le verifiche concordate. Chiedi quali materiali devi fornire e quali spese saranno ricorrenti, per esempio dominio, hosting o manutenzione. Così puoi confrontare la spesa del primo anno e quella degli anni successivi.',
+        ],
+      },
+      {
+        title: 'Quali siti si prestano a questa soluzione?',
+        paragraphs: [
+          'Un negozio di quartiere può pubblicare orari, indicazioni e una selezione dei prodotti. Se vuole vendere online, deve verificare anche catalogo, pagamenti, spedizioni e gestione degli ordini.',
+          'Un artigiano può mostrare lavorazioni, foto dei lavori e zona servita, con un modulo per chiedere un preventivo.',
+          'Un professionista può presentare prestazioni, studio e recapiti. Un calendario di prenotazione o un’area riservata richiedono una verifica in più prima di scegliere lo strumento.',
+        ],
+      },
     ],
   },
   'siti-web-fatti-con-ia-limiti-tecnici-seo': {
@@ -145,18 +177,40 @@ export const expandedBlogContent: Record<string, { kicker: string; sections: Exp
     ],
   },
   'perche-il-tuo-sito-non-si-trova-su-google': {
-    kicker: 'Se non trovi una pagina su Google, controlla prima se è nell’indice. Se c’è, guarda per quali ricerche compare e se risponde alle domande di chi arriva.',
+    kicker: 'Per capire perché il tuo sito non si trova su Google, parti da quello che succede quando lo cerchi. Ci sono tre casi da distinguere.',
     secondaryHref: '/pubblicita-su-google/', secondaryLabel: 'pubblicità su Google',
     sections: [
-      { title: 'Il sito non compare su Google: indicizzazione o posizionamento?', paragraphs: ['Una pagina non indicizzata non è presente nell’indice di Google. Una pagina indicizzata, invece, può comparire per alcune ricerche e restare lontana dai primi risultati per altre. Lo strumento Controllo URL di Search Console aiuta a verificare il primo caso; il report Rendimento, filtrato per pagina e query, permette di approfondire il secondo.', 'Una pagina deve essere raggiungibile, restituire una risposta corretta, essere collegata internamente e non avere direttive che ne impediscono l’indicizzazione. Sitemap, canonical, redirect, robots e struttura degli URL sono dettagli tecnici, ma possono fare la differenza tra una pagina pubblicata e una pagina effettivamente presente nei risultati.', 'La verifica va fatta sulle pagine che contano: servizi, contatti, pagine locali e contenuti informativi. Cercare soltanto il proprio nome non basta a capire se Google comprende l’offerta e la relazione tra le sezioni del sito.'] },
-      { title: 'Che cosa sta cercando chi potrebbe trovare la pagina?', paragraphs: ['Le persone cercano servizi, problemi, confronti e luoghi. Una pagina che ripete il nome dell’attività ma non spiega cosa offre difficilmente risponde a queste domande. Un buon contenuto chiarisce contesto, destinatari, processo, limiti e passo successivo senza trasformarsi in un elenco artificiale di parole chiave.', 'La specificità aiuta: una pagina su un servizio deve distinguersi da una home generica; una pagina locale deve contenere informazioni realmente utili per quell’area. L’obiettivo non è occupare più URL possibili, ma dare una risposta migliore a una domanda concreta.'] },
-      { title: 'Visibilità e conversione vanno misurate separatamente', paragraphs: ['Essere trovati non garantisce richieste. Una pagina può ricevere visite e non ottenere contatti perché il messaggio è vago, il form è nascosto, le prove sono insufficienti o il sito non funziona bene da mobile. Misurare solo le posizioni porta a ignorare metà del percorso.', 'Definisci quale azione vuoi osservare: chiamata, invio form, richiesta di indicazioni, click email o download. Poi verifica se le pagine che intercettano visite rendono questa azione naturale. Senza questo collegamento, la SEO rischia di diventare un obiettivo isolato dal business.'] },
-      { title: 'Quando la pubblicità viene dopo la verifica', paragraphs: ['Le campagne possono portare traffico subito, ma non correggono una pagina lenta, poco chiara o non credibile. Se il sito ha molti anni e non porta risultati, investire prima nell’analisi permette di capire se il budget pubblicitario avrebbe una destinazione adeguata.', 'Dopo aver chiarito base tecnica, contenuti e conversione, la pubblicità può essere usata per testare servizi e intenzioni con maggiore controllo. La sequenza evita di pagare per rendere più visibile lo stesso problema.'] },
       {
-        title: 'Prima di investire in pubblicità, controlla il sito',
-        paragraphs: ['Se il sito non descrive più i tuoi servizi, è difficile da usare o non facilita le richieste, valuta se conviene rinnovarlo. Se invece le pagine funzionano e vuoi raggiungere più persone che stanno già cercando ciò che offri, puoi considerare una campagna su Google Ads.'],
-        link: { href: '/creazione-siti-web/#rifacimento-sito-web', label: 'Scopri come rifacciamo i siti web' },
-        secondaryLink: { href: '/pubblicita-su-google/', label: 'Scopri come gestiamo Google Ads' },
+        title: 'Come verificare se Google ha indicizzato il sito',
+        paragraphs: [
+          'Apri la proprietà del sito in Google Search Console e incolla l’indirizzo completo della homepage in Controllo URL. Ripeti la verifica per le pagine dei servizi più importanti. Se Google segnala che un URL non è indicizzato, leggi il motivo riportato prima di cambiare qualcosa.',
+          'Se l’URL è nell’indice, passa al report Rendimento e filtra per quella pagina. L’indicizzazione ti dice se la pagina è presente nell’indice di Google. Impressioni e posizione media ti aiutano a capire per quali ricerche viene mostrata e quanto è visibile.',
+        ],
+        link: { href: '/blog/come-controllare-un-sito-web-gratis/', label: 'Guida gratuita per controllare indicizzazione, visite e velocità' },
+      },
+      {
+        title: 'Perché il mio sito non compare cercando il mio servizio nella mia città?',
+        steps: [
+          'Controlla le ricerche. In Rendimento, cerca il nome del servizio, il servizio seguito dalla città e le varianti con cui i clienti lo chiamano. Se trovi solo ricerche con il nome dell’azienda, il sito ha ancora poca visibilità per quelle ricerche di servizio.',
+          'Apri la pagina del servizio. Deve spiegare cosa fai, per chi, in quale zona lavori e come ti si può contattare. Aggiungi esempi di lavori o informazioni utili sulla zona, se pertinenti.',
+          'Guarda i risultati e i concorrenti. Cerca servizio e città e osserva se Google mostra una mappa, pagine di aziende o portali. Apri le pagine più pertinenti e confronta le informazioni che offrono. I risultati locali possono variare in base alla posizione di chi cerca.',
+          'Verifica il Profilo dell’attività su Google, se la tua attività è idonea. Controlla categoria, servizi, orari, recapiti e sito collegato. Sede o area servita devono rispecchiare dove lavori davvero. Google indica pertinenza, distanza e notorietà tra i criteri dei risultati locali.',
+        ],
+        paragraphs: [],
+        link: { href: 'https://support.google.com/business/answer/7091?hl=it', label: 'Come Google ordina i risultati locali' },
+      },
+      {
+        title: 'Il sito compare su Google ma non riceve clic',
+        paragraphs: [
+          'Nel report Rendimento, parti da una pagina con impressioni e pochi clic e guarda insieme query, posizione media e percentuale di clic. Se la pagina appare molto in basso, la visibilità è il primo problema da approfondire. Se è già ben visibile per una ricerca pertinente, controlla che il titolo e l’anteprima facciano capire subito quale servizio offri e dove.',
+        ],
+      },
+      {
+        title: 'Quando conviene correggere il sito e quando rifarlo?',
+        paragraphs: [
+          'Una correzione mirata può bastare quando manca il link interno a una pagina, un titolo è troppo generico o una pagina di servizio ha bisogno di spiegare meglio un’attività. Intervieni sul punto individuato, poi verifica l’effetto sulle pagine e sulle ricerche interessate.',
+          'Valuta un rifacimento quando i servizi sono tutti ammassati in un’unica pagina, dal menu è difficile raggiungerli e i contenuti descrivono un’offerta che è cambiata. Se questi problemi riguardano molte pagine, ripensare struttura e contenuti insieme può dare a ogni servizio lo spazio che serve e un percorso chiaro verso il contatto.',
+        ],
       },
     ],
   },
@@ -178,8 +232,19 @@ export const blogSupplements: Record<string, ExpandedSection> = {
   'quanto-costa-un-sito-web-nel-2026': { title: 'Come preparare un budget utile', paragraphs: ['Prima di richiedere preventivi, definisci il valore del risultato atteso: più chiamate, richieste qualificate, presentazione B2B, prenotazioni, candidature o riduzione delle domande ripetitive. Senza un obiettivo, il budget diventa una cifra da abbassare; con un obiettivo, diventa una scelta fra attività che contribuiscono o meno al risultato.', 'Prepara una lista dei contenuti disponibili e di quelli da produrre. Foto, descrizioni, casi reali, documenti e testimonianze sono spesso il vero collo di bottiglia. Se mancano, il preventivo deve dichiarare se include supporto editoriale oppure se il lancio dipenderà da materiali forniti dal cliente.', 'Considera anche il costo di non decidere: una presenza datata, form non controllati o pagine confuse possono lasciare richieste senza risposta. Non significa che ogni sito debba avere un budget elevato; significa che la soluzione minima va commisurata al danno che un sito poco utile può causare.', 'Il budget più sano è quello che distingue ciò che è necessario ora da ciò che può essere evoluto dopo. Una base chiara e misurabile permette di aggiungere funzioni con criterio, invece di comprare tutto all’inizio per paura di restare indietro.'] },
   'sito-web-o-social-cosa-conviene-davvero-nel-2026': { title: 'Un percorso pratico da contenuto a contatto', paragraphs: ['Per ogni contenuto social importante, scegli una destinazione unica sul sito. Un reel su un trattamento dovrebbe portare alla pagina che ne spiega destinatari, processo, limiti e richiesta. Un post su un lavoro realizzato dovrebbe portare a un caso o a una pagina che chiarisce perché quel risultato è rilevante.', 'Evita di usare il link in bio come un contenitore indefinito. Poche destinazioni aggiornate sono più utili di una lista di collegamenti senza priorità. Il visitatore deve riconoscere continuità tra ciò che ha visto nel post e ciò che trova dopo il click.', 'Misura almeno azioni semplici: chiamate, invii form, click WhatsApp e visite alle pagine chiave. Non per inseguire ogni numero, ma per capire se l’attenzione prodotta sui social diventa un interesse che il sito riesce a raccogliere.', 'Quando una pubblicazione funziona, trasformala in un contenuto più stabile sul sito: una domanda frequente, un caso, una pagina servizio. In questo modo il lavoro non resta confinato al flusso di una singola piattaforma.'] },
   'sito-web-obsoleto-5-segnali-che-ti-stanno-facendo-perdere-clienti-nel-2026': { title: 'Un controllo rapido prima di decidere cosa rifare', paragraphs: ['Apri il sito come farebbe una persona che non conosce l’attività. In trenta secondi riesci a dire cosa offre, dove lavora e come contattarla? Poi prova lo stesso da mobile. Annotare i punti di incertezza produce una lista più utile di un giudizio generico come “il sito è vecchio”.', 'Controlla i segnali tecnici senza improvvisare: moduli che arrivano davvero, certificato HTTPS, pagine inesistenti, immagini pesanti, aggiornamenti e account di proprietà. Se il sito usa un CMS, verifica chi gestisce manutenzione e backup. Se non esiste un responsabile, la priorità è prima organizzativa che grafica.', 'Raccogli infine i dati disponibili: quali pagine ricevono visite, da quali dispositivi, quali richieste arrivano e dove si interrompe il percorso. Anche pochi dati aiutano a distinguere una pagina poco visibile da una pagina visitata ma inefficace.', 'Con questa base puoi scegliere se intervenire con manutenzione, riscrittura, ottimizzazione o rifacimento. La soluzione giusta non è quella più drastica: è quella che elimina prima gli ostacoli con maggior impatto.'] },
-  'siti-web-creati-con-intelligenza-artificiale': { title: 'Controlli prima della pubblicazione', paragraphs: ['Prima di approvare una pagina generata con IA, verifica ogni fatto: servizi, certificazioni, sedi, prezzi, tempi, nomi e riferimenti normativi. Anche una singola imprecisione può compromettere fiducia e creare lavoro di correzione. Le frasi che sembrano più convincenti sono spesso quelle da controllare con maggiore attenzione.', 'Rileggi poi il testo con una domanda semplice: potrebbe appartenere a dieci concorrenti? Se sì, aggiungi dettagli proprietari: metodo, casi, limiti, modalità di collaborazione, domande reali ricevute e lessico delle persone a cui ti rivolgi. È qui che il contenuto diventa utile e riconoscibile.', 'Sul piano tecnico, prova menu, moduli, link, responsive design, performance e alt text. Il codice prodotto automaticamente può essere pulito, ma va comunque revisionato come qualunque altro codice. Una pagina bella in anteprima non è necessariamente accessibile o pronta per un browser reale.', 'Il valore dell’IA è nella velocità con cui aiuta a esplorare opzioni. La responsabilità del risultato resta di chi pubblica: usare questo strumento bene significa aumentare qualità e controllo, non ridurre il controllo per arrivare prima online.'] },
+  'siti-web-creati-con-intelligenza-artificiale': {
+    title: 'Controlli prima della pubblicazione',
+    paragraphs: [
+      'Verifica prezzi, sedi, orari, certificazioni e promesse presenti nelle pagine generate. Rileggi i testi con chi conosce l’attività e sostituisci le frasi generiche con esempi reali e risposte alle domande dei clienti.',
+      'Controlla i diritti d’uso delle immagini e aggiungi un testo alternativo a quelle informative. Su telefono, verifica che le pagine si leggano bene e che il modulo mandi la richiesta al recapito giusto.',
+    ],
+    link: { href: '/blog/siti-web-fatti-con-ia-limiti-tecnici-seo/', label: 'Approfondisci i limiti tecnici e SEO dei siti creati con IA' },
+  },
   'siti-web-fatti-con-ia-limiti-tecnici-seo': { title: 'Checklist prima di pubblicare', paragraphs: ['Controlla prima il dominio e gli account: chi possiede l’indirizzo, l’hosting, il builder, il Search Console e gli strumenti collegati? Un sito commerciale non dovrebbe dipendere da un account personale che nessun altro in azienda può recuperare.', 'Poi verifica le pagine che contano: homepage, servizi, contatti e qualsiasi pagina pensata per intercettare una ricerca. Apri le pagine da telefono, controlla menu, link, form, messaggio di conferma, indirizzo email, title, description, H1, immagini e collegamenti interni.', 'Fai infine un inventario degli strumenti caricati: analytics, pixel, mappe, video, font, chat, newsletter e calendari. Confronta ciò che il sito fa davvero con privacy policy, cookie e consenso. Se non riesci a ricostruire questo percorso, non considerare la pubblicazione una verifica conclusa.', 'Questa checklist non trasforma un builder in un progetto su misura. Serve però a distinguere una presenza temporanea, dove i compromessi sono accettabili, da un sito che dovrebbe sostenere reputazione, visibilità e richieste commerciali nel tempo.'] },
   'gdpr-siti-web-2026-obblighi-cookie-e-privacy': { title: 'Una checklist tecnica da condividere con il consulente privacy', paragraphs: ['Elenca tutti gli elementi incorporati: analytics, pixel pubblicitari, mappe, video, font esterni, chat, form, newsletter e widget. Per ciascuno indica chi è il fornitore, quale dato può ricevere, quando viene caricato e se può essere disattivato. Questa mappa rende la consulenza legale molto più precisa.', 'Conserva le versioni delle informative e annota quando sono state aggiornate. Se aggiungi un servizio o cambi piattaforma, verifica subito se il testo e il consenso devono essere rivisti. Rimandare questo controllo alla prossima riprogettazione aumenta il rischio di dimenticare modifiche piccole ma rilevanti.', 'Testa i form anche come utente: l’informativa è raggiungibile? Il testo vicino al pulsante spiega cosa succede? I messaggi arrivano all’indirizzo corretto? Ridurre l’ambiguità nel percorso migliora insieme trasparenza e usabilità.', 'Questi controlli non sostituiscono la valutazione di un professionista, in particolare per trattamenti complessi o campagne marketing. Servono a fornire a quel professionista un sito documentato, invece di un insieme di strumenti da ricostruire a posteriori.'] },
-  'perche-il-tuo-sito-non-si-trova-su-google': { title: 'Da quali pagine iniziare i controlli', paragraphs: ['Scegli le cinque pagine che dovrebbero portare valore e verifica prima quelle. Cerca se vengono indicizzate, controlla che rispondano correttamente e che siano raggiungibili dai menu o da link interni. Una sitemap aggiornata e una struttura ordinata aiutano i motori a scoprire le pagine, ma non sostituiscono contenuti utili.', 'Leggi ogni pagina dal punto di vista della domanda che intercetta. Il titolo promette qualcosa che il testo poi spiega? Sono presenti elementi concreti, come destinatari, processo, area e contatto? Le pagine che cercano di parlare a tutti spesso non danno una ragione precisa per essere scelte.', 'Evita interventi casuali come aggiungere decine di keyword, creare pagine quasi identiche o cambiare titolo ogni settimana. Prima misura il punto di partenza e annota le modifiche: questa disciplina permette di capire quali interventi migliorano davvero comprensione e richieste.', 'Se i controlli tecnici e contenutistici sono in ordine, allora puoi valutare investimenti in contenuti, local SEO o campagne. La visibilità sostenibile nasce da un sito che merita di essere mostrato e che sa accogliere chi lo trova.'] },
+  'perche-il-tuo-sito-non-si-trova-su-google': {
+    title: 'Quando valutare Google Ads',
+    paragraphs: ['Se il sito presenta già bene i servizi e permette di contattarti facilmente, puoi valutare una campagna Google Ads per raggiungere più persone che stanno cercando ciò che offri. La campagna ti dà visibilità negli spazi a pagamento. L’indicizzazione e il posizionamento nei risultati organici seguono il loro percorso.'],
+    link: { href: '/pubblicita-su-google/', label: 'Scopri come gestiamo Google Ads' },
+  },
 };
